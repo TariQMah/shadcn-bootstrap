@@ -33,7 +33,7 @@ The CSS comes in three layers on top of stock Bootstrap:
 
 Tokens and components sit in Bootstrap 6's `custom` cascade layer, so Bootstrap utilities still win. The bridge's `:root` block is unlayered, because Bootstrap 6 alpha.2 emits its own `:root` tokens unlayered; load shadcn-bootstrap after Bootstrap. The same CSS also works in plain HTML and server templates.
 
-**Status:** early release, `0.0.3` on npm and jsDelivr. <!-- x-release-please-version --> Targets Bootstrap `6.0.0-alpha.2` (pin exact versions; Alpha 2 includes XSS fixes over Alpha 1). Tokens, bridge and 8 components (Button, Badge, Card, Alert, Input, Label, Checkbox, Switch) are released, each as CSS plus React, Vue and Angular components. All 66 components are built in the repository (CSS plus React, Vue and Angular); the rest ship as "Built · unreleased" until later releases. See the [docs changelog](https://shadcn-bootstrap.vercel.app/docs/changelog/) for Alpha 2 notes.
+**Status:** early release, `0.0.4` on npm and jsDelivr. <!-- x-release-please-version --> Targets Bootstrap `6.0.0-alpha.2` (pin exact versions; Alpha 2 includes XSS fixes over Alpha 1). Tokens, bridge and 8 components (Button, Badge, Card, Alert, Input, Label, Checkbox, Switch) are released, each as CSS plus React, Vue and Angular components. All 66 components are built in the repository (CSS plus React, Vue and Angular); the rest ship as "Built · unreleased" until later releases. See the [docs changelog](https://shadcn-bootstrap.vercel.app/docs/changelog/) for Alpha 2 notes.
 
 ## Use it in your framework
 
@@ -57,7 +57,7 @@ Then add components with the CLI (`npx shadcn-bootstrap add button card`, planne
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.3/dist/css/shadcn-bootstrap.min.css"> <!-- x-release-please-version -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.4/dist/css/shadcn-bootstrap.min.css"> <!-- x-release-please-version -->
 <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
 ```
 
@@ -69,7 +69,7 @@ Switch base color by loading a theme file after the bundle, or paste a block fro
 
 <!-- x-release-please-start-version -->
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.3/dist/css/themes/slate.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.4/dist/css/themes/slate.css">
 ```
 <!-- x-release-please-end -->
 
