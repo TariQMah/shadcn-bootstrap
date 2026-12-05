@@ -1,0 +1,242 @@
+---
+layout: ../../layouts/DocsLayout.astro
+title: Migrate from shadcn/ui
+description: Move a shadcn/ui project (Radix UI and Tailwind CSS) to shadcn-bootstrap and Bootstrap 6, one step at a time.
+---
+import Example from "../../components/Example.astro";
+import Terminal from "../../components/Terminal.astro";
+import { catalog, isReleased } from "../../lib/catalog";
+import { VERSION, CLI_VERSION } from "../../lib/build-info";
+import { installCommand, installOutput } from "../../lib/framework-snippets";
+
+export const total = catalog.components.length;
+export const releasedCount = catalog.components.filter((c) => isReleased(c, VERSION)).length;
+
+export const cssEntry = `@import "bootstrap/dist/css/bootstrap.css";
+@import "shadcn-bootstrap";`;
+
+export const buttons = `<div class="d-flex flex-wrap gap-3 align-items-center">
+  <button class="btn btn-solid theme-primary">Save changes</button>
+  <button class="btn btn-outline">Cancel</button>
+  <span class="badge theme-secondary">Draft</span>
+</div>`;
+
+export const customTokens = `:root {
+  --primary: light-dark(oklch(0.546 0.245 262.881), oklch(0.623 0.214 259.815));
+  --primary-foreground: oklch(0.97 0.014 254.604);
+  --ring: var(--primary);
+  --radius: 0.75rem;
+}`;
+
+export const tokenDemo = `<div class="d-grid gap-4" style="width: 20rem">
+  <div class="d-flex gap-3">
+    <button class="btn btn-solid theme-primary">Primary</button>
+    <button class="btn btn-outline">Outline</button>
+  </div>
+  <input class="form-control" placeholder="Focus me to see the ring">
+</div>`;
+
+export const dialog = `<button type="button" class="btn btn-outline" data-bs-toggle="dialog" data-bs-target="#migrate-dialog" aria-haspopup="dialog" aria-controls="migrate-dialog">Edit profile</button>
+<dialog class="dialog" id="migrate-dialog" aria-labelledby="migrate-dialog-title" aria-describedby="migrate-dialog-description" style="width: 425px">
+  <div class="dialog-header">
+    <h2 class="dialog-title" id="migrate-dialog-title">Edit profile</h2>
+    <p class="dialog-description" id="migrate-dialog-description">Make changes to your profile here. Click save when you're done.</p>
+  </div>
+  <div class="d-grid gap-4">
+    <label class="form-label mb-0" for="migrate-dialog-name">Name</label>
+    <input class="form-control" id="migrate-dialog-name" name="name" value="Pedro Duarte">
+  </div>
+  <div class="dialog-footer">
+    <button type="button" class="btn btn-outline" data-bs-dismiss="dialog">Cancel</button>
+    <button type="submit" class="btn btn-solid theme-primary">Save changes</button>
+  </div>
+  <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+</dialog>`;
+
+export const utilities = `<div class="card" style="max-width: 24rem">
+  <div class="card-body d-flex flex-column gap-5">
+    <div class="d-flex align-items-center justify-content-between">
+      <h3 class="fw-semibold text-lg mb-0">Notifications</h3>
+      <span class="badge theme-secondary">3 new</span>
+    </div>
+    <p class="fg-3 text-sm mb-0">Choose what you want to be notified about.</p>
+    <div class="d-flex align-items-center gap-3">
+      <div class="switch"><input type="checkbox" role="switch" id="migrate-email" checked></div>
+      <label for="migrate-email" class="text-sm">Email</label>
+    </div>
+  </div>
+</div>`;
+
+export const uninstallCommand = "npm uninstall tailwindcss @tailwindcss/vite @tailwindcss/postcss tw-animate-css tailwind-merge class-variance-authority radix-ui";
+export const uninstallOutput = "removed 41 packages, and audited 212 packages in 2s\n\nfound 0 vulnerabilities";
+
+shadcn-bootstrap keeps shadcn/ui's component names, parts and most props, so most of your imports and JSX survive a migration. Two things change underneath: Bootstrap 6's JavaScript (`data-bs-*` attributes) replaces Radix UI for behavior, and Bootstrap 6 utilities replace Tailwind CSS classes. This guide walks through both, in an order that keeps your app running between steps.
+
+> **Unofficial community port.** shadcn-bootstrap is not affiliated with or endorsed by shadcn. It targets Bootstrap 6, which is still in alpha, so pin exact versions and check class names against the installed CSS.
+
+Using a coding agent? The `shadcn-bootstrap-from-shadcn` [agent skill](/docs/ai/) follows the same steps.
+
+## What stays and what changes
+
+| | shadcn/ui | shadcn-bootstrap |
+| --- | --- | --- |
+| Component names and parts | `Button`, `Card`, `CardHeader`, `DialogTrigger`… | The same |
+| Props | `variant`, `size`, `asChild`, `className`, `buttonVariants()`, `data-slot` | The same |
+| Tokens | `--background`, `--primary`, `--radius`… | The same names; light and dark values in one `light-dark()` |
+| Dark mode | `.dark` class | `data-bs-theme="dark"` |
+| Behavior | Radix UI (React state: `open`, `onOpenChange`) | Bootstrap 6 JavaScript (`data-bs-toggle`, `data-bs-dismiss`) |
+| Styling | Tailwind CSS classes | Bootstrap 6 classes plus shadcn-bootstrap's CSS |
+| `cn()` | `clsx` + `tailwind-merge` | Joins classes only; nothing to merge |
+| Frameworks | React (shadcn-vue for Vue, spartan for Angular) | React, Next.js, Vue and Angular from one registry |
+
+Of the {total} shadcn/ui components, {releasedCount} are in the current release, **{VERSION}**. Each one's page in [Components](/docs/components/) shows its status.
+
+## 1. Install Bootstrap and shadcn-bootstrap
+
+Install both side by side with Tailwind for now. You remove Tailwind at the end, once nothing uses it.
+
+<Terminal command={installCommand} output={installOutput} />
+
+Then follow your framework's guide for where the CSS and JavaScript load: [React](/docs/frameworks/react/), [Next.js](/docs/frameworks/next/), [Vue](/docs/frameworks/vue/) or [Angular](/docs/frameworks/angular/). The parts that matter for a migration:
+
+- **CSS**: Bootstrap first, then shadcn-bootstrap. Until the CLI ships in {CLI_VERSION}, import the bundle.
+- **JavaScript**: import `bootstrap` on the client only (its JavaScript reads `document`). In Next.js that's a client component in the root layout. Without it, triggers render but nothing opens.
+
+<Example code={cssEntry} lang="css" label="src/index.css" title="Output: Bootstrap 6 + shadcn-bootstrap" preview={buttons} minHeight="8rem" />
+
+While Tailwind is still installed, its preflight and Bootstrap's reboot both style base elements. That's fine for a few commits, but expect small differences until Tailwind is gone.
+
+## 2. Move your theme
+
+shadcn-bootstrap reads the same token names as shadcn/ui, so a theme carries over almost as is. The difference is dark mode: shadcn/ui defines tokens twice, in `:root` and `.dark`. shadcn-bootstrap defines each color once with `light-dark(light, dark)`, and Bootstrap's `data-bs-theme` attribute picks the side.
+
+For each token you changed from shadcn/ui's defaults, merge its `:root` and `.dark` values into one `light-dark()`, and load the block after shadcn-bootstrap. Leave out the tokens you never changed: the defaults already match shadcn/ui's.
+
+<Example title="Your colors and radius, carried over" css={customTokens} code={tokenDemo} minHeight="10rem" frameworks />
+
+- `light-dark()` only takes colors. Lengths such as `--radius` stay plain values.
+- A token that is the same in both modes (like `--primary-foreground` above) needs no `light-dark()`.
+- If you used one of shadcn/ui's base colors, load the matching file instead: zinc, slate, stone, neutral and gray ship as [themes](/docs/theming/#base-colors). The [theme generator](/themes/) builds accent and radius blocks.
+
+Then switch dark mode from the class to the attribute. A toggle sets `data-bs-theme="dark"` on `<html>` instead of adding `dark`. With `next-themes`, pass `attribute="data-bs-theme"` to its `ThemeProvider`. [Dark mode](/docs/dark-mode/) has a toggle for each framework.
+
+## 3. Replace the components
+
+Swap one component at a time and keep the import paths. Copy shadcn-bootstrap's version over the shadcn/ui file in `components/ui/` (by hand today: the files are in `node_modules/shadcn-bootstrap/dist/registry/<name>/`; with `npx shadcn-bootstrap add` from {CLI_VERSION}). Also replace `lib/utils.ts` with shadcn-bootstrap's `cn()`, from `dist/registry/lib/utils.ts`.
+
+Most call sites need no change: `<Button variant="outline" size="sm">`, `<Card>`, `<Badge variant="secondary">`, `<Tabs defaultValue="account">`, `<Checkbox onCheckedChange={…}>` and `asChild` all work as before.
+
+The exceptions come from Bootstrap's JavaScript owning the behavior instead of React state:
+
+| Component | shadcn/ui | shadcn-bootstrap |
+| --- | --- | --- |
+| Dialog, Alert Dialog, Sheet, Drawer | `open` / `onOpenChange` | No controlled state. Triggers render `data-bs-toggle` and `data-bs-target`. To open from code, give the root an `id` and call `Dialog.getOrCreateInstance("#id").show()` from `bootstrap` |
+| Dropdown Menu | `align`, `sideOffset` on the content | `data-bs-placement="bottom-end"` and `data-bs-offset="0,4"` on the trigger. Items are direct children of the content |
+| Tooltip | Rich content, `TooltipProvider` required | Plain-text content; `TooltipProvider` is accepted and does nothing |
+| Checkbox, Switch, Radio Group | Radix buttons | Native inputs, so `checked`, `defaultChecked`, `name` and `required` behave like any input |
+| Slider | `defaultValue={[50]}` | `defaultValue={50}`: one thumb, a number instead of an array |
+| Calendar, Date Picker | `Date` objects, `onSelect`, a Popover around a Calendar | ISO strings (`["2026-05-12"]`), a `change.bs.datepicker` event, and one Date Picker component |
+| Combobox | Popover + Command | Single select keeps a button trigger; multiple values and free text use `ComboboxControl` |
+| Command | `cmdk` filtering and keyboard navigation | A styled list; filtering and arrow keys are yours |
+| Resizable | `orientation`, draggable handles | `direction`, sizes from `--bs-resizable-panel-size`; handles don't drag yet |
+| Chart | `ChartContainer config={…}` around Recharts | No `config`; container, tooltip and legend are styling. Point series at `var(--chart-1)` to `var(--chart-5)` |
+
+Here is a Dialog after the swap. Run it: the trigger and the close buttons work through `data-bs-*` with no state in your component. The tabs show the same thing for each framework.
+
+<Example title="Output: Bootstrap's JavaScript opens it" code={dialog} js frameworks minHeight="18rem" />
+
+### Third-party packages
+
+| shadcn/ui uses | Do this |
+| --- | --- |
+| `sonner` | Use Toast: `<Toaster>` and `<Toast>`, shown with `Toast.getOrCreateInstance(el).show()` |
+| `vaul` | Use Drawer (Bootstrap's drawer plugin) |
+| `embla-carousel-react` | Use Carousel (Bootstrap's carousel) |
+| `input-otp` | Use Input OTP (Bootstrap's OTP input) |
+| `react-day-picker` | Use Calendar and Date Picker (Bootstrap's datepicker) |
+| `react-hook-form` with Form | Use Field (`Field`, `FieldLabel`, `FieldDescription`, `FieldError`) with any form library |
+| `cmdk` | Keep it if you need its filtering, or filter Command's list yourself |
+| `recharts` | Keep it; Chart styles around it |
+| `react-resizable-panels` | Keep it if panels must drag |
+| `@tanstack/react-table` | Keep it; Data Table is the chrome around Table |
+| `lucide-react` | Keep it; components don't depend on an icon library |
+
+### Vue and Angular
+
+- **From shadcn-vue**: `as` instead of `as-child`, and `v-model` on form controls, with `default-checked` (Checkbox, Switch) and `default-value` (Input, Textarea) for uncontrolled ones.
+- **From spartan/ui or similar**: standalone components with an `sb` prefix. Directives go on native elements (`<button sbButton>`, `<input sbInput>`) and composites are elements (`<sb-card>`, `<sb-switch>`).
+
+## 4. Translate Tailwind classes
+
+Components bring their own CSS, so most Tailwind classes left in your app are layout and text utilities around them. Bootstrap 6 has an equivalent for most.
+
+<Example title="Output: Bootstrap 6 utilities only" code={utilities} frameworks minHeight="12rem" />
+
+**Spacing.** Bootstrap 6's spacing steps are not Tailwind's. Convert by size, not by number: `gap-2` (0.5rem) becomes `gap-3`, `p-6` (1.5rem) becomes `p-7`.
+
+| Size | Tailwind | Bootstrap 6 |
+| --- | --- | --- |
+| 0.25rem | `1` | `1` |
+| 0.375rem | `1.5` | `2` |
+| 0.5rem | `2` | `3` |
+| 0.75rem | `3` | `4` |
+| 1rem | `4` | `5` |
+| 1.25rem | `5` | `6` |
+| 1.5rem | `6` | `7` |
+| 1.75rem | `7` | `8` |
+| 2rem | `8` | `9` |
+| 2.25rem | `9` | `10` |
+| 2.5rem | `10` | `11` |
+| 3rem | `12` | `12` |
+
+Larger values have no utility; use your own CSS.
+
+**Layout and text.**
+
+| Tailwind | Bootstrap 6 |
+| --- | --- |
+| `flex`, `inline-flex`, `grid`, `hidden`, `block` | `d-flex`, `d-inline-flex`, `d-grid`, `d-none`, `d-block` |
+| `md:flex`, `lg:hidden` | `md:d-flex`, `lg:d-none` |
+| `flex-col`, `flex-1`, `shrink-0` | `flex-column`, `flex-fill`, `flex-shrink-0` |
+| `items-center`, `justify-between` | `align-items-center`, `justify-content-between` |
+| `space-y-4` | `d-flex flex-column gap-5` |
+| `ml-auto`, `pl-2`, `mr-2` | `ms-auto`, `ps-3`, `me-3` |
+| `w-full`, `h-full` | `w-100`, `h-100` |
+| `text-sm`, `text-base`, `text-lg` | `text-sm`, `text-md`, `text-lg` |
+| `font-medium`, `font-semibold` | `fw-medium`, `fw-semibold` |
+| `leading-none`, `truncate`, `uppercase` | `lh-1`, `text-truncate`, `text-uppercase` |
+| `border-t`, `border-b` | `border-top`, `border-bottom` |
+| `rounded-full` | `rounded-circle` or `rounded-pill` |
+| `sr-only`, `relative`, `absolute` | `visually-hidden`, `position-relative`, `position-absolute` |
+
+Responsive utilities use a prefix like Tailwind's (`md:d-flex`), not Bootstrap 5's infix (`d-md-flex`). The `md`, `lg`, `xl` and `2xl` breakpoints match Tailwind's; `sm` is 576px instead of 640px. State variants (`hover:`, `focus-visible:`, `data-[state=open]:`, `dark:`) have no utility equivalent. The component CSS already handles those states, so drop them.
+
+**Token classes.**
+
+| Tailwind | Bootstrap 6 |
+| --- | --- |
+| `text-muted-foreground` | `fg-3` |
+| `text-foreground` | `fg-body` |
+| `text-destructive` | `fg-danger` |
+| `bg-background` | `bg-body` |
+| `bg-muted` | `bg-2` |
+| `bg-accent` | `bg-3` |
+| `border-border`, `border-input` | `border`, `border-emphasized` |
+| `bg-primary text-primary-foreground` | A component (`<Button>`, `<Badge>`) or `theme-primary` on a Bootstrap component |
+
+Anything without a utility can read a token directly: `style={{ color: "var(--muted-foreground)" }}`.
+
+Bootstrap 6 also renamed many Bootstrap 5 classes (`.form-check` is `.check`, `.modal` is `.dialog`, `.text-muted` is `.fg-3`). A class that doesn't exist does nothing, so check doubtful ones against `node_modules/bootstrap/dist/css/bootstrap.css`.
+
+## 5. Remove Tailwind and Radix
+
+When no file imports Radix and no `className` holds a Tailwind class, uninstall them. Then delete `@import "tailwindcss"`, `@import "tw-animate-css"`, the `@theme inline` block and any `.dark` token block from your CSS, and remove the Tailwind plugin from your Vite or PostCSS config. If you used the older Radix packages, uninstall the `@radix-ui/react-*` ones you have instead of `radix-ui`.
+
+<Terminal command={uninstallCommand} output={uninstallOutput} />
+
+## Check the result
+
+- **Side by side**: compare each page with the shadcn/ui original, in light and dark mode. Spacing one step too tight usually means a Tailwind number was copied unchanged.
+- **Behavior**: open every dialog, sheet, menu, popover and select, by mouse and by keyboard. If nothing opens, Bootstrap's JavaScript isn't loaded on the client.
+- **Leftovers**: search for `@radix-ui`, `radix-ui`, `tailwind-merge`, `class-variance-authority` and common Tailwind classes such as `space-y-`, `text-muted-foreground` and `justify-between`.
+- **Right to left**: set `dir="rtl"` on `<html>` once. Bootstrap's logical utilities (`ms-*`, `pe-*`) flip on their own.

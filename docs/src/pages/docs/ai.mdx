@@ -1,9 +1,11 @@
 ---
 layout: ../../layouts/DocsLayout.astro
 title: AI
-description: Agent skills that walk coding agents through setting up shadcn-bootstrap, using its components, theming and converting shadcn/ui code.
+description: Agent skills that walk coding agents through setting up shadcn-bootstrap, using its components, theming, migrating from shadcn/ui or Bootstrap 5, upgrading, and configuring your project's agents.
 ---
 import Terminal from "../../components/Terminal.astro";
+import CodeBlock from "../../components/CodeBlock.astro";
+import { projectAgentsMd } from "../../lib/ai";
 import { skills, REPO } from "../../lib/skills";
 import { allPages } from "../../lib/nav";
 
@@ -17,9 +19,13 @@ Install every shadcn-bootstrap skill into your coding agent with the [Skills CLI
 
 <Terminal command={`npx skills add ${REPO}`} />
 
+To install only one, name it with `--skill`. Each skill's page (linked in the table below) has its own command:
+
+<Terminal command={`npx skills add ${REPO} --skill shadcn-bootstrap-react`} />
+
 ## Use a skill without the CLI
 
-Point your agent at the matching `SKILL.md` file (linked in the table below) and describe what you want to do. The skill keeps the agent on the steps these docs describe. Always review an agent's changes against the matching guide.
+Every skill's page shows the whole skill, with buttons to copy or download its `SKILL.md`. Save it in your agent's skills folder (`.claude/skills/<name>/SKILL.md` for Claude Code), or point your agent at the file and describe what you want to do. The skill keeps the agent on the steps these docs describe. Always review an agent's changes against the matching guide.
 
 ## Skills
 
@@ -29,7 +35,7 @@ Point your agent at the matching `SKILL.md` file (linked in the table below) and
     <tbody>
       {skills.map((s) => (
         <tr>
-          <td><a href={s.url}><code>{s.name}</code></a></td>
+          <td><a href={s.page}><code>{s.name}</code></a></td>
           <td>{s.description}</td>
           <td><a href={s.guide}>{guideTitle(s.guide)}</a></td>
         </tr>
@@ -38,10 +44,24 @@ Point your agent at the matching `SKILL.md` file (linked in the table below) and
   </table>
 </div>
 
-The setup skills follow the framework guides, the components skill covers adding and using components (copied by hand today, by the planned CLI later; all 66 are built, gated by each entry's catalog `release`), and the contributor skill follows the repository's `AGENTS.md` for changing or reviewing those components, starting with a check that Bootstrap 6 doesn't already ship the base.
+The setup skills follow the framework guides, the components skill covers adding and using components (copied by hand today, by the planned CLI later; all 66 are built, gated by each entry's catalog `release`), the migration skills move a shadcn/ui or Bootstrap 5 project over, the upgrade skill moves a project to a newer shadcn-bootstrap or Bootstrap 6 alpha and merges upstream changes into the components you copied, the agents skill sets up your own project's agents (below), and the contributor skill follows the repository's `AGENTS.md` for changing or reviewing those components, starting with a check that Bootstrap 6 doesn't already ship the base.
 
 ## Bootstrap's skills
 
 shadcn-bootstrap runs on stock Bootstrap 6, so Bootstrap's own skills apply too: installing and bundling Bootstrap, its color system and its utility API. Install them alongside these:
 
 <Terminal command="npx skills add twbs/bootstrap" />
+
+## Set up your project's agents
+
+Skills cover tasks. For everyday work, also give your agents the project's rules, so they stop writing Tailwind classes, Radix imports and Bootstrap 5 class names. Put them once in `AGENTS.md` at your project root, which Codex, Cursor and GitHub Copilot's coding agent read. Replace each `<…>` with your project's paths and drop the lines that don't apply. The `shadcn-bootstrap-agents` skill does this for you, reading the paths from your project.
+
+<CodeBlock code={projectAgentsMd} lang="md" label="AGENTS.md" />
+
+Then point the other agents at that file instead of copying it:
+
+- **Claude Code**: add a line `@AGENTS.md` to `CLAUDE.md` to import it.
+- **Cursor**: reads `AGENTS.md` as is. To apply the rules to UI files only, use a `.cursor/rules/shadcn-bootstrap.mdc` rule with `globs` instead.
+- **GitHub Copilot**: add a line to `.github/copilot-instructions.md` that says to follow the "UI: shadcn-bootstrap" section of `AGENTS.md`.
+
+Start a new agent session after changing these files, then ask for something that tempts it toward Tailwind or Radix ("add a confirmation dialog before deleting an item") and check that it uses your components and `data-bs-*` attributes.

@@ -61,3 +61,22 @@ export function componentPrompt(c: ComponentPromptInput): string {
     `The \`npx shadcn-bootstrap add ${c.name}\` CLI (planned for ${c.cliVersion}) will do steps 2 and 3 for you; until it ships, copy by hand. If you support agent skills, \`npx skills add ${c.repo}\` installs the shadcn-bootstrap-components skill, which covers these steps.`,
   ].join("\n");
 }
+
+/**
+ * The shadcn-bootstrap section for a project's AGENTS.md, shown on the AI page. The
+ * shadcn-bootstrap-agents skill has the same block: change both together.
+ */
+export const projectAgentsMd = `## UI: shadcn-bootstrap
+
+This project uses shadcn-bootstrap (an unofficial community port of shadcn/ui) on Bootstrap 6, which is in alpha. It does not use Tailwind CSS or Radix UI.
+
+- Components live in \`<components folder>\` and are ours to edit. Use them like shadcn/ui: \`<Button variant="outline">\`, \`<Card>\`, \`<DialogTrigger>\`. Add a new one from \`node_modules/shadcn-bootstrap/dist/registry/<name>/\`, never from ui.shadcn.com.
+- Styling is Bootstrap 6 classes plus shadcn-bootstrap's CSS. Never write Tailwind classes (\`flex\`, \`space-y-4\`, \`text-muted-foreground\`).
+- Bootstrap 6 renamed many Bootstrap 5 classes: \`.btn-primary\` is \`.btn-solid.theme-primary\`, \`.form-check\` is \`.check\`, \`.form-select\` is \`select.form-control\`, \`.modal\` is \`<dialog class="dialog">\`, \`.dropdown\` is \`.menu\`, \`.text-muted\` is \`.fg-3\`. Before using a class, confirm it exists in \`node_modules/bootstrap/dist/css/bootstrap.css\`.
+- Responsive utilities use a prefix: \`md:d-flex\`, \`md:col-6\`, not \`d-md-flex\`.
+- Spacing steps differ from Tailwind's: \`gap-3\` is 0.5rem, \`gap-5\` is 1rem.
+- Behavior comes from Bootstrap's JavaScript through \`data-bs-*\` attributes. It is loaded once, on the client, in \`<file>\`. Overlays have no \`open\` prop: to open one from code, give it an \`id\` and call \`Dialog.getOrCreateInstance("#id").show()\` from \`bootstrap\`.
+- Colors and radius are shadcn tokens (\`--primary\`, \`--muted-foreground\`, \`--radius\`) overridden in \`<token file>\`. Colors are \`light-dark(light, dark)\`. Don't hard-code colors; use a token or a Bootstrap utility (\`fg-3\`, \`bg-2\`).
+- Dark mode is \`data-bs-theme="dark"\` on \`<html>\`, not a \`.dark\` class.
+- \`bootstrap\` and \`shadcn-bootstrap\` are pinned to exact versions. Don't change them unless asked to upgrade.
+- Docs: https://shadcn-bootstrap.vercel.app/docs/ (every page has "Copy page" for Markdown).`;

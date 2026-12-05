@@ -1,4 +1,5 @@
 import { components } from "./catalog";
+import { skills } from "./skills";
 
 export interface NavItem {
   title: string;
@@ -9,6 +10,7 @@ export interface NavItem {
 export const gettingStarted: NavItem[] = [
   { title: "Introduction", href: "/docs/" },
   { title: "Installation", href: "/docs/installation/" },
+  { title: "Migrate from shadcn/ui", href: "/docs/migration/" },
   { title: "Theming", href: "/docs/theming/" },
   { title: "Dark mode", href: "/docs/dark-mode/" },
   { title: "CLI", href: "/docs/cli/" },
@@ -29,4 +31,7 @@ export const componentNav: NavItem[] = [
   ...components.map((c) => ({ title: c.title, href: `/docs/components/${c.name}/`, status: c.status })),
 ];
 
-export const allPages: NavItem[] = [...gettingStarted, ...frameworkNav, ...componentNav];
+/** One page per agent skill. Not in the sidebar (the AI page lists them), but in search. */
+export const skillNav: NavItem[] = skills.map((s) => ({ title: `Skill: ${s.name}`, href: s.page }));
+
+export const allPages: NavItem[] = [...gettingStarted, ...frameworkNav, ...componentNav, ...skillNav];

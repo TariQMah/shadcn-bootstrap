@@ -1,7 +1,7 @@
 ---
 name: shadcn-bootstrap-from-shadcn
 description: Convert shadcn/ui code (Radix UI plus Tailwind CSS) or examples copied from ui.shadcn.com into shadcn-bootstrap, an unofficial community port of shadcn/ui for Bootstrap 6. Covers mapping each component (all 66 are built; check catalog release vs installed version), API differences from the Radix versions (no open or onOpenChange, data-bs-* behavior, ComboboxControl for multiple values, placement on the trigger), and translating Tailwind utilities to Bootstrap 6 utilities (spacing steps, the md:d-flex style responsive prefix, fg-3 for muted text). Use when porting a shadcn/ui page, block or component to Bootstrap, replacing Tailwind classes with Bootstrap 6 classes, migrating from shadcn/ui or shadcn-vue to shadcn-bootstrap, or asking what the Bootstrap version of a shadcn component or Tailwind class is.
-guide: /docs/components/
+guide: /docs/migration/
 ---
 
 # Convert shadcn/ui code to shadcn-bootstrap
@@ -32,7 +32,7 @@ List every `@/components/ui/<name>` import, every Radix or third-party import (`
 
 The shadcn-bootstrap component has the same name as shadcn's. Check its status in `registry/catalog.json` (in the repo) or `node_modules/shadcn-bootstrap/dist/registry/catalog.json`: only `"status": "built"` components exist, and only those whose `release` is at or below your installed version are in your `node_modules`.
 
-All 66 components are built in the repository, but not all ship in every npm version: each catalog entry's `release` is the first version that includes it. The first eight (button, badge, card, alert, input, label, checkbox, switch) are in `0.0.1`; the other 58 are marked for `0.1.0`. Check `release` against your installed version (`npm ls shadcn-bootstrap`) instead of assuming. If your installed version predates a component's `release`, keep the shadcn version, use Bootstrap 6 markup directly, or upgrade.
+All 66 components are built in the repository, but not all ship in every npm version: each catalog entry's `release` is the first version that includes it. The first eight (button, badge, card, alert, input, label, checkbox, switch) are in `0.0.1`; the other 58 are in `0.0.4`. Check `release` against your installed version (`npm ls shadcn-bootstrap`) instead of assuming. If your installed version predates a component's `release`, keep the shadcn version, use Bootstrap 6 markup directly, or upgrade.
 
 Third-party pieces:
 

@@ -109,7 +109,7 @@ Say "unofficial community port" wherever the project describes itself. Don't use
 
 ### Skills
 
-`skills/` holds agent skills in Bootstrap's format (`npx skills add achingachris/shadcn-bootstrap`): frontmatter `name`, `description` (what it does and "Use when…", under 1024 characters) and `guide` (the matching docs page), then a workflow checklist and steps. They follow the docs, so when a change makes a skill wrong (setup steps, file paths, component APIs, the CLI shipping), update the skill in the same PR. The list on `/docs/ai/` comes from the skills' frontmatter.
+`skills/` holds agent skills in Bootstrap's format (`npx skills add achingachris/shadcn-bootstrap`): frontmatter `name`, `description` (what it does and "Use when…", under 1024 characters) and `guide` (the matching docs page), then a workflow checklist and steps. They follow the docs, so when a change makes a skill wrong (setup steps, file paths, component APIs, the CLI shipping), update the skill in the same PR. The list on `/docs/ai/` comes from the skills' frontmatter, and each skill gets its own page at `/docs/ai/<name>/` (rendered from its `SKILL.md`, also served raw at `/skills/<name>/SKILL.md`), so a new skill needs no docs edits beyond its place in `ORDER` in `docs/src/lib/skills.ts`.
 
 ## Adding a component
 

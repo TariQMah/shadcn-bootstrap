@@ -1,0 +1,148 @@
+---
+// One page per agent skill: how to install it, its SKILL.md to copy or download, and the
+// skill itself rendered, so readers can see what their agent will be told.
+import DocsLayout from "../../../layouts/DocsLayout.astro";
+import Terminal from "../../../components/Terminal.astro";
+import { skills, installCommand, type Skill } from "../../../lib/skills";
+import { allPages } from "../../../lib/nav";
+
+interface SkillModule {
+  Content: (props: Record<string, unknown>) => unknown;
+  getHeadings: () => { depth: number; slug: string; text: string }[];
+}
+const modules = import.meta.glob<SkillModule>("../../../../../skills/*/SKILL.md", { eager: true });
+const moduleFor = (name: string) => Object.entries(modules).find(([path]) => path.split("/").at(-2) === name)![1];
+
+export function getStaticPaths() {
+  return skills.map((skill, i) => ({ params: { name: skill.name }, props: { skill, prev: skills[i - 1], next: skills[i + 1] } }));
+}
+
+interface Props { skill: Skill; prev?: Skill; next?: Skill }
+const { skill, prev, next } = Astro.props;
+const { Content, getHeadings } = moduleFor(skill.name);
+
+// The description is written for agents (what the skill covers, then "Use when…"), so the
+// lead takes its first sentence and "The skill" shows it whole.
+const lead = skill.description.match(/^.*?\.(?=\s+[A-Z])/)?.[0] ?? skill.description;
+const guideTitle = skill.guide === "/docs/components/" ? "Components" : allPages.find((p) => p.href === skill.guide)?.title ?? skill.guide;
+const skillHeadings = getHeadings().filter((h) => h.depth === 2);
+const headings = [
+  { depth: 2, slug: "install", text: "Install" },
+  { depth: 2, slug: "without-the-cli", text: "Without the CLI" },
+  { depth: 2, slug: "skill", text: "The skill" },
+  ...skillHeadings.map((h) => ({ ...h, depth: 3 })),
+];
+const COPY_ICON = '<svg class="icon-copy" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
+const CHECK_ICON = '<svg class="icon-check" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+const DOWNLOAD_ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>';
+---
+<DocsLayout title={skill.name} description={lead} eyebrow="Agent skill" headings={headings}>
+  <p class="skill-meta">
+    <a href="/docs/ai/">All skills</a>
+    <span aria-hidden="true">·</span>
+    Follows <a href={skill.guide}>{guideTitle}</a>
+    <span aria-hidden="true">·</span>
+    <a href={skill.url}>Source on GitHub</a>
+  </p>
+
+  <h2 id="install">Install</h2>
+  <p>
+    Install this skill into your coding agent (Claude Code, Cursor, GitHub Copilot, Codex and others) with the{" "}
+    <a href="https://skills.sh/">Skills CLI</a>. It asks which agents to install to; add <code>-g</code> to install it for
+    every project instead of this one.
+  </p>
+  <Terminal command={installCommand(skill.name)} />
+  <p>Or install every shadcn-bootstrap skill at once:</p>
+  <Terminal command={installCommand()} />
+
+  <h2 id="without-the-cli">Without the CLI</h2>
+  <p>
+    Save the file as{" "}<code>{`.claude/skills/${skill.name}/SKILL.md`}</code> for Claude Code, or as{" "}
+    <code>{`.agents/skills/${skill.name}/SKILL.md`}</code> for agents that read the shared folder. You can also paste it
+    into a chat with any assistant before describing the task.
+  </p>
+  <div class="skill-actions">
+    <a class="btn btn-outline btn-sm" href={skill.file} download="SKILL.md"><Fragment set:html={DOWNLOAD_ICON} />Download SKILL.md</a>
+    <button type="button" class="btn btn-outline btn-sm skill-copy" data-copy={skill.source}>
+      <Fragment set:html={COPY_ICON} /><Fragment set:html={CHECK_ICON} />Copy SKILL.md
+    </button>
+    <a class="btn btn-text btn-sm" href={skill.file}>View raw</a>
+  </div>
+  <p class="skill-url">Agents can also fetch it by URL: <code>{new URL(skill.file, Astro.site).href}</code></p>
+
+  <h2 id="skill">The skill</h2>
+  <p>This is what your agent reads. It loads the skill when a request matches the description:</p>
+  <blockquote class="skill-description">{skill.description}</blockquote>
+  <p>Then it follows the steps:</p>
+  <div class="skill-body">
+    <Content />
+  </div>
+
+  <nav class="skill-pager" aria-label="Other skills">
+    {prev ? <a href={prev.page}>← {prev.name}</a> : <span></span>}
+    {next ? <a href={next.page}>{next.name} →</a> : <span></span>}
+  </nav>
+</DocsLayout>
+
+<style>
+  .skill-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+  }
+  .skill-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-block: 1rem 0.5rem;
+  }
+  .skill-actions .btn :global(svg) {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+  }
+  .skill-copy :global(.icon-check),
+  .skill-copy:global(.is-copied) :global(.icon-copy) {
+    display: none;
+  }
+  .skill-copy:global(.is-copied) :global(.icon-check) {
+    display: inline-block;
+  }
+  .skill-url {
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+  }
+  .skill-description {
+    border-inline-start: 3px solid var(--border);
+    padding-inline-start: 1rem;
+    color: var(--muted-foreground);
+    font-size: 0.9375rem;
+  }
+  .skill-body {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0 1.5rem 0.5rem;
+  }
+  /* The skill's own title repeats the page title. */
+  .skill-body > :global(h1:first-child) {
+    display: none;
+  }
+  .skill-body :global(ul.contains-task-list) {
+    list-style: none;
+    padding-inline-start: 0;
+  }
+  .skill-body :global(hr) {
+    margin-block: 2rem;
+  }
+  .skill-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    font-size: 0.875rem;
+  }
+</style>
