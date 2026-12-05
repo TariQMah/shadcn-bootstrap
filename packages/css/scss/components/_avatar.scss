@@ -1,0 +1,169 @@
+// Avatar: shadcn's Avatar family on Bootstrap 6's .avatar.
+//
+//   span.avatar (.avatar-sm | .avatar-lg)          Avatar size="sm" | "default" | "lg"
+//     img.avatar-img                               AvatarImage
+//     span.avatar-fallback                         AvatarFallback (initials)
+//     span.avatar-status (.status-online …)        AvatarBadge
+//   div.avatar-stack                               AvatarGroup
+//     span.avatar-group-count                      AvatarGroupCount
+//
+// Sizes follow shadcn (sm 1.5rem, default 2rem, lg 2.5rem), not Bootstrap's scale.
+// The image sits on top of the fallback. While it loads, or if it fails, it is a
+// transparent box and the fallback shows through: the alt text is hidden with
+// color: transparent, and the ::before makes browsers that support pseudo-elements
+// on broken images (Chrome, Firefox) drop the broken-image icon. The framework
+// components also hide the <img> on error.
+@layer custom {
+  .avatar {
+    --bs-avatar-size: 2rem;
+    --bs-avatar-bg: var(--muted);
+    --bs-avatar-color: var(--muted-foreground);
+    --bs-avatar-border-color: var(--background);
+    --bs-avatar-font-weight: 400;
+    --bs-avatar-status-size: 0.625rem;
+    --bs-avatar-status-border-width: 2px;
+    --bs-avatar-status-border-color: var(--background);
+
+    flex-shrink: 0;
+    font-size: 0.875rem;
+    text-transform: none;
+    user-select: none;
+  }
+
+  .avatar-sm,
+  .avatar-stack-sm > .avatar {
+    --bs-avatar-size: 1.5rem;
+    --bs-avatar-status-size: 0.5rem;
+
+    font-size: 0.75rem;
+  }
+
+  .avatar-lg,
+  .avatar-stack-lg > .avatar {
+    --bs-avatar-size: 2.5rem;
+    --bs-avatar-status-size: 0.75rem;
+  }
+
+  .avatar > .avatar-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: transparent;
+    object-fit: cover;
+    border-radius: inherit;
+
+    &::before {
+      content: "";
+    }
+  }
+
+  .avatar-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: var(--muted-foreground);
+    background-color: var(--muted);
+    border-radius: inherit;
+  }
+
+  // AvatarBadge: shadcn's dot in --primary with a ring in --background. Bootstrap's
+  // .status-online / -away / -busy / -offline colors still apply.
+  .avatar-status {
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    right: auto;
+    bottom: 0;
+    inset-inline-end: 0;
+    color: var(--primary-foreground);
+    border: 0;
+    box-shadow: 0 0 0 var(--bs-avatar-status-border-width) var(--bs-avatar-status-border-color);
+
+    &:not([class*="status-"]) {
+      background-color: var(--primary);
+    }
+
+    svg {
+      width: 0.5rem;
+      height: 0.5rem;
+    }
+  }
+
+  .avatar-sm .avatar-status svg,
+  .avatar-stack-sm .avatar-status svg {
+    display: none;
+  }
+
+  // AvatarGroup: shadcn keeps document order (Bootstrap's stack is row-reverse),
+  // overlaps by 0.5rem, rings each avatar in --background and has no hover lift.
+  .avatar-stack {
+    flex-direction: row;
+
+    > .avatar,
+    > .avatar-group-count {
+      margin-block: 0;
+      margin-inline-end: 0;
+      border: 0;
+      box-shadow: 0 0 0 2px var(--background);
+      transform: none;
+    }
+
+    > * {
+      margin-inline-start: 0;
+    }
+
+    > * + * {
+      margin-inline-start: -0.5rem;
+    }
+  }
+
+  .avatar-group-count {
+    --bs-avatar-size: 2rem;
+
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--bs-avatar-size);
+    height: var(--bs-avatar-size);
+    font-size: 0.875rem;
+    line-height: 1;
+    color: var(--muted-foreground);
+    background-color: var(--muted);
+    border-radius: 50%;
+
+    svg {
+      flex-shrink: 0;
+      width: 1rem;
+      height: 1rem;
+    }
+  }
+
+  // The count follows the size of the avatars in its group.
+  .avatar-stack:has(> .avatar-lg) > .avatar-group-count,
+  .avatar-stack-lg > .avatar-group-count {
+    --bs-avatar-size: 2.5rem;
+
+    svg {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+  }
+
+  .avatar-stack:has(> .avatar-sm) > .avatar-group-count,
+  .avatar-stack-sm > .avatar-group-count {
+    --bs-avatar-size: 1.5rem;
+
+    font-size: 0.75rem;
+
+    svg {
+      width: 0.75rem;
+      height: 0.75rem;
+    }
+  }
+}

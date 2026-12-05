@@ -1,0 +1,59 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "hover-card",
+  "title": "Hover Card",
+  "description": "For sighted users to preview content available behind a link.",
+  "tier": 2,
+  "bootstrap": {
+    "classes": [
+      ".popover",
+      ".hover-card",
+      ".hover-card-trigger",
+      ".hover-card-content"
+    ],
+    "js": false
+  },
+  "files": [
+    {
+      "path": "hover-card.css",
+      "type": "css"
+    },
+    {
+      "path": "hover-card.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/hover-card.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/HoverCard.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/HoverCardContent.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/HoverCardTrigger.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/hover-card.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "popover"
+  ],
+  "cssVars": [
+    "--popover",
+    "--popover-foreground",
+    "--border",
+    "--radius"
+  ]
+}

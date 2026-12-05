@@ -1,0 +1,48 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "slider",
+  "title": "Slider",
+  "description": "An input where the user selects a value from within a given range.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      ".form-range",
+      ".form-range-input"
+    ],
+    "js": true
+  },
+  "files": [
+    {
+      "path": "slider.css",
+      "type": "css"
+    },
+    {
+      "path": "slider.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/slider.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Slider.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/slider.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": [
+    "--muted",
+    "--primary",
+    "--background",
+    "--ring",
+    "--destructive"
+  ]
+}

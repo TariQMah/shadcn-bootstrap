@@ -1,9 +1,9 @@
 // Bridge: maps shadcn tokens (from tokens.css or a theme file) onto Bootstrap 6's
 // root tokens, so plain Bootstrap markup picks up the shadcn look before any
 // component CSS is added. Every name below was checked against
-// bootstrap@6.0.0-alpha.1 (scss/_root.scss, scss/_theme.scss). Re-check on each alpha.
+// bootstrap@6.0.0-alpha.2 (scss/_root.scss, scss/_theme.scss). Re-check on each alpha.
 //
-// NOT layered, on purpose: bootstrap@6.0.0-alpha.1 declares a `root` layer but emits
+// NOT layered, on purpose: bootstrap@6.0.0-alpha.2 declares a `root` layer but emits
 // its :root tokens outside any layer, and unlayered declarations beat every layer.
 // To override them this block must also be unlayered and load after Bootstrap.
 // If a later alpha moves its tokens into `@layer root`, move this into `@layer custom`.
@@ -125,7 +125,9 @@
   --bs-danger-base: var(--destructive);
   --bs-danger-fg: var(--destructive);
   --bs-danger-fg-emphasis: color-mix(in oklch, var(--destructive) 80%, var(--foreground));
-  --bs-danger-bg: var(--destructive);
+  // Solid destructive fills (buttons, badges) are dimmed in dark mode, as shadcn's
+  // dark:bg-destructive/60, so white text keeps its contrast.
+  --bs-danger-bg: light-dark(var(--destructive), color-mix(in oklch, var(--destructive) 60%, transparent));
   --bs-danger-bg-subtle: color-mix(in oklch, var(--destructive) 10%, var(--background));
   --bs-danger-bg-muted: color-mix(in oklch, var(--destructive) 20%, var(--background));
   --bs-danger-border: color-mix(in oklch, var(--destructive) 40%, var(--background));

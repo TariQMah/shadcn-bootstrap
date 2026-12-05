@@ -1,0 +1,141 @@
+// Combobox: shadcn's combobox pattern (Popover + Command) on Bootstrap 6's searchable .combobox.
+// Builds on Select's list styles (.select-content) and Button's outline trigger.
+//
+//   <div class="select">
+//     <button type="button" class="btn btn-outline combobox-toggle combobox-trigger" data-bs-toggle="combobox"
+//             role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Framework">
+//       <span class="combobox-value combobox-placeholder">Select framework...</span>
+//       <svg class="combobox-caret">…chevrons-up-down…</svg>
+//     </button>
+//     <div class="menu select-content combobox-content">
+//       <div class="combobox-search"><svg>…search…</svg><input type="text" class="combobox-search-input" …></div>
+//       <div class="combobox-no-results d-none">No framework found.</div>
+//       <div class="combobox-list" role="listbox">
+//         <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="next.js">
+//           Next.js <svg class="menu-item-check">…</svg>
+//         </button>
+//       </div>
+//     </div>
+//   </div>
+@layer custom {
+  .combobox-trigger {
+    justify-content: space-between;
+    padding-inline-end: var(--bs-btn-padding-x);
+    text-align: start;
+
+    &.show:not(:hover) {
+      background-color: var(--bs-btn-bg);
+    }
+
+    .combobox-value {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    // shadcn keeps the trigger text at full strength.
+    .combobox-placeholder {
+      color: inherit;
+    }
+
+    .combobox-caret {
+      opacity: 0.5;
+      transform: none;
+    }
+  }
+
+  // Three classes so these beat .menu.select-content whatever the file order.
+  .menu.select-content.combobox-content {
+    --bs-menu-gap: 0;
+    --bs-menu-padding-x: 0;
+    --bs-menu-padding-y: 0;
+    --bs-menu-max-height: none;
+    --bs-menu-overflow-y: hidden;
+
+    .combobox-search {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      height: 2.25rem;
+      padding: 0 0.75rem;
+      background-color: transparent;
+      border-block-end: var(--bs-border-width) solid var(--border);
+
+      // The input drops its outline (as in shadcn); the wrapper's bottom border shows focus.
+      &:has(> .combobox-search-input:focus-visible) {
+        border-block-end-color: var(--ring);
+      }
+
+      svg {
+        flex-shrink: 0;
+        width: 1rem;
+        height: 1rem;
+        opacity: 0.5;
+      }
+    }
+
+    .combobox-search-input {
+      flex: 1;
+      min-width: 0;
+      height: 2.5rem;
+      padding: 0.75rem 0;
+      font-size: 0.875rem;
+      color: var(--popover-foreground);
+      background-color: transparent;
+      border: 0;
+      outline: 0;
+
+      &::placeholder {
+        color: var(--muted-foreground);
+      }
+    }
+
+    .combobox-no-results {
+      padding: 1.5rem 0.5rem;
+      font-size: 0.875rem;
+      color: var(--popover-foreground);
+    }
+
+    .menu-header {
+      font-weight: 500;
+    }
+  }
+
+  .combobox-list {
+    display: flex;
+    flex-direction: column;
+    max-height: 300px;
+    padding: 0.25rem;
+    overflow: hidden auto;
+    scroll-padding-block: 0.25rem;
+  }
+
+  // Alpha 2 editable / multiple control (replaces Chip input). Bootstrap draws chips;
+  // we point its tokens at shadcn surfaces.
+  .combobox-control {
+    --bs-control-fg: var(--foreground);
+    --bs-control-bg: var(--background);
+    --bs-control-border-color: var(--input);
+    --bs-control-border-radius: var(--bs-radius-4);
+    --bs-focus-ring-color: var(--ring);
+
+    &:focus-within {
+      border-color: var(--ring);
+    }
+
+    > .chip {
+      --bs-chip-bg: var(--secondary);
+      --bs-chip-color: var(--secondary-foreground);
+      --bs-chip-border-color: transparent;
+    }
+  }
+
+  .form-ghost.combobox-input,
+  .combobox-control > .form-ghost {
+    color: var(--foreground);
+
+    &::placeholder {
+      color: var(--muted-foreground);
+    }
+  }
+}

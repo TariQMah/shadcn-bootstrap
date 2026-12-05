@@ -1,0 +1,71 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "marker",
+  "title": "Marker",
+  "description": "Displays an inline status, system note, bordered row, or labeled separator in a conversation.",
+  "tier": 4,
+  "bootstrap": {
+    "classes": [
+      ".marker",
+      ".marker-border",
+      ".marker-separator",
+      ".marker-icon",
+      ".marker-content"
+    ]
+  },
+  "files": [
+    {
+      "path": "marker.css",
+      "type": "css"
+    },
+    {
+      "path": "marker.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/marker.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Marker.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/MarkerContent.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/MarkerIcon.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/marker.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": [
+    "--muted-foreground",
+    "--foreground",
+    "--border",
+    "--ring"
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "classes": "marker"
+    },
+    {
+      "name": "border",
+      "classes": "marker marker-border"
+    },
+    {
+      "name": "separator",
+      "classes": "marker marker-separator"
+    }
+  ]
+}

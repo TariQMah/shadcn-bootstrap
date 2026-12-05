@@ -1,0 +1,50 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "message-scroller",
+  "title": "Message Scroller",
+  "description": "A presentational scroll frame for conversation transcripts.",
+  "tier": 4,
+  "bootstrap": {
+    "classes": [
+      ".message-scroller",
+      ".message-scroller-content"
+    ]
+  },
+  "files": [
+    {
+      "path": "message-scroller.css",
+      "type": "css"
+    },
+    {
+      "path": "message-scroller.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/message-scroller.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/MessageScroller.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/MessageScrollerContent.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/message-scroller.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "scroll-area"
+  ],
+  "cssVars": [
+    "--border",
+    "--ring"
+  ]
+}

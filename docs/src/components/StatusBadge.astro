@@ -1,6 +1,13 @@
 ---
+import { VERSION } from "../lib/build-info";
+import { isReleased, type CatalogEntry } from "../lib/catalog";
+
 interface Props { status: string; release?: string }
 const { status, release } = Astro.props;
-const text = status === "built" ? "Built" : status === "in-progress" ? "In progress" : `Planned${release ? ` · ${release}` : ""}`;
+// Built in the repo but not in the published package yet: say so, so the npm/CDN snippets
+// (which point at the published version) don't promise a component they don't have.
+const released = status === "built" && isReleased({ status, release: release ?? "" } as CatalogEntry, VERSION);
+const text = status === "built" ? (released ? "Built" : "Built · unreleased")
+  : status === "in-progress" ? "In progress" : `Planned${release ? ` · ${release}` : ""}`;
 ---
 <span class:list={["badge", status === "built" ? "theme-secondary" : "badge-outline"]}>{text}</span>

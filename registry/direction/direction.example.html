@@ -1,0 +1,71 @@
+<!-- example: Default -->
+<div class="direction" dir="rtl">
+  <div class="card w-100" style="max-width: 24rem">
+    <div class="card-header">
+      <h3 class="card-title">تسجيل الدخول إلى حسابك</h3>
+      <p class="card-description">أدخل بريدك الإلكتروني أدناه لتسجيل الدخول إلى حسابك</p>
+      <div class="card-action"><a href="#" class="btn btn-link">إنشاء حساب</a></div>
+    </div>
+    <div class="card-body">
+      <form class="d-grid gap-4">
+        <div class="d-grid gap-2">
+          <label class="form-label mb-0" for="direction-email">البريد الإلكتروني</label>
+          <input class="form-control" id="direction-email" type="email" placeholder="m@example.com" dir="ltr" required>
+        </div>
+        <div class="d-grid gap-2">
+          <div class="d-flex align-items-center">
+            <label class="form-label mb-0" for="direction-password">كلمة المرور</label>
+            <a href="#" class="ms-auto small">نسيت كلمة المرور؟</a>
+          </div>
+          <input class="form-control" id="direction-password" type="password" required>
+        </div>
+      </form>
+    </div>
+    <div class="card-footer flex-column">
+      <button type="submit" class="btn btn-solid theme-primary w-100">تسجيل الدخول</button>
+      <button type="button" class="btn btn-outline w-100">تسجيل الدخول باستخدام Google</button>
+    </div>
+  </div>
+</div>
+
+<!-- example: LTR and RTL -->
+<div class="d-grid gap-7 w-100" style="grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); max-width: 44rem">
+  <div class="direction" dir="ltr">
+    <div class="d-grid gap-4">
+      <div class="alert" role="alert">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19h8"/><path d="m4 17 6-6-6-6"/></svg>
+        <div class="alert-title">Heads up!</div>
+        <div class="alert-description">You can add components to your app using the CLI.</div>
+      </div>
+      <div class="input-group">
+        <span class="input-group-text"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+        <input class="form-control" placeholder="Search..." aria-label="Search">
+        <span class="input-group-text">12 results</span>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <div class="switch"><input type="checkbox" role="switch" id="direction-ltr-switch"></div>
+        <label class="form-label" for="direction-ltr-switch">Airplane Mode</label>
+        <span class="badge theme-secondary ms-auto">Beta</span>
+      </div>
+    </div>
+  </div>
+  <div class="direction" dir="rtl">
+    <div class="d-grid gap-4">
+      <div class="alert" role="alert">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19h8"/><path d="m4 17 6-6-6-6"/></svg>
+        <div class="alert-title">تنبيه!</div>
+        <div class="alert-description">يمكنك إضافة المكونات إلى تطبيقك باستخدام سطر الأوامر.</div>
+      </div>
+      <div class="input-group">
+        <span class="input-group-text"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
+        <input class="form-control" placeholder="بحث..." aria-label="بحث">
+        <span class="input-group-text">12 نتيجة</span>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <div class="switch"><input type="checkbox" role="switch" id="direction-rtl-switch"></div>
+        <label class="form-label" for="direction-rtl-switch">وضع الطيران</label>
+        <span class="badge theme-secondary ms-auto">تجريبي</span>
+      </div>
+    </div>
+  </div>
+</div>

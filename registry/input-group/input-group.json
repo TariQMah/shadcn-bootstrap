@@ -1,0 +1,55 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "input-group",
+  "title": "Input Group",
+  "description": "Add addons, buttons, and helper content to inputs.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      ".input-group",
+      ".input-group-text",
+      ".input-group-text-block-start",
+      ".input-group-text-block-end"
+    ]
+  },
+  "files": [
+    {
+      "path": "input-group.css",
+      "type": "css"
+    },
+    {
+      "path": "input-group.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/input-group.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/InputGroup.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/InputGroupAddon.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/input-group.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "input",
+    "button"
+  ],
+  "cssVars": [
+    "--input",
+    "--ring",
+    "--muted-foreground",
+    "--destructive"
+  ]
+}

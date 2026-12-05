@@ -12,12 +12,14 @@ export const gettingStarted: NavItem[] = [
   { title: "Theming", href: "/docs/theming/" },
   { title: "Dark mode", href: "/docs/dark-mode/" },
   { title: "CLI", href: "/docs/cli/" },
+  { title: "Changelog", href: "/docs/changelog/" },
+  { title: "AI", href: "/docs/ai/" },
   { title: "Theme generator", href: "/themes/" },
 ];
 
 export const frameworkNav: NavItem[] = [
-  { title: "Next.js", href: "/docs/frameworks/next/" },
   { title: "React", href: "/docs/frameworks/react/" },
+  { title: "Next.js", href: "/docs/frameworks/next/" },
   { title: "Vue", href: "/docs/frameworks/vue/" },
   { title: "Angular", href: "/docs/frameworks/angular/" },
 ];

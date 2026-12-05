@@ -1,0 +1,133 @@
+<!-- example: Default -->
+<div class="menubar">
+  <div class="menubar-menu">
+    <button type="button" class="menubar-trigger" data-bs-toggle="menu" data-bs-offset="-4,8" aria-haspopup="menu" aria-expanded="false">File</button>
+    <div class="menu" role="menu">
+      <button type="button" class="menu-item" role="menuitem">New Tab<span class="menu-shortcut">⌘T</span></button>
+      <button type="button" class="menu-item" role="menuitem">New Window<span class="menu-shortcut">⌘N</span></button>
+      <button type="button" class="menu-item" role="menuitem" disabled>New Incognito Window</button>
+      <hr class="menu-divider">
+      <div class="submenu">
+        <button type="button" class="menu-item" role="menuitem">Share</button>
+        <div class="menu" role="menu">
+          <button type="button" class="menu-item" role="menuitem">Email link</button>
+          <button type="button" class="menu-item" role="menuitem">Messages</button>
+          <button type="button" class="menu-item" role="menuitem">Notes</button>
+        </div>
+      </div>
+      <hr class="menu-divider">
+      <button type="button" class="menu-item" role="menuitem">Print...<span class="menu-shortcut">⌘P</span></button>
+    </div>
+  </div>
+  <div class="menubar-menu">
+    <button type="button" class="menubar-trigger" data-bs-toggle="menu" data-bs-offset="-4,8" aria-haspopup="menu" aria-expanded="false">Edit</button>
+    <div class="menu" role="menu">
+      <button type="button" class="menu-item" role="menuitem">Undo<span class="menu-shortcut">⌘Z</span></button>
+      <button type="button" class="menu-item" role="menuitem">Redo<span class="menu-shortcut">⇧⌘Z</span></button>
+      <hr class="menu-divider">
+      <div class="submenu">
+        <button type="button" class="menu-item" role="menuitem">Find</button>
+        <div class="menu" role="menu">
+          <button type="button" class="menu-item" role="menuitem">Search the web</button>
+          <hr class="menu-divider">
+          <button type="button" class="menu-item" role="menuitem">Find...</button>
+          <button type="button" class="menu-item" role="menuitem">Find Next</button>
+          <button type="button" class="menu-item" role="menuitem">Find Previous</button>
+        </div>
+      </div>
+      <hr class="menu-divider">
+      <button type="button" class="menu-item" role="menuitem">Cut</button>
+      <button type="button" class="menu-item" role="menuitem">Copy</button>
+      <button type="button" class="menu-item" role="menuitem">Paste</button>
+    </div>
+  </div>
+  <div class="menubar-menu">
+    <button type="button" class="menubar-trigger" data-bs-toggle="menu" data-bs-offset="-4,8" aria-haspopup="menu" aria-expanded="false">View</button>
+    <div class="menu" role="menu">
+      <button type="button" class="menu-item" role="menuitemcheckbox" aria-checked="false"><span class="menu-item-indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Always Show Bookmarks Bar</button>
+      <button type="button" class="menu-item" role="menuitemcheckbox" aria-checked="true"><span class="menu-item-indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Always Show Full URLs</button>
+      <hr class="menu-divider">
+      <button type="button" class="menu-item menu-item-inset" role="menuitem">Reload<span class="menu-shortcut">⌘R</span></button>
+      <button type="button" class="menu-item menu-item-inset" role="menuitem" disabled>Force Reload<span class="menu-shortcut">⇧⌘R</span></button>
+      <hr class="menu-divider">
+      <button type="button" class="menu-item menu-item-inset" role="menuitem">Toggle Fullscreen</button>
+      <hr class="menu-divider">
+      <button type="button" class="menu-item menu-item-inset" role="menuitem">Hide Sidebar</button>
+    </div>
+  </div>
+  <div class="menubar-menu">
+    <button type="button" class="menubar-trigger" data-bs-toggle="menu" data-bs-offset="-4,8" aria-haspopup="menu" aria-expanded="false">Profiles</button>
+    <div class="menu" role="menu">
+      <button type="button" class="menu-item" role="menuitemradio" value="andy" aria-checked="false"><span class="menu-item-indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg></span>Andy</button>
+      <button type="button" class="menu-item" role="menuitemradio" value="benoit" aria-checked="true"><span class="menu-item-indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg></span>Benoit</button>
+      <button type="button" class="menu-item" role="menuitemradio" value="luis" aria-checked="false"><span class="menu-item-indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg></span>Luis</button>
+      <hr class="menu-divider">
+      <button type="button" class="menu-item menu-item-inset" role="menuitem">Edit...</button>
+      <hr class="menu-divider">
+      <button type="button" class="menu-item menu-item-inset" role="menuitem">Add Profile...</button>
+    </div>
+  </div>
+</div>
+
+<!-- example: Checkboxes -->
+<div class="menubar">
+  <div class="menubar-menu">
+    <button type="button" class="menubar-trigger" data-bs-toggle="menu" data-bs-offset="-4,8" aria-haspopup="menu" aria-expanded="false">View</button>
+    <div class="menu" role="menu">
+      <button type="button" class="menu-item" role="menuitemcheckbox" aria-checked="false"><span class="menu-item-indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Bookmarks Bar</button>
+      <button type="button" class="menu-item" role="menuitemcheckbox" aria-checked="true"><span class="menu-item-indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Full URLs</button>
+      <button type="button" class="menu-item" role="menuitemcheckbox" aria-checked="true"><span class="menu-item-indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Status Bar</button>
+    </div>
+  </div>
+  <div class="menubar-menu">
+    <button type="button" class="menubar-trigger" data-bs-toggle="menu" data-bs-offset="-4,8" aria-haspopup="menu" aria-expanded="false">Format</button>
+    <div class="menu" role="menu">
+      <button type="button" class="menu-item" role="menuitemcheckbox" aria-checked="false"><span class="menu-item-indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Strikethrough</button>
+      <button type="button" class="menu-item" role="menuitemcheckbox" aria-checked="true"><span class="menu-item-indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Code</button>
+      <button type="button" class="menu-item" role="menuitemcheckbox" aria-checked="false"><span class="menu-item-indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Superscript</button>
+    </div>
+  </div>
+</div>
+
+<!-- example: Radio group -->
+<div class="menubar">
+  <div class="menubar-menu">
+    <button type="button" class="menubar-trigger" data-bs-toggle="menu" data-bs-offset="-4,8" aria-haspopup="menu" aria-expanded="false">Profiles</button>
+    <div class="menu" role="menu">
+      <button type="button" class="menu-item" role="menuitemradio" value="andy-r" aria-checked="false"><span class="menu-item-indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg></span>Andy</button>
+      <button type="button" class="menu-item" role="menuitemradio" value="benoit-r" aria-checked="true"><span class="menu-item-indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg></span>Benoit</button>
+      <button type="button" class="menu-item" role="menuitemradio" value="luis-r" aria-checked="false"><span class="menu-item-indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg></span>Luis</button>
+    </div>
+  </div>
+  <div class="menubar-menu">
+    <button type="button" class="menubar-trigger" data-bs-toggle="menu" data-bs-offset="-4,8" aria-haspopup="menu" aria-expanded="false">Theme</button>
+    <div class="menu" role="menu">
+      <button type="button" class="menu-item" role="menuitemradio" value="light" aria-checked="false"><span class="menu-item-indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg></span>Light</button>
+      <button type="button" class="menu-item" role="menuitemradio" value="dark" aria-checked="false"><span class="menu-item-indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg></span>Dark</button>
+      <button type="button" class="menu-item" role="menuitemradio" value="system" aria-checked="true"><span class="menu-item-indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg></span>System</button>
+    </div>
+  </div>
+</div>
+
+<!-- example: With icons -->
+<div class="menubar">
+  <div class="menubar-menu">
+    <button type="button" class="menubar-trigger" data-bs-toggle="menu" data-bs-offset="-4,8" aria-haspopup="menu" aria-expanded="false">File</button>
+    <div class="menu" role="menu">
+      <button type="button" class="menu-item" role="menuitem"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M9 15h6"/><path d="M12 18v-6"/></svg>New File<span class="menu-shortcut">⌘N</span></button>
+      <button type="button" class="menu-item" role="menuitem"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>Open Folder</button>
+      <hr class="menu-divider">
+      <button type="button" class="menu-item" role="menuitem"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg>Save<span class="menu-shortcut">⌘S</span></button>
+      <button type="button" class="menu-item" role="menuitem"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>Print...<span class="menu-shortcut">⌘P</span></button>
+    </div>
+  </div>
+  <div class="menubar-menu">
+    <button type="button" class="menubar-trigger" data-bs-toggle="menu" data-bs-offset="-4,8" aria-haspopup="menu" aria-expanded="false">More</button>
+    <div class="menu" role="menu">
+      <button type="button" class="menu-item" role="menuitem"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>Settings</button>
+      <button type="button" class="menu-item" role="menuitem"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>Help</button>
+      <hr class="menu-divider">
+      <button type="button" class="menu-item theme-danger" role="menuitem"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>Delete</button>
+    </div>
+  </div>
+</div>

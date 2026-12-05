@@ -1,0 +1,24 @@
+// Separator: a 1px line in --border (shadcn's <Separator orientation>).
+//
+//   .separator   horizontal (full width)
+//   .vr          vertical: Bootstrap's own .vr helper, which already draws a 1px
+//                --bs-border-color (= --border) line that stretches to its flex row
+//
+// role="none" when decorative (shadcn's default); role="separator" otherwise, plus
+// aria-orientation="vertical" on a vertical one.
+@layer custom {
+  .separator {
+    display: block;
+    flex-shrink: 0;
+    align-self: stretch;
+    width: 100%;
+    height: 1px;
+    margin: 0;
+    background-color: var(--border);
+    border: 0;
+  }
+
+  .vr {
+    flex-shrink: 0;
+  }
+}

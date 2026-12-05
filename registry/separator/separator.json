@@ -1,0 +1,43 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "separator",
+  "title": "Separator",
+  "description": "Visually or semantically separates content.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      ".separator",
+      ".vr"
+    ]
+  },
+  "files": [
+    {
+      "path": "separator.css",
+      "type": "css"
+    },
+    {
+      "path": "separator.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/separator.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Separator.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/separator.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": [
+    "--border"
+  ]
+}

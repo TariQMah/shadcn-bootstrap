@@ -1,0 +1,160 @@
+// Navigation Menu: a .nav of triggers, each opening a .menu panel of links
+// (Bootstrap's menu.js opens and positions the panels; click to open, Escape to
+// close). Needs dropdown-menu's CSS for the panel surface.
+//
+// Markup:
+//   root      nav.navigation-menu
+//   list      ul.nav.navigation-menu-list
+//   item      li.nav-item.navigation-menu-item
+//   trigger   button.navigation-menu-trigger[data-bs-toggle="menu"][data-bs-offset="0,6"] > text + chevron svg
+//             (also a plain a.navigation-menu-trigger for a top-level link: navigationMenuTriggerStyle())
+//   content   .menu.navigation-menu-content (a grid; add grid-cols-* utilities for columns)
+//   link      a.navigation-menu-link (title + description, or icon + text), .active for the current page
+@use "../mixins" as *;
+
+@layer custom {
+  .navigation-menu {
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    max-width: max-content;
+  }
+
+  .navigation-menu-list {
+    --bs-nav-gap: 0.25rem;
+
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .navigation-menu-item {
+    position: relative;
+  }
+
+  // shadcn's navigationMenuTriggerStyle().
+  .navigation-menu-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: max-content;
+    height: 2.25rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    color: var(--foreground);
+    text-decoration: none;
+    background-color: var(--background);
+    border: 0;
+    border-radius: var(--bs-radius-4);
+    outline: 0;
+    transition: color 0.15s, background-color 0.15s, box-shadow 0.15s;
+
+    &:hover,
+    &:focus {
+      color: var(--accent-foreground);
+      background-color: var(--accent);
+    }
+
+    &.show,
+    &.active,
+    &[aria-expanded="true"] {
+      color: var(--accent-foreground);
+      background-color: color-mix(in oklch, var(--accent) 50%, transparent);
+
+      &:hover,
+      &:focus {
+        background-color: var(--accent);
+      }
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    &:disabled {
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    // Chevron: shadcn's size-3, nudged down 1px, turns over while open.
+    svg {
+      position: relative;
+      top: 1px;
+      flex-shrink: 0;
+      width: 0.75rem;
+      height: 0.75rem;
+      margin-inline-start: 0.25rem;
+      transition: rotate 0.3s;
+    }
+
+    &[aria-expanded="true"] svg {
+      rotate: 180deg;
+    }
+  }
+
+  // Two classes so these beat dropdown-menu's .menu tokens whatever the file order.
+  .menu.navigation-menu-content {
+    --bs-menu-padding-x: 0.5rem;
+    --bs-menu-padding-y: 0.5rem;
+    --bs-menu-gap: 0.5rem;
+    --bs-menu-box-shadow: var(--bs-box-shadow-sm);
+
+    max-width: calc(100vw - 2rem);
+
+    &.show {
+      display: grid;
+    }
+  }
+
+  .navigation-menu-link:not(.navigation-menu-trigger) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--popover-foreground);
+    text-decoration: none;
+    border-radius: var(--bs-radius-3);
+    outline: 0;
+    transition: color 0.15s, background-color 0.15s, box-shadow 0.15s;
+
+    &:hover,
+    &:focus {
+      color: var(--accent-foreground);
+      background-color: var(--accent);
+    }
+
+    &.active,
+    &[aria-current="page"] {
+      color: var(--accent-foreground);
+      background-color: color-mix(in oklch, var(--accent) 50%, transparent);
+
+      &:hover,
+      &:focus {
+        background-color: var(--accent);
+      }
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    svg {
+      flex-shrink: 0;
+      width: 1rem;
+      height: 1rem;
+      color: var(--muted-foreground);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .navigation-menu-trigger svg {
+      transition: none;
+    }
+  }
+}

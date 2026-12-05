@@ -1,0 +1,160 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { bootstrap, VERSION } from "../../lib/build-info";
+import { builtComponents, isReleased } from "../../lib/catalog";
+import { changelogEntries } from "../../lib/changelog";
+
+const publishedVersions = new Set(changelogEntries.map((e) => e.version));
+const pendingComponents = builtComponents.filter((c) => !isReleased(c, VERSION));
+/** Earliest semver those pending components are marked for (today: 0.1.0). */
+const nextRelease =
+  pendingComponents
+    .map((c) => c.release)
+    .filter((r) => /^\d+\.\d+\.\d+$/.test(r))
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))[0] ?? null;
+/** Draft notes stay under Unreleased until that version appears in CHANGELOG.md. */
+const showUnreleased = Boolean(nextRelease) && !publishedVersions.has(nextRelease!);
+
+const bootstrapSlug = `bootstrap-${bootstrap.version.replace(/[^a-z0-9]+/gi, "-")}`;
+
+const headings = [
+  ...(showUnreleased
+    ? [
+        { depth: 2, slug: "unreleased", text: "Unreleased" },
+        { depth: 3, slug: bootstrapSlug, text: `Bootstrap ${bootstrap.version}` },
+        { depth: 3, slug: "components", text: "Components" },
+        { depth: 3, slug: "fixes", text: "Fixes" },
+      ]
+    : []),
+  ...changelogEntries.map((e) => ({ depth: 2, slug: e.version, text: e.version })),
+];
+---
+<DocsLayout
+  title="Changelog"
+  eyebrow="Docs"
+  description={`What changed in each shadcn-bootstrap release. The published package is ${VERSION}; pin Bootstrap to ${bootstrap.version}.`}
+  headings={headings}
+>
+  <p>
+    Release notes for the npm package. Version bumps come from{" "}
+    <a href="https://github.com/googleapis/release-please">release-please</a>{" "}
+    and land in the versioned sections below (from the root <code>CHANGELOG.md</code>).
+    The published package is <strong>{VERSION}</strong>. Pin Bootstrap to{" "}
+    <code>{bootstrap.version}</code> with it.
+  </p>
+
+  {showUnreleased ? (
+    <>
+      <h2 id="unreleased">Unreleased</h2>
+      <p>
+        Draft notes for <strong>{nextRelease}</strong>: work on the default branch that is not in
+        the published package (<code>{VERSION}</code>) yet. When <code>{nextRelease}</code> ships,
+        release-please writes that version below and this section goes away.
+      </p>
+
+      <h3 id={bootstrapSlug}>Bootstrap {bootstrap.version}</h3>
+      <p>
+        Dependency and docs target{" "}
+        <a href="https://blog.getbootstrap.com/2026/11/23/bootstrap-6-alpha-2/">Bootstrap 6 Alpha 2</a>{" "}
+        (up from <code>6.0.0-alpha.1</code>). See Bootstrap's{" "}
+        <a href="https://getbootstrap.com/docs/6.0/guides/migration/">Alpha 2 migration guide</a>{" "}
+        and the <a href="https://github.com/twbs/bootstrap/releases/tag/v6.0.0-alpha.2">GitHub release</a>.
+      </p>
+      <ul>
+        <li>
+          <strong>Security.</strong> Alpha 2 fixes two medium XSS advisories in Datepicker and Toggler
+          that affect Alpha 1. Upgrade if you still pin Alpha 1
+          (<a href="https://github.com/advisories/GHSA-hhp5-vh47-5858">GHSA-hhp5-vh47-5858</a>,{" "}
+          <a href="https://github.com/advisories/GHSA-pj28-6c95-2682">GHSA-pj28-6c95-2682</a>).
+        </li>
+        <li>
+          <strong>Browser floor</strong> matches Bootstrap 6 Alpha 2: Chrome and Edge 138+, Firefox 147+,
+          Safari 26+ (macOS and iOS). <code>browserslist</code> in this package was raised to match.
+        </li>
+        <li>
+          <strong>Combobox.</strong> Chip input is gone; editable search, multiple selection, and custom
+          values live on <code>.combobox-control</code> with <code>.form-ghost.combobox-input</code>.
+          Combobox restyles that control and ships a Multiple example, with <code>ComboboxControl</code>,{" "}
+          <code>ComboboxControlInput</code>, <code>ComboboxControlList</code> and <code>ComboboxControlItem</code>{" "}
+          for React, Vue and Angular. Button-style triggers still work
+          for single-select Combobox and Select. Multiple values submit as separate fields with the same
+          name.
+        </li>
+        <li>
+          <strong>Dialog.</strong> Default width rules leave Bootstrap's <code>.dialog-2xl</code> alone
+          (up to 1440px). Scroll locking and drawer backdrop fade-out come from Bootstrap's JS.
+        </li>
+        <li>
+          <strong>Datepicker / Calendar / Date Picker.</strong> Behavior fixes (locale display, ISO submit,
+          safer options from HTML) come from the upgraded Bootstrap plugin; our components stay thin
+          wrappers on <code>data-bs-toggle="datepicker"</code>.
+        </li>
+        <li>
+          <strong>Tabs and Collapse.</strong> Bootstrap can open a pane or section from a URL fragment
+          when you add <code>data-bs-hash</code>. No shadcn-bootstrap CSS change required.
+        </li>
+        <li>
+          <strong>Grid gutters.</strong> Rows use native CSS <code>gap</code>; keep <code>.g-*</code> /{" "}
+          <code>.gx-*</code> / <code>.gy-*</code>. This port does not restyle the grid.
+        </li>
+        <li>
+          <strong>Bridge layering.</strong> Alpha 2 still emits <code>:root</code> tokens unlayered in the
+          compiled CSS, so the bridge stays unlayered and must load after Bootstrap.
+        </li>
+      </ul>
+
+      <h3 id="components">Components</h3>
+      <ul>
+        <li>
+          <strong>{pendingComponents.length}</strong> built components are marked for{" "}
+          <code>{nextRelease}</code> (CSS plus React, Vue and Angular). They show as Built · unreleased
+          on <a href="/docs/components/">Components</a> until that version publishes.
+        </li>
+      </ul>
+
+      <h3 id="fixes">Fixes</h3>
+      <p>Changes to parts that are already in <code>{VERSION}</code>.</p>
+      <ul>
+        <li>
+          <strong>Checkbox and Switch (Vue).</strong> <code>default-checked</code> now sets the initial
+          state. Before, it was ignored.
+        </li>
+        <li>
+          <strong>Input and Textarea (Vue).</strong> A new <code>default-value</code> prop sets an initial
+          value without <code>v-model</code>. A plain <code>value</code> attribute was cleared on mount.
+        </li>
+        <li>
+          <strong>Switch (React).</strong> The file now starts with <code>"use client"</code>, so a Next.js
+          server component can import it.
+        </li>
+        <li>
+          <strong>TypeScript.</strong> <code>import "shadcn-bootstrap"</code> now type-checks when{" "}
+          <code>noUncheckedSideEffectImports</code> is on, as in Vite's templates.
+        </li>
+        <li>
+          <strong>CSS bundle.</strong> <code>@charset</code> is now the first line of the unminified
+          bundle. It sat in the middle of the file, where browsers ignore it.
+        </li>
+      </ul>
+    </>
+  ) : null}
+
+  {changelogEntries.map((entry) => (
+    <>
+      <h2 id={entry.version}>
+        {entry.href ? <a href={entry.href}>{entry.version}</a> : entry.version}
+        {entry.date ? <span class="fg-3 fw-normal"> · {entry.date}</span> : null}
+      </h2>
+      {entry.sections.map((section) => (
+        <>
+          {section.heading ? <h3>{section.heading}</h3> : null}
+          {section.items.length ? (
+            <ul>
+              {section.items.map((item) => <li set:html={item} />)}
+            </ul>
+          ) : null}
+        </>
+      ))}
+    </>
+  ))}
+</DocsLayout>

@@ -1,0 +1,26 @@
+// Progress: shadcn's thin bar on Bootstrap 6's .progress.
+//
+//   .progress[role=progressbar][aria-valuenow][aria-valuemin][aria-valuemax]
+//     .progress-bar[style="width: 66%"]
+//
+// Track is --primary at 20%, the bar is --primary, fully rounded, 0.5rem tall.
+// Bootstrap's own extras (.progress-bar-striped, .theme-* on the bar) keep working.
+@layer custom {
+  .progress,
+  .progress-stacked {
+    --bs-progress-height: 0.5rem;
+    --bs-progress-bg: color-mix(in oklch, var(--primary) 20%, transparent);
+    --bs-progress-border-radius: var(--bs-radius-pill);
+    --bs-progress-box-shadow: none;
+    --bs-progress-bar-color: var(--primary-foreground);
+    --bs-progress-bar-bg: var(--primary);
+    --bs-progress-bar-transition: width 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+
+    position: relative;
+    width: 100%;
+  }
+
+  .progress-bar {
+    height: 100%;
+  }
+}

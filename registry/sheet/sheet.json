@@ -1,0 +1,88 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "sheet",
+  "title": "Sheet",
+  "description": "A panel built on Drawer that slides in from any edge to show content that complements the main screen.",
+  "tier": 2,
+  "bootstrap": {
+    "classes": [
+      ".drawer",
+      ".sheet",
+      ".drawer-end",
+      ".drawer-start",
+      ".drawer-top",
+      ".drawer-bottom",
+      ".drawer-header",
+      ".drawer-title",
+      ".drawer-description",
+      ".drawer-footer",
+      ".btn-close"
+    ],
+    "js": true
+  },
+  "files": [
+    {
+      "path": "sheet.css",
+      "type": "css"
+    },
+    {
+      "path": "sheet.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/sheet.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Sheet.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SheetClose.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SheetContent.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SheetDescription.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SheetFooter.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SheetHeader.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SheetTitle.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SheetTrigger.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/sheet.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "drawer",
+    "button"
+  ],
+  "cssVars": [
+    "--background",
+    "--foreground",
+    "--muted-foreground",
+    "--border",
+    "--ring"
+  ]
+}

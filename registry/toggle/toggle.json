@@ -1,0 +1,65 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "toggle",
+  "title": "Toggle",
+  "description": "A two-state button that can be either on or off.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      ".btn",
+      ".toggle",
+      ".toggle-outline",
+      ".btn-sm",
+      ".btn-lg"
+    ],
+    "js": true
+  },
+  "files": [
+    {
+      "path": "toggle.css",
+      "type": "css"
+    },
+    {
+      "path": "toggle.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/toggle.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Toggle.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/toggle.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "cssVars": [
+    "--foreground",
+    "--muted",
+    "--muted-foreground",
+    "--accent",
+    "--accent-foreground",
+    "--input",
+    "--ring"
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "classes": "btn toggle"
+    },
+    {
+      "name": "outline",
+      "classes": "btn toggle toggle-outline"
+    }
+  ]
+}

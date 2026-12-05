@@ -1,0 +1,100 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "command",
+  "title": "Command",
+  "description": "Command menu for search and quick actions.",
+  "tier": 3,
+  "bootstrap": {
+    "classes": [
+      ".command",
+      ".command-dialog",
+      ".command-input-wrapper",
+      ".command-input",
+      ".command-list",
+      ".command-empty",
+      ".command-group",
+      ".command-group-heading",
+      ".command-item",
+      ".command-shortcut",
+      ".command-separator",
+      ".dialog",
+      ".dialog-header",
+      ".dialog-title",
+      ".dialog-description",
+      ".visually-hidden"
+    ],
+    "js": true
+  },
+  "files": [
+    {
+      "path": "command.css",
+      "type": "css"
+    },
+    {
+      "path": "command.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/command.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Command.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/CommandDialog.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/CommandEmpty.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/CommandGroup.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/CommandInput.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/CommandItem.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/CommandList.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/CommandSeparator.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/CommandShortcut.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/command.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "dialog"
+  ],
+  "cssVars": [
+    "--popover",
+    "--popover-foreground",
+    "--foreground",
+    "--muted-foreground",
+    "--accent",
+    "--accent-foreground",
+    "--border",
+    "--radius",
+    "--ring"
+  ]
+}

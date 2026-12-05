@@ -1,0 +1,147 @@
+// Input Group: shadcn's input group on Bootstrap 6's .input-group. The group draws
+// the input's border and ring; the input and its addons sit inside it.
+//
+//   <div class="input-group">
+//     <span class="input-group-text"><svg …/></span>       addon before the input
+//     <input class="form-control" placeholder="Search…">
+//     <span class="input-group-text">12 results</span>     addon after the input
+//   </div>
+//
+//   .input-group-text-block-start / -block-end   addon on its own row above / below
+@use "../mixins" as *;
+
+@layer custom {
+  .input-group {
+    --bs-input-group-addon-padding-y: 0;
+    --bs-input-group-addon-padding-x: 0.75rem;
+    --bs-input-group-addon-font-size: 0.875rem;
+    --bs-input-group-addon-line-height: 1.25rem;
+    --bs-input-group-addon-color: var(--muted-foreground);
+    --bs-input-group-addon-bg: transparent;
+    --bs-input-group-addon-border-color: transparent;
+
+    min-width: 0;
+    min-height: 2.25rem;
+    background-color: light-dark(transparent, color-mix(in oklch, var(--input) 30%, transparent));
+    border: 1px solid var(--input);
+    border-radius: var(--bs-radius-5);
+    box-shadow: $shadow-xs;
+    transition: border-color 0.15s ease, outline-color 0.15s ease;
+
+    // Everything inside is borderless; the group is the box.
+    > * {
+      margin: 0 !important; // stylelint-disable-line declaration-no-important
+      border-radius: 0 !important; // stylelint-disable-line declaration-no-important
+    }
+
+    > .form-control {
+      --bs-control-bg: transparent;
+      --bs-control-border-color: transparent;
+
+      min-height: calc(2.25rem - 2px);
+      box-shadow: none;
+
+      // The group draws the border, ring and disabled fade, so the control's own
+      // focus, invalid and disabled styles are switched off here.
+      &:focus-visible,
+      &:focus-within,
+      &[aria-invalid="true"],
+      &.is-invalid {
+        border-color: transparent;
+        outline: 0;
+      }
+
+      &:disabled {
+        opacity: 1;
+      }
+    }
+
+    // stylelint-disable-next-line selector-no-qualifying-type
+    > textarea.form-control {
+      padding-block: 0.75rem;
+    }
+
+    // Inline addons sit tighter against the input (block addons keep their padding).
+    > .input-group-text:not(:last-child, .input-group-text-block-start, .input-group-text-block-end) {
+      padding-inline-end: 0;
+    }
+
+    > .form-control + .input-group-text:not(.input-group-text-block-start, .input-group-text-block-end) {
+      padding-inline-start: 0;
+    }
+
+    &:has(> .form-control:focus-visible) {
+      border-color: var(--ring);
+
+      @include focus-ring;
+    }
+
+    &:has([aria-invalid="true"], .is-invalid) {
+      border-color: var(--destructive);
+      outline-color: var(--bs-danger-focus-ring);
+    }
+
+    &:has(> .form-control:disabled) {
+      opacity: 0.5;
+
+      > * {
+        cursor: not-allowed;
+      }
+    }
+
+    &:has(> .input-group-text-block-start, > .input-group-text-block-end) {
+      flex-wrap: wrap;
+    }
+  }
+
+  .input-group-text {
+    gap: 0.5rem;
+    justify-content: flex-start;
+    cursor: text;
+    user-select: none;
+
+    // Icons: shadcn's size-4.
+    svg {
+      flex-shrink: 0;
+      width: 1rem;
+      height: 1rem;
+    }
+
+    // Buttons inside an addon: compact ghost buttons.
+    .btn {
+      --bs-btn-min-height: 1.5rem;
+      --bs-btn-padding-x: 0.5rem;
+      --bs-btn-font-size: 0.875rem;
+
+      cursor: pointer;
+      box-shadow: none;
+
+      &.btn-icon {
+        --bs-btn-min-height: 1.5rem;
+
+        width: 1.5rem;
+      }
+    }
+
+    // Inline addons holding a button sit closer to the edge; block addons line up with the text.
+    &:has(.btn):not(.input-group-text-block-start, .input-group-text-block-end) {
+      padding-inline: 0.375rem;
+    }
+  }
+
+  .input-group-text-block-start,
+  .input-group-text-block-end {
+    width: 100%;
+    padding-block: 0.75rem;
+  }
+
+  .input-group-text-block-start {
+    order: -1;
+    padding-bottom: 0;
+  }
+
+  .input-group-text-block-end {
+    order: 1;
+    padding-top: 0;
+  }
+}

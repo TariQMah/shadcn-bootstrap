@@ -1,0 +1,56 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "resizable",
+  "title": "Resizable",
+  "description": "Accessible resizable panel groups and layouts.",
+  "tier": 3,
+  "bootstrap": {
+    "classes": [
+      ".resizable-panel-group",
+      ".resizable-panel",
+      ".resizable-handle",
+      ".resizable-handle-grip"
+    ],
+    "js": false
+  },
+  "files": [
+    {
+      "path": "resizable.css",
+      "type": "css"
+    },
+    {
+      "path": "resizable.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/resizable.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/ResizablePanelGroup.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ResizablePanel.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ResizableHandle.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/resizable.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": [
+    "--border",
+    "--muted-foreground",
+    "--ring"
+  ]
+}

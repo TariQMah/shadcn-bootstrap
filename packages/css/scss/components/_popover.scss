@@ -1,0 +1,191 @@
+// Popover: shadcn's PopoverContent on Bootstrap 6's .popover.
+//
+// Markup (native popover, so the content is ordinary markup: forms, buttons, icons):
+//   <button class="btn btn-outline" popovertarget="p1">Open</button>     PopoverTrigger
+//   <div class="popover" role="dialog" id="p1" popover>                   PopoverContent
+//     <div class="popover-header">                                        PopoverHeader
+//       <div class="popover-title">…</div>                                PopoverTitle
+//       <p class="popover-description">…</p>                              PopoverDescription
+//     </div>
+//   </div>
+//   data-side="top|right|bottom|left" (default bottom), data-align="start|center|end" (default center)
+//   --sb-popover-offset sets shadcn's sideOffset (default 4px).
+//
+// The browser opens and closes it (top layer, light dismiss, Escape). CSS anchor positioning
+// places it: the trigger directly before an open popover becomes its anchor. Without anchor
+// positioning the popover shows centered in the viewport.
+//
+// Popovers Bootstrap's JS builds (data-bs-toggle="popover", text from data-bs-title /
+// data-bs-content) get the same look: the header is the title, the body the description.
+@layer custom {
+  .popover {
+    --bs-popover-max-width: calc(100vw - 1rem);
+    --bs-popover-font-size: 0.875rem;
+    --bs-popover-bg: var(--popover);
+    --bs-popover-border-color: var(--border);
+    --bs-popover-border-radius: var(--bs-radius-4);
+    --bs-popover-inner-border-radius: calc(var(--bs-radius-4) - 1px);
+    --bs-popover-box-shadow: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
+    --bs-popover-header-padding-x: 1rem;
+    --bs-popover-header-padding-y: 1rem;
+    --bs-popover-header-font-size: 0.875rem;
+    --bs-popover-header-color: var(--popover-foreground);
+    --bs-popover-header-bg: transparent;
+    --bs-popover-body-padding-x: 1rem;
+    --bs-popover-body-padding-y: 1rem;
+    --bs-popover-body-color: var(--popover-foreground);
+    --bs-popover-transition-property: opacity, scale;
+
+    width: 18rem;
+    color: var(--popover-foreground);
+    scale: 0.95;
+
+    &.show {
+      scale: 1;
+    }
+
+    // shadcn's popover has no arrow.
+    .popover-arrow {
+      display: none;
+    }
+  }
+
+  @starting-style {
+    .popover:not(.popover-instant).show {
+      scale: 0.95;
+    }
+  }
+
+  .popover-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-block-end: 0;
+    font-weight: 500;
+    line-height: 1.25rem;
+    border-block-end: 0;
+
+    // Bootstrap's notch under a bottom arrow.
+    &::before {
+      display: none;
+    }
+
+    // Under a title, Bootstrap's body plays shadcn's description.
+    + .popover-body {
+      padding-block-start: 0.25rem;
+      color: var(--muted-foreground);
+    }
+  }
+
+  .popover-title {
+    margin: 0;
+    font-weight: 500;
+    line-height: 1.25rem;
+  }
+
+  .popover-description {
+    margin: 0;
+    font-weight: 400;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+  }
+
+  // Native popover: PopoverContent.
+  .popover[popover] {
+    padding: 1rem;
+    overflow: visible;
+    transform-origin: top center;
+
+    // [popover] hides closed popovers in the UA sheet, which Bootstrap's display: block beats.
+    &:not(:popover-open) {
+      display: none;
+    }
+
+    &:popover-open {
+      opacity: 1;
+      scale: 1;
+    }
+
+    .popover-header {
+      padding: 0;
+      font-weight: 400;
+    }
+
+    &:focus-visible {
+      outline: 0;
+    }
+  }
+
+  @starting-style {
+    .popover[popover]:popover-open {
+      opacity: 0;
+      scale: 0.95;
+    }
+  }
+
+  @supports (position-area: block-end) {
+    // Name the trigger only while its popover is open, so one name serves every popover
+    // on the page (popover="auto" keeps one open at a time).
+    :has(+ .popover[popover]:popover-open) {
+      anchor-name: --sb-popover;
+    }
+
+    .popover[popover] {
+      --sb-popover-offset: 4px;
+
+      position-anchor: --sb-popover;
+      position-area: block-end;
+      position-try-fallbacks: flip-block;
+      inset: auto;
+      margin: var(--sb-popover-offset) 0;
+
+      &[data-align="start"] { position-area: block-end span-inline-end; }
+      &[data-align="end"] { position-area: block-end span-inline-start; }
+
+      &[data-side="top"] {
+        position-area: block-start;
+        transform-origin: bottom center;
+
+        &[data-align="start"] { position-area: block-start span-inline-end; }
+        &[data-align="end"] { position-area: block-start span-inline-start; }
+      }
+
+      // Right and left follow the reading direction, like Bootstrap's placements. The scale
+      // grows from the trigger's side.
+      &:is([data-side="right"], [data-side="left"]) {
+        position-try-fallbacks: flip-inline;
+        margin: 0 var(--sb-popover-offset);
+      }
+
+      &[data-side="right"],
+      &[data-side="left"]:dir(rtl) {
+        transform-origin: left center;
+      }
+
+      &[data-side="left"],
+      &[data-side="right"]:dir(rtl) {
+        transform-origin: right center;
+      }
+
+      &[data-side="right"] {
+        position-area: inline-end;
+
+        &[data-align="start"] { position-area: inline-end span-block-end; }
+        &[data-align="end"] { position-area: inline-end span-block-start; }
+      }
+
+      &[data-side="left"] {
+        position-area: inline-start;
+
+        &[data-align="start"] { position-area: inline-start span-block-end; }
+        &[data-align="end"] { position-area: inline-start span-block-start; }
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .popover[popover] {
+      transition: opacity 0.15s ease-out, scale 0.15s ease-out;
+    }
+  }
+}

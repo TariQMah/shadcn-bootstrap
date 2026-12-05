@@ -35,7 +35,10 @@
   "style": "dist/css/shadcn-bootstrap.min.css",
   "jsdelivr": "dist/css/shadcn-bootstrap.min.css",
   "exports": {
-    ".": "./dist/css/shadcn-bootstrap.min.css",
+    ".": {
+      "types": "./dist/css/shadcn-bootstrap.d.ts",
+      "default": "./dist/css/shadcn-bootstrap.min.css"
+    },
     "./tokens.css": "./dist/css/tokens.css",
     "./bridge.css": "./dist/css/bridge.css",
     "./themes/*": "./dist/css/themes/*",
@@ -44,7 +47,7 @@
     "./dist/*": "./dist/*"
   },
   "peerDependencies": {
-    "bootstrap": "^6.0.0-alpha.1"
+    "bootstrap": "^6.0.0-alpha.2"
   },
   "peerDependenciesMeta": {
     "bootstrap": {
@@ -52,19 +55,21 @@
     }
   },
   "workspaces": [
-    "docs"
+    "docs",
+    "typecheck"
   ],
   "browserslist": [
-    "chrome >= 130",
-    "edge >= 130",
-    "firefox >= 132",
-    "safari >= 18"
+    "chrome >= 138",
+    "edge >= 138",
+    "firefox >= 147",
+    "safari >= 26"
   ],
   "scripts": {
     "build:css": "node scripts/build-css.mjs",
     "build:registry": "node scripts/build-registry.mjs",
     "build": "npm run build:css && npm run build:registry && npm run build:plan",
     "lint": "stylelint \"packages/css/**/*.scss\"",
+    "typecheck": "node scripts/typecheck-registry.mjs",
     "docs:dev": "npm run dev -w docs",
     "docs:build": "npm run build && npm run build -w docs",
     "build:plan": "node scripts/build-plan.mjs"
@@ -72,7 +77,7 @@
   "devDependencies": {
     "ajv": "8.20.0",
     "autoprefixer": "10.7.0",
-    "bootstrap": "6.0.0-alpha.1",
+    "bootstrap": "6.0.0-alpha.2",
     "cssnano": "9.9.0",
     "postcss": "8.5.33",
     "sass": "1.108.2",

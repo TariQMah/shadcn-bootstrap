@@ -1,0 +1,61 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "date-picker",
+  "title": "Date Picker",
+  "description": "A date picker component with range and presets.",
+  "tier": 2,
+  "bootstrap": {
+    "classes": [
+      ".date-picker",
+      ".date-picker-trigger",
+      ".form-control",
+      "[data-vc=calendar]"
+    ],
+    "js": true
+  },
+  "files": [
+    {
+      "path": "date-picker.css",
+      "type": "css"
+    },
+    {
+      "path": "date-picker.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/date-picker.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/DatePicker.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/DatePickerTrigger.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/date-picker.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "input",
+    "button",
+    "calendar"
+  ],
+  "cssVars": [
+    "--background",
+    "--foreground",
+    "--muted-foreground",
+    "--border",
+    "--input",
+    "--ring",
+    "--destructive",
+    "--radius"
+  ]
+}

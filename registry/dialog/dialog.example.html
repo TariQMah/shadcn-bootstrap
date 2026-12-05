@@ -1,0 +1,74 @@
+<!-- example: Edit profile -->
+<button type="button" class="btn btn-outline" data-bs-toggle="dialog" data-bs-target="#dialog-demo" aria-haspopup="dialog" aria-controls="dialog-demo">Open Dialog</button>
+<dialog class="dialog" id="dialog-demo" aria-labelledby="dialog-demo-title" aria-describedby="dialog-demo-description" style="width: 425px">
+  <div class="dialog-header">
+    <h2 class="dialog-title" id="dialog-demo-title">Edit profile</h2>
+    <p class="dialog-description" id="dialog-demo-description">Make changes to your profile here. Click save when you're done.</p>
+  </div>
+  <div class="d-grid gap-5">
+    <div class="d-grid gap-4">
+      <label class="form-label mb-0" for="dialog-demo-name">Name</label>
+      <input class="form-control" id="dialog-demo-name" name="name" value="Pedro Duarte">
+    </div>
+    <div class="d-grid gap-4">
+      <label class="form-label mb-0" for="dialog-demo-username">Username</label>
+      <input class="form-control" id="dialog-demo-username" name="username" value="@peduarte">
+    </div>
+  </div>
+  <div class="dialog-footer">
+    <button type="button" class="btn btn-outline" data-bs-dismiss="dialog">Cancel</button>
+    <button type="submit" class="btn btn-solid theme-primary">Save changes</button>
+  </div>
+  <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+</dialog>
+
+<!-- example: Custom close button -->
+<button type="button" class="btn btn-outline" data-bs-toggle="dialog" data-bs-target="#dialog-share" aria-haspopup="dialog" aria-controls="dialog-share">Share</button>
+<dialog class="dialog" id="dialog-share" aria-labelledby="dialog-share-title" aria-describedby="dialog-share-description" style="width: 28rem">
+  <div class="dialog-header">
+    <h2 class="dialog-title" id="dialog-share-title">Share link</h2>
+    <p class="dialog-description" id="dialog-share-description">Anyone who has this link will be able to view this.</p>
+  </div>
+  <div class="d-flex align-items-center gap-3">
+    <div class="d-grid flex-grow-1 gap-3">
+      <label class="form-label mb-0 visually-hidden" for="dialog-share-link">Link</label>
+      <input class="form-control" id="dialog-share-link" value="https://ui.shadcn.com/docs/installation" readonly>
+    </div>
+  </div>
+  <div class="dialog-footer sm:justify-content-start">
+    <button type="button" class="btn btn-solid theme-secondary" data-bs-dismiss="dialog">Close</button>
+  </div>
+  <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+</dialog>
+
+<!-- example: No close button -->
+<button type="button" class="btn btn-outline" data-bs-toggle="dialog" data-bs-target="#dialog-no-close" aria-haspopup="dialog" aria-controls="dialog-no-close">No Close Button</button>
+<dialog class="dialog" id="dialog-no-close" aria-labelledby="dialog-no-close-title" aria-describedby="dialog-no-close-description">
+  <div class="dialog-header">
+    <h2 class="dialog-title" id="dialog-no-close-title">No Close Button</h2>
+    <p class="dialog-description" id="dialog-no-close-description">This dialog has no close button in the corner. Press Escape or click outside to close it.</p>
+  </div>
+</dialog>
+
+<!-- example: Scrollable content -->
+<button type="button" class="btn btn-outline" data-bs-toggle="dialog" data-bs-target="#dialog-scroll" aria-haspopup="dialog" aria-controls="dialog-scroll">Scrollable Content</button>
+<dialog class="dialog" id="dialog-scroll" aria-labelledby="dialog-scroll-title" aria-describedby="dialog-scroll-description">
+  <div class="dialog-header">
+    <h2 class="dialog-title" id="dialog-scroll-title">Terms of Service</h2>
+    <p class="dialog-description" id="dialog-scroll-description">Please read the terms below. The footer stays in view while the content scrolls.</p>
+  </div>
+  <div class="d-grid gap-5 overflow-y-auto" style="max-height: 50vh" tabindex="0" aria-label="Terms">
+    <p class="mb-0">These terms govern your use of the service. By creating an account you agree to follow them, and to keep your login details private.</p>
+    <p class="mb-0">You own the content you upload. You grant us a license to store, display and back it up so that the service can work as described.</p>
+    <p class="mb-0">We may update these terms from time to time. When we make a material change we will tell you by email at least 30 days in advance.</p>
+    <p class="mb-0">Paid plans renew automatically at the end of each billing period. You can cancel at any time from your account settings.</p>
+    <p class="mb-0">We may suspend accounts that abuse the service, send spam, or attempt to access data that does not belong to them.</p>
+    <p class="mb-0">The service is provided as is. To the extent the law allows, we are not liable for indirect or consequential losses.</p>
+    <p class="mb-0">If you have questions about these terms, contact our support team and we will get back to you within two business days.</p>
+  </div>
+  <div class="dialog-footer">
+    <button type="button" class="btn btn-outline" data-bs-dismiss="dialog">Decline</button>
+    <button type="button" class="btn btn-solid theme-primary" data-bs-dismiss="dialog">Accept</button>
+  </div>
+  <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+</dialog>

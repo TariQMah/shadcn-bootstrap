@@ -1,0 +1,48 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "scroll-area",
+  "title": "Scroll Area",
+  "description": "Augments native scroll functionality for custom, cross-browser styling.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      ".scroll-area",
+      ".scroll-area-scrollbar"
+    ]
+  },
+  "files": [
+    {
+      "path": "scroll-area.css",
+      "type": "css"
+    },
+    {
+      "path": "scroll-area.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/scroll-area.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/ScrollArea.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ScrollBar.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/scroll-area.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": [
+    "--border",
+    "--ring"
+  ]
+}

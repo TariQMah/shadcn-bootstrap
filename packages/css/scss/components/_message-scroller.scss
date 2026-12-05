@@ -1,0 +1,29 @@
+// Message Scroller: shadcn's conversation scroll frame. Bootstrap 6 has no chat
+// widget, so this is a custom layout (.message-scroller). Always composed with
+// .scroll-area, which supplies the scrolling, thin themed scrollbar and focus
+// ring. Anchoring, streaming follow, and history restore are out of scope; this
+// is presentational only.
+//
+//   .message-scroller.scroll-area
+//     .message-scroller-content
+@layer custom {
+  .message-scroller {
+    --bs-message-scroller-gap: 1rem;
+    --bs-message-scroller-padding: 1rem;
+
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .message-scroller-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bs-message-scroller-gap);
+    flex-shrink: 0; // grow with the messages instead of shrinking to the frame
+    min-height: 100%;
+    padding: var(--bs-message-scroller-padding);
+  }
+}

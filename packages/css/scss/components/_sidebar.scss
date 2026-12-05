@@ -1,0 +1,717 @@
+// Sidebar: shadcn's sidebar. From md (768px) up it is a column beside the page; below md it is
+// Bootstrap 6's responsive drawer (.md:drawer on a <dialog>), opened by the trigger.
+//
+//   <div class="sidebar-wrapper">                                           SidebarProvider
+//     <dialog class="sidebar md:drawer drawer-start" id="app-sidebar" aria-label="Sidebar"
+//             data-state="expanded" data-collapsible="icon" data-variant="sidebar" data-side="left"
+//             data-bs-attribute="data-state" data-bs-value="collapsed">    Sidebar
+//       <div class="sidebar-inner">
+//         <div class="sidebar-header">…</div>
+//         <div class="sidebar-content">
+//           <div class="sidebar-group">
+//             <div class="sidebar-group-label">Application</div>
+//             <div class="sidebar-group-content">
+//               <ul class="sidebar-menu">
+//                 <li class="sidebar-menu-item"><a class="sidebar-menu-button active" href="#"><svg>…</svg><span>Home</span></a></li>
+//               </ul>
+//             </div>
+//           </div>
+//         </div>
+//         <div class="sidebar-footer">…</div>
+//         <button type="button" class="sidebar-rail" data-bs-toggle="toggler" data-bs-target="#app-sidebar" …></button>
+//       </div>
+//     </dialog>
+//     <main class="sidebar-inset">
+//       <span class="sidebar-trigger">
+//         <button class="btn btn-text btn-icon sidebar-trigger-mobile" data-bs-toggle="drawer" data-bs-target="#app-sidebar">…</button>
+//         <button class="btn btn-text btn-icon sidebar-trigger-desktop" data-bs-toggle="toggler" data-bs-target="#app-sidebar">…</button>
+//       </span>
+//       …
+//     </main>
+//   </div>
+//
+// data-state="collapsed" (toggled by Bootstrap's toggler, or by the framework components) collapses
+// the desktop column: data-collapsible="offcanvas" slides it away, "icon" shrinks it to icons,
+// "none" never collapses (and renders a plain <div class="sidebar">, no drawer).
+// data-variant: sidebar | floating | inset. data-side: left (inline-start) | right (inline-end).
+// Widths: --sb-sidebar-width (16rem), --sb-sidebar-width-icon (3rem), --sb-sidebar-width-mobile (18rem).
+@use "../mixins" as *;
+
+$desktop: 768px; // Bootstrap's md, which .md:drawer switches at.
+$duration: 0.2s;
+$icon: '.sidebar[data-state="collapsed"][data-collapsible="icon"]';
+$offcanvas: '.sidebar[data-state="collapsed"][data-collapsible="offcanvas"]';
+
+// The wrapper holding a matching sidebar as a child, or as a grandchild (Angular's <sb-sidebar>
+// host sits between them with display: contents).
+@function with-sidebar($sidebar) {
+  @return ".sidebar-wrapper:has(> #{$sidebar}, > * > #{$sidebar})";
+}
+
+@mixin sidebar-ring {
+  outline: 0;
+
+  &:focus-visible {
+    box-shadow: 0 0 0 2px var(--sidebar-ring);
+  }
+}
+
+@layer custom {
+  .sidebar-wrapper {
+    --sb-sidebar-width: 16rem;
+    --sb-sidebar-width-icon: 3rem;
+    --sb-sidebar-width-mobile: 18rem;
+
+    display: flex;
+    width: 100%;
+    min-height: 100svh;
+    overflow-x: clip;
+  }
+
+  #{with-sidebar('.sidebar[data-variant="inset"]')} {
+    background-color: var(--sidebar);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Sidebar (the <dialog>). Below md, Bootstrap's drawer positions and animates it.
+  // ---------------------------------------------------------------------------
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    color: var(--sidebar-foreground);
+  }
+
+  // Sets the drawer's properties, not its --bs-drawer-* tokens, like _drawer.scss (alpha.1
+  // emitted those tokens outside any cascade layer; alpha 2 moved them into components).
+  @media (width < $desktop) {
+    .sidebar[class*=":drawer"] {
+      inset-block: 0;
+      width: var(--sb-sidebar-width-mobile);
+      max-width: 100%;
+      max-height: 100%;
+      background-color: var(--sidebar);
+      border: 0 solid var(--sidebar-border);
+      border-radius: 0;
+
+      &.drawer-start {
+        inset-inline-start: 0;
+        border-inline-end-width: 1px;
+      }
+
+      &.drawer-end {
+        inset-inline-end: 0;
+        border-inline-start-width: 1px;
+      }
+    }
+  }
+
+  .sidebar-inner {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    background-color: var(--sidebar);
+  }
+
+  @media (width >= $desktop) {
+    .sidebar {
+      flex: none;
+      padding: 0;
+    }
+
+    .sidebar[data-side="right"] {
+      order: 1;
+    }
+
+    .sidebar-inner {
+      --sb-sidebar-gap: 0rem;
+
+      position: sticky;
+      top: var(--sb-sidebar-gap);
+      z-index: 1;
+      width: var(--sb-sidebar-width);
+      max-height: calc(100svh - 2 * var(--sb-sidebar-gap));
+      margin: var(--sb-sidebar-gap);
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition:
+          width $duration linear,
+          margin $duration linear,
+          visibility $duration linear;
+      }
+    }
+
+    .sidebar[data-variant="sidebar"] > .sidebar-inner {
+      border-inline-end: 1px solid var(--sidebar-border);
+    }
+
+    .sidebar[data-variant="sidebar"][data-side="right"] > .sidebar-inner {
+      border-inline-start: 1px solid var(--sidebar-border);
+      border-inline-end: 0;
+    }
+
+    .sidebar:is([data-variant="floating"], [data-variant="inset"]) > .sidebar-inner {
+      --sb-sidebar-gap: 0.5rem;
+    }
+
+    .sidebar[data-variant="floating"] > .sidebar-inner {
+      border: 1px solid var(--sidebar-border);
+      border-radius: var(--bs-radius-6);
+      box-shadow: var(--bs-box-shadow-sm);
+    }
+
+    // Collapsed, offcanvas: the column slides out past its own edge.
+    #{$offcanvas} > .sidebar-inner {
+      margin-inline-start: calc(-1 * (var(--sb-sidebar-width) + var(--sb-sidebar-gap)));
+      visibility: hidden;
+    }
+
+    #{$offcanvas}[data-side="right"] > .sidebar-inner {
+      margin-inline: var(--sb-sidebar-gap) calc(-1 * (var(--sb-sidebar-width) + var(--sb-sidebar-gap)));
+    }
+
+    // Collapsed, icon: a narrow column of icon buttons.
+    #{$icon} > .sidebar-inner {
+      width: var(--sb-sidebar-width-icon);
+    }
+
+    #{$icon}:is([data-variant="floating"], [data-variant="inset"]) > .sidebar-inner {
+      width: calc(var(--sb-sidebar-width-icon) + 2px);
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Rail: a thin hit area on the column's edge that toggles it (desktop only).
+  // ---------------------------------------------------------------------------
+  .sidebar-rail {
+    display: none;
+  }
+
+  @media (width >= $desktop) {
+    .sidebar-rail {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: -0.5rem;
+      z-index: 2;
+      display: flex;
+      width: 1rem;
+      padding: 0;
+      cursor: ew-resize;
+      visibility: visible;
+      background-color: transparent;
+      border: 0;
+      outline: 0;
+      transition: background-color $duration linear;
+
+      &::after {
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: calc(50% - 1px);
+        width: 2px;
+        content: "";
+      }
+
+      &:hover::after {
+        background-color: var(--sidebar-border);
+      }
+    }
+
+    .sidebar[data-side="right"] .sidebar-rail {
+      inset-inline: -0.5rem auto;
+    }
+
+    #{$offcanvas} .sidebar-rail {
+      inset-inline-end: calc(-1rem - var(--sb-sidebar-gap));
+
+      &::after {
+        inset-inline-start: 100%;
+      }
+
+      &:hover {
+        background-color: var(--sidebar);
+      }
+    }
+
+    #{$offcanvas}[data-side="right"] .sidebar-rail {
+      inset-inline: calc(-1rem - var(--sb-sidebar-gap)) auto;
+
+      &::after {
+        inset-inline-start: -2px;
+      }
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Inset: the page beside the sidebar.
+  // ---------------------------------------------------------------------------
+  .sidebar-inset {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    background-color: var(--background);
+  }
+
+  @media (width >= $desktop) {
+    #{with-sidebar('.sidebar[data-variant="inset"]')} > .sidebar-inset {
+      margin: 0.5rem;
+      margin-inline-start: 0;
+      border-radius: var(--bs-radius-7);
+      box-shadow: var(--bs-box-shadow-sm);
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition: margin $duration linear;
+      }
+    }
+
+    #{with-sidebar('.sidebar[data-variant="inset"][data-side="right"]')} > .sidebar-inset {
+      margin-inline: 0.5rem 0;
+    }
+
+    #{with-sidebar('.sidebar[data-variant="inset"][data-state="collapsed"]')} > .sidebar-inset {
+      margin-inline: 0.5rem;
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Trigger: the drawer toggle below md, the collapse toggle from md up.
+  // ---------------------------------------------------------------------------
+  .sidebar-trigger {
+    display: contents;
+
+    > .btn {
+      --bs-btn-min-height: 1.75rem;
+
+      height: 1.75rem;
+    }
+  }
+
+  .sidebar-trigger-desktop {
+    display: none;
+  }
+
+  @media (width >= $desktop) {
+    .sidebar-trigger-mobile {
+      display: none;
+    }
+
+    .sidebar-trigger-desktop {
+      display: inline-flex;
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Sections
+  // ---------------------------------------------------------------------------
+  .sidebar-header,
+  .sidebar-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+
+  .sidebar-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-height: 0;
+    overflow: auto;
+  }
+
+  .sidebar-separator {
+    width: auto;
+    margin: 0 0.5rem;
+    color: var(--sidebar-border);
+    border: 0;
+    border-block-start: 1px solid var(--sidebar-border);
+    opacity: 1;
+  }
+
+  .sidebar-input.form-control {
+    --bs-control-min-height: 2rem;
+    --bs-control-bg: var(--background);
+
+    width: 100%;
+    box-shadow: none;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Groups
+  // ---------------------------------------------------------------------------
+  .sidebar-group {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    padding: 0.5rem;
+  }
+
+  .sidebar-group-label {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    width: 100%;
+    height: 2rem;
+    padding: 0 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: color-mix(in oklch, var(--sidebar-foreground) 70%, transparent);
+    text-align: start;
+    text-decoration: none;
+    background: none;
+    border: 0;
+    border-radius: var(--bs-radius-4);
+
+    @include sidebar-ring;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        margin $duration linear,
+        opacity $duration linear;
+    }
+
+    svg {
+      flex-shrink: 0;
+      width: 1rem;
+      height: 1rem;
+    }
+  }
+
+  .sidebar-group-action,
+  .sidebar-menu-action {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    aspect-ratio: 1;
+    padding: 0;
+    color: var(--sidebar-foreground);
+    background-color: transparent;
+    border: 0;
+    border-radius: var(--bs-radius-4);
+
+    @include sidebar-ring;
+
+    &:hover {
+      color: var(--sidebar-accent-foreground);
+      background-color: var(--sidebar-accent);
+    }
+
+    // A bigger hit area on touch screens.
+    &::after {
+      position: absolute;
+      inset: -0.5rem;
+      content: "";
+    }
+
+    @media (width >= $desktop) {
+      &::after {
+        display: none;
+      }
+    }
+
+    svg {
+      flex-shrink: 0;
+      width: 1rem;
+      height: 1rem;
+    }
+  }
+
+  .sidebar-group-action {
+    top: 0.875rem;
+    inset-inline-end: 0.75rem;
+  }
+
+  .sidebar-group-content {
+    width: 100%;
+    font-size: 0.875rem;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Menu
+  // ---------------------------------------------------------------------------
+  .sidebar-menu,
+  .sidebar-menu-sub {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  .sidebar-menu {
+    width: 100%;
+  }
+
+  .sidebar-menu-item,
+  .sidebar-menu-sub-item {
+    position: relative;
+  }
+
+  .sidebar-menu-button,
+  .sidebar-menu-sub-button {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    overflow: hidden;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--sidebar-foreground);
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+    background-color: transparent;
+    border: 0;
+    border-radius: var(--bs-radius-4);
+
+    @include sidebar-ring;
+
+    &:hover,
+    &:active {
+      color: var(--sidebar-accent-foreground);
+      background-color: var(--sidebar-accent);
+    }
+
+    &.active,
+    &[aria-current="page"] {
+      color: var(--sidebar-accent-foreground);
+      background-color: var(--sidebar-accent);
+    }
+
+    &:disabled,
+    &.disabled,
+    &[aria-disabled="true"] {
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    > svg {
+      flex-shrink: 0;
+      width: 1rem;
+      height: 1rem;
+    }
+
+    > span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  .sidebar-menu-button {
+    width: 100%;
+    height: 2rem;
+    padding: 0.5rem;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        width $duration linear,
+        height $duration linear,
+        padding $duration linear;
+    }
+
+    &.active,
+    &[aria-current="page"] {
+      font-weight: 500;
+    }
+  }
+
+  .sidebar-menu-button-sm {
+    height: 1.75rem;
+    font-size: 0.75rem;
+  }
+
+  .sidebar-menu-button-lg {
+    height: 3rem;
+  }
+
+  .sidebar-menu-button-outline {
+    background-color: var(--background);
+    box-shadow: 0 0 0 1px var(--sidebar-border);
+
+    &:hover {
+      box-shadow: 0 0 0 1px var(--sidebar-accent);
+    }
+  }
+
+  .sidebar-menu-item:has(> .sidebar-menu-action) > .sidebar-menu-button {
+    padding-inline-end: 2rem;
+  }
+
+  .sidebar-menu-action {
+    top: 0.375rem;
+    inset-inline-end: 0.25rem;
+
+    .sidebar-menu-button:hover ~ & {
+      color: var(--sidebar-accent-foreground);
+    }
+
+    .sidebar-menu-button-sm ~ & {
+      top: 0.25rem;
+    }
+
+    .sidebar-menu-button-lg ~ & {
+      top: 0.625rem;
+    }
+  }
+
+  // shadcn's showOnHover.
+  @media (width >= $desktop) {
+    .sidebar-menu-action-hover {
+      opacity: 0;
+
+      .sidebar-menu-item:hover > &,
+      .sidebar-menu-item:focus-within > &,
+      &[aria-expanded="true"] {
+        opacity: 1;
+      }
+    }
+  }
+
+  .sidebar-menu-button.active ~ .sidebar-menu-action-hover {
+    color: var(--sidebar-accent-foreground);
+  }
+
+  .sidebar-menu-badge {
+    position: absolute;
+    top: 0.375rem;
+    inset-inline-end: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    padding: 0 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--sidebar-foreground);
+    pointer-events: none;
+    user-select: none;
+    border-radius: var(--bs-radius-4);
+
+    .sidebar-menu-button:hover ~ &,
+    .sidebar-menu-button.active ~ & {
+      color: var(--sidebar-accent-foreground);
+    }
+
+    .sidebar-menu-button-sm ~ & {
+      top: 0.25rem;
+    }
+
+    .sidebar-menu-button-lg ~ & {
+      top: 0.625rem;
+    }
+  }
+
+  .sidebar-menu-sub {
+    padding: 0.125rem 0.625rem;
+    margin: 0 0.875rem;
+    border-inline-start: 1px solid var(--sidebar-border);
+  }
+
+  .sidebar-menu-sub-button {
+    min-width: 0;
+    height: 1.75rem;
+    padding: 0 0.5rem;
+
+    > svg {
+      color: var(--sidebar-accent-foreground);
+    }
+  }
+
+  .sidebar-menu-sub-button-sm {
+    font-size: 0.75rem;
+  }
+
+  .sidebar-menu-skeleton {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    height: 2rem;
+    padding: 0 0.5rem;
+    border-radius: var(--bs-radius-4);
+  }
+
+  .sidebar-menu-skeleton-icon,
+  .sidebar-menu-skeleton-text {
+    background-color: var(--sidebar-accent);
+    border-radius: var(--bs-radius-4);
+    animation: sb-sidebar-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  .sidebar-menu-skeleton-icon {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .sidebar-menu-skeleton-text {
+    flex: 1;
+    max-width: var(--sb-skeleton-width, 70%);
+    height: 1rem;
+  }
+
+  @keyframes sb-sidebar-pulse {
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Collapsed to icons (desktop only)
+  // ---------------------------------------------------------------------------
+  @media (width >= $desktop) {
+    #{$icon} {
+      .sidebar-content {
+        overflow: hidden;
+      }
+
+      .sidebar-group-label {
+        margin-block-start: -2rem;
+        opacity: 0;
+      }
+
+      .sidebar-group-action,
+      .sidebar-menu-action,
+      .sidebar-menu-badge,
+      .sidebar-menu-sub {
+        display: none;
+      }
+
+      .sidebar-menu-button {
+        width: 2rem;
+        height: 2rem;
+        padding: 0.5rem;
+      }
+
+      .sidebar-menu-button-lg {
+        padding: 0;
+      }
+    }
+  }
+
+  // Menu button tooltips (data-bs-custom-class="sidebar-tooltip") only show while a sidebar
+  // is collapsed to icons, as in shadcn.
+  :root:not(:has(#{$icon})) .tooltip.sidebar-tooltip {
+    display: none;
+  }
+
+  @media (width < $desktop) {
+    .tooltip.sidebar-tooltip {
+      display: none;
+    }
+  }
+}

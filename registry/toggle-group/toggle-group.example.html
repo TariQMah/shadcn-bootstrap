@@ -1,0 +1,49 @@
+<!-- example: Default -->
+<div class="toggle-group" role="group" aria-label="Text formatting">
+  <label class="btn toggle toggle-outline btn-check"><input type="checkbox" name="format" value="bold" aria-label="Toggle bold"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8"/></svg></label>
+  <label class="btn toggle toggle-outline btn-check"><input type="checkbox" name="format" value="italic" aria-label="Toggle italic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" x2="10" y1="4" y2="4"/><line x1="14" x2="5" y1="20" y2="20"/><line x1="15" x2="9" y1="4" y2="20"/></svg></label>
+  <label class="btn toggle toggle-outline btn-check"><input type="checkbox" name="format" value="strikethrough" aria-label="Toggle strikethrough"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4H9a3 3 0 0 0-2.83 4"/><path d="M14 12a4 4 0 0 1 0 8H6"/><line x1="4" x2="20" y1="12" y2="12"/></svg></label>
+</div>
+
+<!-- example: Outline -->
+<div class="toggle-group" role="radiogroup" aria-label="Filter">
+  <label class="btn toggle toggle-outline btn-check"><input type="radio" name="filter" value="all" checked>All</label>
+  <label class="btn toggle toggle-outline btn-check"><input type="radio" name="filter" value="missed">Missed</label>
+</div>
+
+<!-- example: Sizes -->
+<div class="d-grid gap-3 justify-items-center">
+  <div class="toggle-group" role="radiogroup" aria-label="Position (small)">
+    <label class="btn toggle toggle-outline btn-sm btn-check"><input type="radio" name="position-sm" value="top" checked>Top</label>
+    <label class="btn toggle toggle-outline btn-sm btn-check"><input type="radio" name="position-sm" value="bottom">Bottom</label>
+    <label class="btn toggle toggle-outline btn-sm btn-check"><input type="radio" name="position-sm" value="left">Left</label>
+    <label class="btn toggle toggle-outline btn-sm btn-check"><input type="radio" name="position-sm" value="right">Right</label>
+  </div>
+  <div class="toggle-group" role="radiogroup" aria-label="Position (default)">
+    <label class="btn toggle toggle-outline btn-check"><input type="radio" name="position" value="top" checked>Top</label>
+    <label class="btn toggle toggle-outline btn-check"><input type="radio" name="position" value="bottom">Bottom</label>
+    <label class="btn toggle toggle-outline btn-check"><input type="radio" name="position" value="left">Left</label>
+    <label class="btn toggle toggle-outline btn-check"><input type="radio" name="position" value="right">Right</label>
+  </div>
+</div>
+
+<!-- example: Spacing -->
+<div class="d-grid gap-3 justify-items-center">
+  <div class="btn-group toggle-group" role="radiogroup" aria-label="Text alignment (joined)">
+    <label class="btn toggle toggle-outline btn-check"><input type="radio" name="align" value="left" checked>Left</label>
+    <label class="btn toggle toggle-outline btn-check"><input type="radio" name="align" value="center">Center</label>
+    <label class="btn toggle toggle-outline btn-check"><input type="radio" name="align" value="right">Right</label>
+  </div>
+  <div class="toggle-group" role="radiogroup" aria-label="Text alignment (wide)" style="--sb-toggle-group-spacing: 4">
+    <label class="btn toggle toggle-outline btn-check"><input type="radio" name="align-wide" value="left" checked>Left</label>
+    <label class="btn toggle toggle-outline btn-check"><input type="radio" name="align-wide" value="center">Center</label>
+    <label class="btn toggle toggle-outline btn-check"><input type="radio" name="align-wide" value="right">Right</label>
+  </div>
+</div>
+
+<!-- example: Disabled -->
+<div class="toggle-group" role="group" aria-label="Text formatting (disabled)">
+  <label class="btn toggle btn-check"><input type="checkbox" name="format-disabled" value="bold" aria-label="Toggle bold" disabled><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h9a4 4 0 0 1 0 8H7a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h7a4 4 0 0 1 0 8"/></svg></label>
+  <label class="btn toggle btn-check"><input type="checkbox" name="format-disabled" value="italic" aria-label="Toggle italic" disabled><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" x2="10" y1="4" y2="4"/><line x1="14" x2="5" y1="20" y2="20"/><line x1="15" x2="9" y1="4" y2="20"/></svg></label>
+  <label class="btn toggle btn-check"><input type="checkbox" name="format-disabled" value="underline" aria-label="Toggle underline" disabled><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v6a6 6 0 0 0 12 0V4"/><line x1="4" x2="20" y1="20" y2="20"/></svg></label>
+</div>

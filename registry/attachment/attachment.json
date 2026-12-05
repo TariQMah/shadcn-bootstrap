@@ -1,0 +1,123 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "attachment",
+  "title": "Attachment",
+  "description": "Displays a file or image attachment with media, metadata, upload state, and actions.",
+  "tier": 4,
+  "bootstrap": {
+    "classes": [
+      ".attachment",
+      ".attachment-idle",
+      ".attachment-uploading",
+      ".attachment-processing",
+      ".attachment-error",
+      ".attachment-sm",
+      ".attachment-xs",
+      ".attachment-vertical",
+      ".attachment-group",
+      ".attachment-media",
+      ".attachment-media-image",
+      ".attachment-content",
+      ".attachment-title",
+      ".attachment-description",
+      ".attachment-actions",
+      ".attachment-action",
+      ".attachment-trigger"
+    ]
+  },
+  "files": [
+    {
+      "path": "attachment.css",
+      "type": "css"
+    },
+    {
+      "path": "attachment.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/attachment.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Attachment.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/AttachmentAction.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/AttachmentActions.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/AttachmentContent.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/AttachmentDescription.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/AttachmentGroup.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/AttachmentMedia.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/AttachmentTitle.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/AttachmentTrigger.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/attachment.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "cssVars": [
+    "--card",
+    "--card-foreground",
+    "--muted",
+    "--muted-foreground",
+    "--foreground",
+    "--primary",
+    "--destructive",
+    "--border",
+    "--radius",
+    "--ring"
+  ],
+  "variants": [
+    {
+      "name": "done",
+      "classes": "attachment"
+    },
+    {
+      "name": "idle",
+      "classes": "attachment attachment-idle"
+    },
+    {
+      "name": "uploading",
+      "classes": "attachment attachment-uploading"
+    },
+    {
+      "name": "processing",
+      "classes": "attachment attachment-processing"
+    },
+    {
+      "name": "error",
+      "classes": "attachment attachment-error"
+    }
+  ]
+}

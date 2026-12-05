@@ -93,8 +93,8 @@
       "title": "Textarea",
       "tier": 1,
       "batch": 1,
-      "status": "planned",
-      "release": "1.0.0",
+      "status": "built",
+      "release": "0.0.4",
       "bootstrap": "`.form-control`",
       "approach": "`field-sizing: content` auto-grow"
     },
@@ -103,8 +103,8 @@
       "title": "Native Select",
       "tier": 1,
       "batch": 1,
-      "status": "planned",
-      "release": "1.0.0",
+      "status": "built",
+      "release": "0.0.4",
       "bootstrap": "`select.form-control`",
       "approach": "caret, height parity with Input"
     },
@@ -113,8 +113,8 @@
       "title": "Radio Group",
       "tier": 1,
       "batch": 1,
-      "status": "planned",
-      "release": "1.0.0",
+      "status": "built",
+      "release": "0.0.4",
       "bootstrap": "`.radio`",
       "approach": "stacked group layout"
     },
@@ -123,8 +123,8 @@
       "title": "Slider",
       "tier": 1,
       "batch": 1,
-      "status": "planned",
-      "release": "1.0.0",
+      "status": "built",
+      "release": "0.0.4",
       "bootstrap": "`.form-range`",
       "approach": "track/thumb on shadcn tokens"
     },
@@ -133,8 +133,8 @@
       "title": "Field",
       "tier": 1,
       "batch": 1,
-      "status": "planned",
-      "release": "1.0.0",
+      "status": "built",
+      "release": "0.0.4",
       "bootstrap": "`.form-field`, `.form-label`, validation",
       "approach": "field/label/description/error layout, horizontal variant"
     },
@@ -143,8 +143,8 @@
       "title": "Input Group",
       "tier": 1,
       "batch": 1,
-      "status": "planned",
-      "release": "1.0.0",
+      "status": "built",
+      "release": "0.0.4",
       "bootstrap": "`.input-group`",
       "approach": "addons, buttons, icons inside"
     },
@@ -153,9 +153,9 @@
       "title": "Toggle",
       "tier": 1,
       "batch": 1,
-      "status": "planned",
-      "release": "1.0.0",
-      "bootstrap": "`.btn-check` + `.btn`",
+      "status": "built",
+      "release": "0.0.4",
+      "bootstrap": "`.btn` + `aria-pressed` (`data-bs-toggle=\"button\"`)",
       "approach": "pressed state, outline variant"
     },
     {
@@ -163,8 +163,8 @@
       "title": "Toggle Group",
       "tier": 1,
       "batch": 1,
-      "status": "planned",
-      "release": "1.0.0",
+      "status": "built",
+      "release": "0.0.4",
       "bootstrap": "`.btn-group` + `.btn-check`",
       "approach": "single/multiple, joined borders"
     },
@@ -173,8 +173,8 @@
       "title": "Button Group",
       "tier": 1,
       "batch": 1,
-      "status": "planned",
-      "release": "1.0.0",
+      "status": "built",
+      "release": "0.0.4",
       "bootstrap": "`.btn-group`",
       "approach": "joined radii, separator, vertical"
     },
@@ -183,8 +183,8 @@
       "title": "Avatar",
       "tier": 1,
       "batch": 2,
-      "status": "planned",
-      "release": "1.0.0",
+      "status": "built",
+      "release": "0.0.4",
       "bootstrap": "`.avatar`, `.avatar-stack`",
       "approach": "round, fallback initials, group"
     },
@@ -193,8 +193,8 @@
       "title": "Aspect Ratio",
       "tier": 1,
       "batch": 2,
-      "status": "planned",
-      "release": "1.0.0",
+      "status": "built",
+      "release": "0.0.4",
       "bootstrap": "`.ratio-*`",
       "approach": "docs + `aspect-ratio` helper"
     },
@@ -203,8 +203,8 @@
       "title": "Breadcrumb",
       "tier": 1,
       "batch": 2,
-      "status": "planned",
-      "release": "1.0.0",
+      "status": "built",
+      "release": "0.0.4",
       "bootstrap": "`.breadcrumb`",
       "approach": "separators, ellipsis, muted links"
     },
@@ -213,8 +213,8 @@
       "title": "Pagination",
       "tier": 1,
       "batch": 2,
-      "status": "planned",
-      "release": "1.0.0",
+      "status": "built",
+      "release": "0.0.4",
       "bootstrap": "`.pagination`",
       "approach": "ghost/outline buttons, active state"
     },
@@ -223,8 +223,8 @@
       "title": "Progress",
       "tier": 1,
       "batch": 2,
-      "status": "planned",
-      "release": "1.0.0",
+      "status": "built",
+      "release": "0.0.4",
       "bootstrap": "`.progress`",
       "approach": "thin track, primary bar"
     },
@@ -233,9 +233,9 @@
       "title": "Skeleton",
       "tier": 1,
       "batch": 2,
-      "status": "planned",
-      "release": "1.0.0",
-      "bootstrap": "`.placeholder`",
+      "status": "built",
+      "release": "0.0.4",
+      "bootstrap": "custom `.skeleton` (Bootstrap's `placeholder-pulse` keyframes)",
       "approach": "muted pulse"
     },
     {
@@ -243,18 +243,18 @@
       "title": "Spinner",
       "tier": 1,
       "batch": 2,
-      "status": "planned",
-      "release": "1.0.0",
-      "bootstrap": "`.spinner-border` / `.spinner-rotate`",
-      "approach": "sizes, muted color"
+      "status": "built",
+      "release": "0.0.4",
+      "bootstrap": "`.spinner-rotate` on a lucide loader icon",
+      "approach": "sizes, inherits color, `role=\"status\"`"
     },
     {
       "name": "separator",
       "title": "Separator",
       "tier": 1,
       "batch": 2,
-      "status": "planned",
-      "release": "1.0.0",
+      "status": "built",
+      "release": "0.0.4",
       "bootstrap": "`hr`, `.vr`",
       "approach": "horizontal/vertical, border token"
     },
@@ -263,8 +263,8 @@
       "title": "Kbd",
       "tier": 1,
       "batch": 2,
-      "status": "planned",
-      "release": "1.0.0",
+      "status": "built",
+      "release": "0.0.4",
       "bootstrap": "`kbd` element (custom)",
       "approach": "key cap style, group"
     },
@@ -273,8 +273,8 @@
       "title": "Table",
       "tier": 1,
       "batch": 2,
-      "status": "planned",
-      "release": "1.0.0",
+      "status": "built",
+      "release": "0.0.4",
       "bootstrap": "`.table`",
       "approach": "header/row/hover/caption/footer"
     },
@@ -283,9 +283,9 @@
       "title": "Item",
       "tier": 1,
       "batch": 2,
-      "status": "planned",
-      "release": "1.0.0",
-      "bootstrap": "`.list-group`",
+      "status": "built",
+      "release": "0.0.4",
+      "bootstrap": "custom `.item`",
       "approach": "media/content/actions layout, variants"
     },
     {
@@ -293,8 +293,8 @@
       "title": "Empty",
       "tier": 1,
       "batch": 2,
-      "status": "planned",
-      "release": "1.0.0",
+      "status": "built",
+      "release": "0.0.4",
       "bootstrap": "custom `.empty`",
       "approach": "icon/title/description/actions"
     },
@@ -303,8 +303,8 @@
       "title": "Scroll Area",
       "tier": 1,
       "batch": 2,
-      "status": "planned",
-      "release": "1.0.0",
+      "status": "built",
+      "release": "0.0.4",
       "bootstrap": "custom `.scroll-area`",
       "approach": "`scrollbar-width` / `scrollbar-color`"
     },
@@ -313,38 +313,38 @@
       "title": "Code Block",
       "tier": 1,
       "batch": 2,
-      "status": "planned",
-      "release": "1.0.0",
-      "bootstrap": "`pre` / `code` (custom)",
-      "approach": "muted bg, line numbers, copy-button slot"
+      "status": "built",
+      "release": "0.0.4",
+      "bootstrap": "`pre` / `code` (custom `.code-block`)",
+      "approach": "header, line numbers, highlighted/diff lines, wrap toggle, copy-button slot"
     },
     {
       "name": "typography",
       "title": "Typography",
       "tier": 1,
       "batch": 2,
-      "status": "planned",
-      "release": "1.0.0",
+      "status": "built",
+      "release": "0.0.4",
       "bootstrap": "`.prose` + type utilities",
-      "approach": "h1–h4, lead, muted, blockquote, lists, inline code"
+      "approach": "h1 to h4, lead, muted, blockquote, lists, inline code"
     },
     {
       "name": "direction",
       "title": "Direction",
       "tier": 1,
       "batch": 2,
-      "status": "planned",
-      "release": "1.0.0",
-      "bootstrap": "`dir=\"rtl\"`",
-      "approach": "logical properties everywhere; RTL pass over all built components"
+      "status": "built",
+      "release": "0.0.4",
+      "bootstrap": "`dir` on a `display: contents` wrapper",
+      "approach": "DirectionProvider; logical properties everywhere"
     },
     {
       "name": "dialog",
       "title": "Dialog",
       "tier": 2,
       "batch": 3,
-      "status": "planned",
-      "release": "1.0.0",
+      "status": "built",
+      "release": "0.0.4",
       "bootstrap": "`.dialog`",
       "approach": "overlay, centered content, header/footer, close"
     },
@@ -353,8 +353,8 @@
       "title": "Alert Dialog",
       "tier": 2,
       "batch": 3,
-      "status": "planned",
-      "release": "1.0.0",
+      "status": "built",
+      "release": "0.0.4",
       "bootstrap": "`.dialog` (static)",
       "approach": "no dismiss on backdrop, action/cancel footer"
     },
@@ -363,8 +363,8 @@
       "title": "Drawer",
       "tier": 2,
       "batch": 3,
-      "status": "planned",
-      "release": "1.0.0",
+      "status": "built",
+      "release": "0.0.4",
       "bootstrap": "`.drawer-bottom`",
       "approach": "handle bar, rounded top"
     },
@@ -373,8 +373,8 @@
       "title": "Sheet",
       "tier": 2,
       "batch": 3,
-      "status": "planned",
-      "release": "1.0.0",
+      "status": "built",
+      "release": "0.0.4",
       "bootstrap": "`.drawer-start/end/top/bottom`",
       "approach": "side sheets, widths"
     },
@@ -383,48 +383,48 @@
       "title": "Popover",
       "tier": 2,
       "batch": 3,
-      "status": "planned",
-      "release": "1.0.0",
-      "bootstrap": "`.popover`",
-      "approach": "popover tokens, shadow, arrow off"
+      "status": "built",
+      "release": "0.0.4",
+      "bootstrap": "native `popover` + CSS anchor positioning, `.popover` look",
+      "approach": "rich content from markup, popover tokens, no arrow"
     },
     {
       "name": "hover-card",
       "title": "Hover Card",
       "tier": 2,
       "batch": 3,
-      "status": "planned",
-      "release": "1.0.0",
-      "bootstrap": "`.popover` + hover trigger",
-      "approach": "delay settings documented"
+      "status": "built",
+      "release": "0.0.4",
+      "bootstrap": "`.popover` look, CSS `:hover`/`:focus-within`",
+      "approach": "open/close delays as transition delays"
     },
     {
       "name": "tooltip",
       "title": "Tooltip",
       "tier": 2,
       "batch": 3,
-      "status": "planned",
-      "release": "1.0.0",
-      "bootstrap": "`.tooltip`",
-      "approach": "primary bg, small text"
+      "status": "built",
+      "release": "0.0.4",
+      "bootstrap": "`.tooltip` (Bootstrap Tooltip)",
+      "approach": "foreground bg, small text, arrow"
     },
     {
       "name": "toast",
       "title": "Toast",
       "tier": 2,
       "batch": 3,
-      "status": "planned",
-      "release": "1.0.0",
-      "bootstrap": "`.toast`",
-      "approach": "Sonner-like stack, variants (JS queue is an open decision)"
+      "status": "built",
+      "release": "0.0.4",
+      "bootstrap": "`.toast`, `.toast-container`",
+      "approach": "Sonner-like stack and rich colors (JS queue is an open decision)"
     },
     {
       "name": "dropdown-menu",
       "title": "Dropdown Menu",
       "tier": 2,
       "batch": 4,
-      "status": "planned",
-      "release": "1.0.0",
+      "status": "built",
+      "release": "0.0.4",
       "bootstrap": "`.menu`",
       "approach": "items, shortcuts, checks, sub-menus, separators"
     },
@@ -433,8 +433,8 @@
       "title": "Context Menu",
       "tier": 2,
       "batch": 4,
-      "status": "planned",
-      "release": "1.0.0",
+      "status": "built",
+      "release": "0.0.4",
       "bootstrap": "`.menu` on `contextmenu`",
       "approach": "trigger docs + tiny helper snippet"
     },
@@ -443,9 +443,9 @@
       "title": "Menubar",
       "tier": 2,
       "batch": 4,
-      "status": "planned",
-      "release": "1.0.0",
-      "bootstrap": "`.navbar` + `.menu`",
+      "status": "built",
+      "release": "0.0.4",
+      "bootstrap": "`.menu` (Bootstrap Menu)",
       "approach": "bar with triggers"
     },
     {
@@ -453,8 +453,8 @@
       "title": "Navigation Menu",
       "tier": 2,
       "batch": 4,
-      "status": "planned",
-      "release": "1.0.0",
+      "status": "built",
+      "release": "0.0.4",
       "bootstrap": "`.nav` + `.menu`",
       "approach": "mega-menu panels"
     },
@@ -463,48 +463,48 @@
       "title": "Select",
       "tier": 2,
       "batch": 4,
-      "status": "planned",
-      "release": "1.0.0",
-      "bootstrap": "`.menu` / `.combobox`",
-      "approach": "trigger styled like Input"
+      "status": "built",
+      "release": "0.0.4",
+      "bootstrap": "`.combobox` (Bootstrap Combobox, no search)",
+      "approach": "trigger styled like Input, check marks, form value"
     },
     {
       "name": "combobox",
       "title": "Combobox",
       "tier": 2,
       "batch": 4,
-      "status": "planned",
-      "release": "1.0.0",
-      "bootstrap": "`.combobox`",
-      "approach": "search input, empty state"
+      "status": "built",
+      "release": "0.0.4",
+      "bootstrap": "`.combobox` / `.combobox-control` (Bootstrap Combobox; Alpha 2 replaces Chip input)",
+      "approach": "button trigger + search, or `.combobox-control` for multiple/custom; empty state"
     },
     {
       "name": "tabs",
       "title": "Tabs",
       "tier": 2,
       "batch": 4,
-      "status": "planned",
-      "release": "1.0.0",
-      "bootstrap": "`.nav-tabs` + `.tab-content`",
-      "approach": "muted pill list (shadcn style)"
+      "status": "built",
+      "release": "0.0.4",
+      "bootstrap": "`.nav` + `.tab-pane` (Bootstrap Tab)",
+      "approach": "muted pill list (shadcn style), line variant, vertical"
     },
     {
       "name": "sidebar",
       "title": "Sidebar",
       "tier": 2,
       "batch": 4,
-      "status": "planned",
-      "release": "1.0.0",
-      "bootstrap": "`.drawer` + `.nav`",
-      "approach": "collapsible, mobile drawer, sidebar tokens"
+      "status": "built",
+      "release": "0.0.4",
+      "bootstrap": "`.md:drawer` + Toggler",
+      "approach": "collapsible (offcanvas/icon), mobile drawer, sidebar tokens"
     },
     {
       "name": "accordion",
       "title": "Accordion",
       "tier": 2,
       "batch": 5,
-      "status": "planned",
-      "release": "1.0.0",
+      "status": "built",
+      "release": "0.0.4",
       "bootstrap": "`.accordion`, `details`/`summary`",
       "approach": "borderless items, chevron"
     },
@@ -513,8 +513,8 @@
       "title": "Collapsible",
       "tier": 2,
       "batch": 5,
-      "status": "planned",
-      "release": "1.0.0",
+      "status": "built",
+      "release": "0.0.4",
       "bootstrap": "`.collapse`",
       "approach": "trigger + content"
     },
@@ -523,8 +523,8 @@
       "title": "Carousel",
       "tier": 2,
       "batch": 5,
-      "status": "planned",
-      "release": "1.0.0",
+      "status": "built",
+      "release": "0.0.4",
       "bootstrap": "`.carousel`",
       "approach": "outline prev/next buttons"
     },
@@ -533,68 +533,68 @@
       "title": "Input OTP",
       "tier": 2,
       "batch": 5,
-      "status": "planned",
-      "release": "1.0.0",
-      "bootstrap": "`.otp`, `.otp-slot`",
+      "status": "built",
+      "release": "0.0.4",
+      "bootstrap": "`.otp`, `.otp-input` (Bootstrap OtpInput)",
       "approach": "joined slots, separator"
     },
     {
       "name": "calendar",
       "title": "Calendar",
-      "tier": 3,
-      "batch": null,
-      "status": "planned",
-      "release": "1.1.0",
-      "bootstrap": "none (Bootstrap 6 ships `_datepicker.scss`; evaluate first)",
-      "approach": "CSS + markup first; recommend a behaviour library"
+      "tier": 2,
+      "batch": 6,
+      "status": "built",
+      "release": "0.0.4",
+      "bootstrap": "`[data-vc=\"calendar\"]` / Datepicker (`data-bs-toggle=\"datepicker\"` + `data-bs-inline=\"true\"`)",
+      "approach": "restyle Bootstrap Datepicker inline calendar via `--bs-datepicker-*` to shadcn tokens; outline nav; `.calendar` restores bordered panel"
     },
     {
       "name": "chart",
       "title": "Chart",
       "tier": 3,
       "batch": null,
-      "status": "planned",
-      "release": "1.1.0",
-      "bootstrap": "theme tokens for a chart library",
-      "approach": "`--chart-1…5` tokens mapped onto a chart library's theme"
+      "status": "built",
+      "release": "0.0.4",
+      "bootstrap": "custom `.chart` (no Bootstrap chart base; `--chart-1\u20265` from themes)",
+      "approach": "`.chart` aliases series tokens; presentational tooltip/legend chrome; app wires the chart library"
     },
     {
       "name": "command",
       "title": "Command",
       "tier": 3,
       "batch": null,
-      "status": "planned",
-      "release": "1.1.0",
-      "bootstrap": "custom",
-      "approach": "CSS + markup first; small ESM helper later"
+      "status": "built",
+      "release": "0.0.4",
+      "bootstrap": "custom `.command` (Combobox is a form select, not a palette)",
+      "approach": "custom `.command` + Dialog for CommandDialog; no cmdk; app filters"
     },
     {
       "name": "data-table",
       "title": "Data Table",
       "tier": 3,
       "batch": null,
-      "status": "planned",
-      "release": "1.1.0",
-      "bootstrap": "`.table` + sorting/filtering JS",
-      "approach": "CSS on Table; recommend a table behaviour library"
+      "status": "built",
+      "release": "0.0.4",
+      "bootstrap": "custom `.data-table` on `.table`",
+      "approach": "CSS chrome on Table; sorting/filtering stays with the app or a table library"
     },
     {
       "name": "date-picker",
       "title": "Date Picker",
-      "tier": 3,
-      "batch": null,
-      "status": "planned",
-      "release": "1.1.0",
-      "bootstrap": "Calendar + Popover",
-      "approach": "depends on Calendar and Popover"
+      "tier": 2,
+      "batch": 6,
+      "status": "built",
+      "release": "0.0.4",
+      "bootstrap": "Datepicker popup (`data-bs-toggle=\"datepicker\"`) on `.form-control.date-picker` / `.date-picker-trigger`",
+      "approach": "Input- or outline-button trigger; popup uses calendar CSS; single and `multiple-ranged`"
     },
     {
       "name": "resizable",
       "title": "Resizable",
       "tier": 3,
       "batch": null,
-      "status": "planned",
-      "release": "1.1.0",
+      "status": "built",
+      "release": "0.0.4",
       "bootstrap": "custom",
       "approach": "CSS + markup first; small ESM helper later"
     },
@@ -603,70 +603,70 @@
       "title": "Attachment",
       "tier": 4,
       "batch": null,
-      "status": "planned",
-      "release": "1.x",
-      "bootstrap": "to be decided",
-      "approach": "Read its purpose in the shadcn source first"
+      "status": "built",
+      "release": "0.0.4",
+      "bootstrap": "custom",
+      "approach": "Custom `.attachment` media/meta/actions with upload states, sizes, orientation, group, trigger"
     },
     {
       "name": "bubble",
       "title": "Bubble",
       "tier": 4,
       "batch": null,
-      "status": "planned",
-      "release": "1.x",
-      "bootstrap": "to be decided",
-      "approach": "Read its purpose in the shadcn source first"
+      "status": "built",
+      "release": "0.0.4",
+      "bootstrap": "custom",
+      "approach": "Custom `.bubble` surface with variants, align, content, optional reactions, group"
     },
     {
       "name": "marker",
       "title": "Marker",
       "tier": 4,
       "batch": null,
-      "status": "planned",
-      "release": "1.x",
-      "bootstrap": "to be decided",
-      "approach": "Read its purpose in the shadcn source first"
+      "status": "built",
+      "release": "0.0.4",
+      "bootstrap": "custom",
+      "approach": "Custom `.marker` status/separator/border with icon + content"
     },
     {
       "name": "message",
       "title": "Message",
       "tier": 4,
       "batch": null,
-      "status": "planned",
-      "release": "1.x",
-      "bootstrap": "to be decided",
-      "approach": "Read its purpose in the shadcn source first"
+      "status": "built",
+      "release": "0.0.4",
+      "bootstrap": "custom",
+      "approach": "Custom `.message` row layout (avatar, align, header/content/footer, group); compose Avatar + Bubble"
     },
     {
       "name": "message-scroller",
       "title": "Message Scroller",
       "tier": 4,
       "batch": null,
-      "status": "planned",
-      "release": "1.x",
-      "bootstrap": "to be decided",
-      "approach": "Read its purpose in the shadcn source first"
+      "status": "built",
+      "release": "0.0.4",
+      "bootstrap": "custom",
+      "approach": "Custom `.message-scroller` scroll frame composing `.scroll-area`; presentational only"
     },
     {
       "name": "questionnaire",
       "title": "Questionnaire",
       "tier": 4,
       "batch": null,
-      "status": "planned",
-      "release": "1.x",
-      "bootstrap": "to be decided",
-      "approach": "Read its purpose in the shadcn source first"
+      "status": "built",
+      "release": "0.0.4",
+      "bootstrap": "custom `.questionnaire` (compose `.radio` / `.check` / `.form-control` / `.progress` / `.btn` / `.card`; Bootstrap `.stepper` is unrelated)",
+      "approach": "Custom layout mirroring shadcn Questionnaire parts; no step state; host owns previous/next/skip"
     },
     {
       "name": "trace",
       "title": "Trace",
       "tier": 4,
       "batch": null,
-      "status": "planned",
-      "release": "1.x",
-      "bootstrap": "to be decided",
-      "approach": "Read its purpose in the shadcn source first"
+      "status": "built",
+      "release": "0.0.4",
+      "bootstrap": "custom `.trace` (Collapsible / `details`)",
+      "approach": "icon/title/description/status; shimmer via skeleton pulse; expand via Collapsible"
     }
   ]
 }

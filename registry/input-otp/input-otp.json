@@ -1,0 +1,67 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "input-otp",
+  "title": "Input OTP",
+  "description": "Accessible one-time password component with copy paste functionality.",
+  "tier": 2,
+  "bootstrap": {
+    "classes": [
+      ".otp",
+      ".otp-input",
+      ".otp-slots",
+      ".otp-slot",
+      ".otp-slot-active",
+      ".otp-slot-filled",
+      ".otp-separator",
+      ".otp-sm",
+      ".otp-lg",
+      ".is-invalid"
+    ],
+    "js": true
+  },
+  "files": [
+    {
+      "path": "input-otp.css",
+      "type": "css"
+    },
+    {
+      "path": "input-otp.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/input-otp.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/InputOTP.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/InputOTPGroup.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/InputOTPSeparator.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/InputOTPSlot.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/input-otp.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": [
+    "--foreground",
+    "--input",
+    "--ring",
+    "--destructive"
+  ]
+}

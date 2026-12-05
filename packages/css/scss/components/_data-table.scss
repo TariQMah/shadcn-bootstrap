@@ -1,0 +1,110 @@
+// Data Table: chrome around shadcn's Table for toolbars, a bordered content
+// shell, column-header affordances and empty states.
+//
+// Sorting, filtering, pagination state and row-selection logic are the app's
+// (or a table library's) responsibility. These parts only render the classes;
+// compose them with Table, Button, Input, Checkbox and Pagination.
+//
+//   .data-table
+//     .data-table-toolbar
+//       (Input, Button, filters…)
+//     .data-table-content            (bordered wrapper; put <Table> inside)
+//       .table-container > .table
+//         th[aria-sort] > button.data-table-column-header
+//         td.data-table-empty
+//     .data-table-pagination
+//
+// Selected rows reuse Table's tr[data-state="selected"] highlight.
+@use "../mixins" as *;
+
+@layer custom {
+  .data-table {
+    --bs-data-table-gap: 1rem;
+    --bs-data-table-content-border-color: var(--border);
+    --bs-data-table-content-border-radius: var(--bs-radius-6);
+    --bs-data-table-empty-color: var(--muted-foreground);
+    --bs-data-table-column-header-hover: var(--foreground);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--bs-data-table-gap);
+    width: 100%;
+  }
+
+  .data-table-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .data-table-content {
+    overflow: hidden;
+    border: var(--bs-border-width) solid var(--bs-data-table-content-border-color);
+    border-radius: var(--bs-data-table-content-border-radius);
+
+    // The scroll wrapper is flush with the border; avoid a second radius.
+    > .table-container {
+      border-radius: 0;
+    }
+  }
+
+  .data-table-column-header {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    font-weight: 500;
+    color: inherit;
+    text-align: start;
+    white-space: nowrap;
+    cursor: pointer;
+    background-color: transparent;
+    border: 0;
+    border-radius: var(--bs-radius-4);
+
+    &:hover {
+      color: var(--bs-data-table-column-header-hover);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    &:disabled {
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    svg {
+      flex-shrink: 0;
+      width: 1rem;
+      height: 1rem;
+      opacity: 0.5;
+    }
+  }
+
+  // aria-sort belongs on the header cell (columnheader), not the button.
+  th[aria-sort="ascending"] .data-table-column-header svg,
+  th[aria-sort="descending"] .data-table-column-header svg {
+    opacity: 1;
+  }
+
+  .data-table-empty {
+    height: 6rem;
+    color: var(--bs-data-table-empty-color);
+    text-align: center;
+    vertical-align: middle;
+  }
+
+  .data-table-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+}

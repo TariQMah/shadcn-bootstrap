@@ -1,0 +1,44 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "progress",
+  "title": "Progress",
+  "description": "Displays an indicator showing the completion progress of a task, typically displayed as a progress bar.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      ".progress",
+      ".progress-bar"
+    ]
+  },
+  "files": [
+    {
+      "path": "progress.css",
+      "type": "css"
+    },
+    {
+      "path": "progress.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/progress.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Progress.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/progress.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": [
+    "--primary",
+    "--primary-foreground"
+  ]
+}

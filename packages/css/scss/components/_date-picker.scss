@@ -1,0 +1,62 @@
+// Date Picker: shadcn's date picker trigger on Bootstrap 6's Datepicker popup
+// (`data-bs-toggle="datepicker"`). The calendar surface is restyled by `_calendar.scss`
+// (list `calendar` in registryDependencies).
+//
+// Input trigger:
+//   <input type="text" class="form-control date-picker" data-bs-toggle="datepicker"
+//          placeholder="Pick a date" autocomplete="off">
+//
+// Outline button trigger (form-control width, muted empty label):
+//   <button type="button" class="btn btn-outline date-picker-trigger" data-bs-toggle="datepicker">
+//     <svg>…calendar…</svg>
+//     <span data-bs-datepicker-display>Pick a date</span>
+//   </button>
+//
+// Range: data-bs-selection-mode="multiple-ranged". Single is the default.
+@layer custom {
+  .date-picker {
+    // Same surface as Input; class marks the control for docs and the converter.
+    max-inline-size: 16rem;
+  }
+
+  .date-picker-trigger {
+    justify-content: flex-start;
+    max-inline-size: 16rem;
+    inline-size: 100%;
+    font-weight: 400;
+    text-align: start;
+
+    svg {
+      flex-shrink: 0;
+      width: 1rem;
+      height: 1rem;
+      color: var(--muted-foreground);
+    }
+
+    // Empty display reads as a placeholder (set data-empty="true" on the span).
+    [data-bs-datepicker-display][data-empty="true"] {
+      color: var(--muted-foreground);
+    }
+
+    [data-bs-datepicker-display] {
+      min-inline-size: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    &[aria-invalid="true"],
+    &.is-invalid {
+      border-color: var(--destructive);
+
+      &:focus-visible {
+        outline-color: var(--bs-danger-focus-ring);
+      }
+    }
+  }
+}

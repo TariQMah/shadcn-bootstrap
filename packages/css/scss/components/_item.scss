@@ -1,0 +1,181 @@
+// Item: shadcn's item. Bootstrap 6 has no equivalent (.list-group draws one bordered
+// box around all its rows, while shadcn items stand alone), so it is a new .item.
+//
+//   div.item-group[role="list"]               (ItemGroup)
+//     div.item / a.item                       (Item; .item-outline, .item-muted, .item-sm)
+//       div.item-header                       (ItemHeader, full row)
+//       div.item-media                        (ItemMedia; .item-media-icon, .item-media-image)
+//       div.item-content                      (ItemContent)
+//         div.item-title, p.item-description
+//       div.item-actions                      (ItemActions)
+//       div.item-footer                       (ItemFooter, full row)
+//     hr.item-separator                       (ItemSeparator)
+@use "../mixins" as *;
+
+@layer custom {
+  .item-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    padding: 1rem;
+    font-size: 0.875rem;
+    color: inherit;
+    text-decoration: none;
+    background-color: transparent;
+    border: var(--bs-border-width) solid transparent;
+    border-radius: var(--bs-radius-4);
+    outline: 0;
+    transition: color 0.1s, background-color 0.1s, border-color 0.1s;
+
+    &:focus-visible {
+      border-color: var(--ring);
+
+      @include focus-ring;
+    }
+
+    &:is(a):hover {
+      color: inherit;
+      background-color: color-mix(in oklch, var(--accent) 50%, transparent);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .item-outline {
+    border-color: var(--border);
+  }
+
+  .item-muted {
+    background-color: color-mix(in oklch, var(--muted) 50%, transparent);
+  }
+
+  .item-sm {
+    gap: 0.625rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .item-media {
+    display: flex;
+    flex-shrink: 0;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: center;
+
+    svg {
+      width: 1.25rem;
+      height: 1.25rem;
+      pointer-events: none;
+    }
+
+    // Align with the title when the item has a description under it.
+    .item:has(.item-description) > & {
+      align-self: flex-start;
+      translate: 0 0.125rem;
+    }
+  }
+
+  .item-media-icon {
+    width: 2rem;
+    height: 2rem;
+    background-color: var(--muted);
+    border: var(--bs-border-width) solid var(--border);
+    border-radius: var(--bs-radius-3);
+
+    svg {
+      width: 1rem;
+      height: 1rem;
+    }
+  }
+
+  .item-media-image {
+    width: 2.5rem;
+    height: 2.5rem;
+    overflow: hidden;
+    border-radius: var(--bs-radius-3);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .item-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.25rem;
+
+    & + & {
+      flex: none;
+    }
+  }
+
+  .item-title {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    width: fit-content;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.375;
+  }
+
+  .item-description {
+    display: -webkit-box;
+    margin: 0;
+    overflow: hidden;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--muted-foreground);
+    text-wrap: balance;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+
+    > a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+
+      &:hover {
+        color: var(--primary);
+      }
+    }
+  }
+
+  .item-actions {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+
+    > svg {
+      width: 1rem;
+      height: 1rem;
+    }
+  }
+
+  .item-header,
+  .item-footer {
+    display: flex;
+    flex-basis: 100%;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .item-separator {
+    margin: 0;
+    border: 0;
+    border-block-start: var(--bs-border-width) solid var(--border);
+    opacity: 1;
+  }
+}

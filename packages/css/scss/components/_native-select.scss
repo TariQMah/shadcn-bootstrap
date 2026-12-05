@@ -1,0 +1,44 @@
+// Native Select: shadcn's native select on Bootstrap 6's select.form-control.
+// Same height, border and ring as Input; a muted chevron that suits light and dark.
+//
+//   <select class="form-control"><option>…</option></select>
+//   size sm: add .form-control-sm
+// stylelint-disable selector-no-qualifying-type
+@layer custom {
+  select.form-control {
+    --bs-control-padding-x: 0.75rem;
+    --sb-select-caret: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+    padding-inline-end: 2.25rem;
+    cursor: pointer;
+    background-image: var(--sb-select-caret);
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1rem 1rem;
+
+    &:dir(rtl) {
+      background-position: left 0.75rem center;
+    }
+
+    &[multiple],
+    &[size]:not([size="1"]) {
+      padding-inline-end: var(--bs-control-padding-x);
+      background-image: none;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+
+    option,
+    optgroup {
+      color: var(--popover-foreground);
+      background-color: var(--popover);
+    }
+  }
+
+  select.form-control.form-control-sm {
+    --bs-control-min-height: 2rem;
+    --bs-control-padding-y: 0.125rem;
+  }
+}

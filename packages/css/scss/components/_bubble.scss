@@ -1,0 +1,158 @@
+// Bubble: shadcn's message surface. Bootstrap 6 has no chat widget, so this is a
+// custom layout (.bubble).
+//
+//   .bubble-group
+//     .bubble[.bubble-* variant][.bubble-end]
+//       .bubble-content
+//       .bubble-reactions[data-side][data-align]
+@use "../mixins" as *;
+
+@layer custom {
+  .bubble-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .bubble {
+    --bs-bubble-bg: var(--primary);
+    --bs-bubble-color: var(--primary-foreground);
+    --bs-bubble-border-color: transparent;
+    --bs-bubble-border-radius: var(--bs-radius-5);
+    --bs-bubble-padding-y: 0.5rem;
+    --bs-bubble-padding-x: 0.75rem;
+    --bs-bubble-max-width: 80%;
+    --bs-bubble-reactions-overhang: 0.625rem;
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    align-items: flex-start;
+    width: fit-content;
+    max-width: var(--bs-bubble-max-width);
+  }
+
+  // Reactions hang half outside the bubble; reserve that space so they don't
+  // overlap the next (or previous) bubble in a group.
+  .bubble:has(> .bubble-reactions:is([data-side="bottom"], :not([data-side]))) {
+    margin-block-end: var(--bs-bubble-reactions-overhang);
+  }
+
+  .bubble:has(> .bubble-reactions[data-side="top"]) {
+    margin-block-start: var(--bs-bubble-reactions-overhang);
+  }
+
+  .bubble-end {
+    align-self: flex-end;
+    align-items: flex-end;
+  }
+
+  .bubble-secondary {
+    --bs-bubble-bg: var(--secondary);
+    --bs-bubble-color: var(--secondary-foreground);
+  }
+
+  .bubble-muted {
+    --bs-bubble-bg: var(--muted);
+    --bs-bubble-color: var(--muted-foreground);
+  }
+
+  .bubble-tinted {
+    --bs-bubble-bg: color-mix(in oklch, var(--primary) 12%, transparent);
+    --bs-bubble-color: var(--foreground);
+  }
+
+  .bubble-outline {
+    --bs-bubble-bg: transparent;
+    --bs-bubble-color: var(--foreground);
+    --bs-bubble-border-color: var(--border);
+  }
+
+  .bubble-ghost {
+    --bs-bubble-bg: transparent;
+    --bs-bubble-color: var(--foreground);
+    --bs-bubble-padding-y: 0;
+    --bs-bubble-padding-x: 0;
+    --bs-bubble-max-width: 100%;
+
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .bubble-destructive {
+    --bs-bubble-bg: var(--destructive);
+    --bs-bubble-color: var(--destructive-foreground);
+  }
+
+  .bubble-content {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    padding: var(--bs-bubble-padding-y) var(--bs-bubble-padding-x);
+    font-size: 0.875rem;
+    line-height: 1.375;
+    color: var(--bs-bubble-color);
+    overflow-wrap: anywhere;
+    background-color: var(--bs-bubble-bg);
+    border: var(--bs-border-width) solid var(--bs-bubble-border-color);
+    border-radius: var(--bs-bubble-border-radius);
+    outline: 0;
+
+    .bubble-ghost > & {
+      width: 100%;
+    }
+
+    &:is(a, button) {
+      cursor: pointer;
+      text-decoration: none;
+      appearance: none;
+
+      // Tint toward the text color: darker on light bubbles, lighter on dark ones.
+      &:hover {
+        background-color: color-mix(in oklch, var(--bs-bubble-bg), var(--bs-bubble-color) 8%);
+      }
+
+      &:focus-visible {
+        @include focus-ring;
+      }
+    }
+  }
+
+  .bubble-reactions {
+    position: absolute;
+    z-index: 1;
+    display: inline-flex;
+    gap: 0.125rem;
+    align-items: center;
+    padding: 0.125rem;
+    font-size: 0.75rem;
+    line-height: 1;
+    background-color: var(--background);
+    border: var(--bs-border-width) solid var(--border);
+    border-radius: var(--bs-radius-6);
+    box-shadow: $shadow-xs;
+
+    &[data-side="bottom"],
+    &:not([data-side]) {
+      inset-block-end: 0;
+      translate: 0 50%;
+    }
+
+    &[data-side="top"] {
+      inset-block-start: 0;
+      translate: 0 -50%;
+    }
+
+    &[data-align="end"],
+    &:not([data-align]) {
+      inset-inline-end: 0.5rem;
+    }
+
+    &[data-align="start"] {
+      inset-inline-start: 0.5rem;
+    }
+  }
+}

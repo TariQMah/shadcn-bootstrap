@@ -1,0 +1,52 @@
+<!-- example: Input -->
+<div class="field-group" style="max-width: 28rem">
+  <div class="form-field" role="group">
+    <label class="form-label" for="field-username">Username</label>
+    <input class="form-control" id="field-username" placeholder="Max Leiter">
+    <p class="form-text">Choose a unique username for your account.</p>
+  </div>
+  <div class="form-field" role="group">
+    <label class="form-label" for="field-password">Password</label>
+    <p class="form-text">Must be at least 8 characters long.</p>
+    <input class="form-control" id="field-password" type="password" placeholder="••••••••">
+  </div>
+</div>
+
+<!-- example: Fieldset -->
+<fieldset class="field-set w-100" style="max-width: 28rem">
+  <legend class="field-legend">Address Information</legend>
+  <p class="form-text">We need your address to deliver your order.</p>
+  <div class="field-group">
+    <div class="form-field" role="group">
+      <label class="form-label" for="field-street">Street Address</label>
+      <input class="form-control" id="field-street" placeholder="123 Main St">
+    </div>
+    <div class="form-field" role="group">
+      <label class="form-label" for="field-city">City</label>
+      <input class="form-control" id="field-city" placeholder="New York">
+    </div>
+  </div>
+</fieldset>
+
+<!-- example: Checkbox and switch -->
+<div class="field-group" style="max-width: 28rem">
+  <div class="form-field form-field-horizontal" role="group">
+    <input class="check" type="checkbox" id="field-sync" checked>
+    <div class="form-field-content">
+      <label class="form-label" for="field-sync">Sync across devices</label>
+      <p class="form-text">Keep your settings the same on every device you sign in on.</p>
+    </div>
+  </div>
+  <div class="field-separator"></div>
+  <div class="form-field form-field-horizontal" role="group">
+    <label class="form-label" for="field-mfa">Multi-factor authentication</label>
+    <div class="switch"><input type="checkbox" role="switch" id="field-mfa"></div>
+  </div>
+</div>
+
+<!-- example: Error -->
+<div class="form-field" role="group" data-invalid="true" style="max-width: 28rem">
+  <label class="form-label" for="field-email">Email</label>
+  <input class="form-control" id="field-email" type="email" value="max@" aria-invalid="true">
+  <div class="field-error" role="alert">Enter a valid email address.</div>
+</div>

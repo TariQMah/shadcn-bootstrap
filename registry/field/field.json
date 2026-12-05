@@ -1,0 +1,94 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "field",
+  "title": "Field",
+  "description": "Combine labels, controls, and help text to compose accessible form fields and grouped inputs.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      ".field-set",
+      ".field-legend",
+      ".field-group",
+      ".form-field",
+      ".form-field-horizontal",
+      ".form-field-content",
+      ".form-label",
+      ".field-title",
+      ".form-text",
+      ".field-separator",
+      ".field-error"
+    ]
+  },
+  "files": [
+    {
+      "path": "field.css",
+      "type": "css"
+    },
+    {
+      "path": "field.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/field.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Field.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/FieldContent.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/FieldDescription.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/FieldError.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/FieldGroup.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/FieldLabel.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/FieldLegend.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/FieldSeparator.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/FieldSet.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/FieldTitle.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/field.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "label"
+  ],
+  "cssVars": [
+    "--muted-foreground",
+    "--destructive",
+    "--border",
+    "--background",
+    "--primary"
+  ]
+}

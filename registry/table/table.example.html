@@ -1,0 +1,99 @@
+<!-- example: Default -->
+<div class="table-container">
+  <table class="table">
+    <caption>A list of your recent invoices.</caption>
+    <thead>
+      <tr>
+        <th style="width: 100px">Invoice</th>
+        <th>Status</th>
+        <th>Method</th>
+        <th class="text-end">Amount</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="fw-medium">INV001</td>
+        <td>Paid</td>
+        <td>Credit Card</td>
+        <td class="text-end">$250.00</td>
+      </tr>
+      <tr>
+        <td class="fw-medium">INV002</td>
+        <td>Pending</td>
+        <td>PayPal</td>
+        <td class="text-end">$150.00</td>
+      </tr>
+      <tr>
+        <td class="fw-medium">INV003</td>
+        <td>Unpaid</td>
+        <td>Bank Transfer</td>
+        <td class="text-end">$350.00</td>
+      </tr>
+      <tr>
+        <td class="fw-medium">INV004</td>
+        <td>Paid</td>
+        <td>Credit Card</td>
+        <td class="text-end">$450.00</td>
+      </tr>
+      <tr>
+        <td class="fw-medium">INV005</td>
+        <td>Paid</td>
+        <td>PayPal</td>
+        <td class="text-end">$550.00</td>
+      </tr>
+      <tr>
+        <td class="fw-medium">INV006</td>
+        <td>Pending</td>
+        <td>Bank Transfer</td>
+        <td class="text-end">$200.00</td>
+      </tr>
+      <tr>
+        <td class="fw-medium">INV007</td>
+        <td>Unpaid</td>
+        <td>Credit Card</td>
+        <td class="text-end">$300.00</td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="3">Total</td>
+        <td class="text-end">$2,500.00</td>
+      </tr>
+    </tfoot>
+  </table>
+</div>
+
+<!-- example: Selected rows -->
+<div class="table-container">
+  <table class="table">
+    <thead>
+      <tr>
+        <th><input class="check" type="checkbox" id="table-select-all" aria-label="Select all"></th>
+        <th>Task</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr data-state="selected">
+        <td><input class="check" type="checkbox" id="table-task-1" aria-label="Select row" checked></td>
+        <td class="fw-medium">Write the release notes</td>
+        <td>In progress</td>
+      </tr>
+      <tr>
+        <td><input class="check" type="checkbox" id="table-task-2" aria-label="Select row"></td>
+        <td class="fw-medium">Review the pull request</td>
+        <td>Todo</td>
+      </tr>
+      <tr data-state="selected">
+        <td><input class="check" type="checkbox" id="table-task-3" aria-label="Select row" checked></td>
+        <td class="fw-medium">Update the documentation</td>
+        <td>Done</td>
+      </tr>
+      <tr>
+        <td><input class="check" type="checkbox" id="table-task-4" aria-label="Select row"></td>
+        <td class="fw-medium">Fix the login redirect</td>
+        <td>Todo</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

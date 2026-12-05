@@ -1,0 +1,60 @@
+// Sheet: shadcn's Sheet on Bootstrap 6's drawer. Needs drawer.css.
+//
+//   button[data-bs-toggle="drawer"][data-bs-target="#id"]        SheetTrigger
+//   dialog.drawer.sheet.drawer-end#id                             SheetContent (side="right", the default)
+//     .drawer-start / .drawer-top / .drawer-bottom                 side="left" / "top" / "bottom"
+//     .drawer-header > .drawer-title, .drawer-description           SheetHeader / Title / Description
+//     .drawer-footer                                               SheetFooter
+//     button.btn-close[data-bs-dismiss="drawer"]                   close X (last, so focus starts on the content)
+//
+// shadcn's right/left are Bootstrap's logical end/start, so a "right" sheet opens from the
+// left under dir="rtl". Bootstrap's --bs-drawer-* tokens are unlayered (see drawer.css), so
+// this partial sets properties.
+@use "../mixins" as *;
+
+// shadcn's `shadow-lg`.
+$shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
+
+// lucide `x`, drawn through Bootstrap's .btn-close mask.
+$close-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M18 6 6 18'/%3e%3cpath d='m6 6 12 12'/%3e%3c/svg%3e");
+
+@layer custom {
+  .drawer.sheet {
+    gap: 1rem;
+    box-shadow: $shadow-lg;
+
+    // Flush to the edge with no rounding or height cap (Drawer's top/bottom have both).
+    &.drawer-top,
+    &.drawer-bottom {
+      max-height: none;
+      border-radius: 0;
+    }
+
+    > .drawer-handle {
+      display: none;
+    }
+
+    .drawer-header {
+      gap: 0.375rem;
+      text-align: start;
+    }
+
+    // Close X, top end.
+    > .btn-close {
+      --bs-btn-close-size: 1rem;
+      --bs-btn-close-icon: #{$close-icon};
+      --bs-btn-close-opacity: 0.7;
+      --bs-btn-close-hover-opacity: 1;
+      --bs-btn-close-focus-opacity: 1;
+
+      position: absolute;
+      inset-block-start: 1rem;
+      inset-inline-end: 1rem;
+      border-radius: 0.125rem;
+
+      &:focus-visible {
+        @include focus-ring(2px);
+      }
+    }
+  }
+}

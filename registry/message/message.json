@@ -1,0 +1,82 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "message",
+  "title": "Message",
+  "description": "Displays a message in a conversation, with optional avatar, header, footer, and alignment.",
+  "tier": 4,
+  "bootstrap": {
+    "classes": [
+      ".message",
+      ".message-end",
+      ".message-group",
+      ".message-avatar",
+      ".message-content",
+      ".message-header",
+      ".message-footer"
+    ]
+  },
+  "files": [
+    {
+      "path": "message.css",
+      "type": "css"
+    },
+    {
+      "path": "message.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/message.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Message.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/MessageAvatar.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/MessageContent.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/MessageFooter.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/MessageGroup.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/MessageHeader.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/message.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "avatar",
+    "bubble"
+  ],
+  "cssVars": [
+    "--muted-foreground",
+    "--radius"
+  ],
+  "variants": [
+    {
+      "name": "start",
+      "classes": "message"
+    },
+    {
+      "name": "end",
+      "classes": "message message-end"
+    }
+  ]
+}

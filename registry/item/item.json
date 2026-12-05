@@ -1,0 +1,113 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "item",
+  "title": "Item",
+  "description": "A versatile component that you can use to display any content.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      ".item",
+      ".item-outline",
+      ".item-muted",
+      ".item-sm",
+      ".item-group",
+      ".item-separator",
+      ".item-media",
+      ".item-media-icon",
+      ".item-media-image",
+      ".item-content",
+      ".item-title",
+      ".item-description",
+      ".item-actions",
+      ".item-header",
+      ".item-footer"
+    ]
+  },
+  "files": [
+    {
+      "path": "item.css",
+      "type": "css"
+    },
+    {
+      "path": "item.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/item.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Item.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ItemActions.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ItemContent.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ItemDescription.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ItemFooter.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ItemGroup.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ItemHeader.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ItemMedia.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ItemSeparator.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ItemTitle.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/item.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": [
+    "--foreground",
+    "--muted",
+    "--muted-foreground",
+    "--accent",
+    "--primary",
+    "--border",
+    "--ring",
+    "--radius"
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "classes": "item"
+    },
+    {
+      "name": "outline",
+      "classes": "item item-outline"
+    },
+    {
+      "name": "muted",
+      "classes": "item item-muted"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+// Textarea: shadcn's textarea on Bootstrap 6's .form-control. Inherits the Input
+// treatment (border, ring, invalid, disabled) and grows with its content.
+//
+//   <textarea class="form-control" placeholder="…"></textarea>
+@layer custom {
+  // stylelint-disable-next-line selector-no-qualifying-type
+  textarea.form-control {
+    --bs-control-padding-y: 0.5rem;
+
+    display: block;
+    min-height: 4rem;
+    field-sizing: content;
+    resize: vertical;
+  }
+}

@@ -8,8 +8,9 @@ import Example from "../../../components/Example.astro";
 import Terminal from "../../../components/Terminal.astro";
 import CodeBlock from "../../../components/CodeBlock.astro";
 import { installCommand, installOutput, addCommand, demoHtml, jsDemoHtml, modeToggleHtml, vue } from "../../../lib/framework-snippets";
+import { CLI_VERSION } from "../../../lib/build-info";
 
-The CLI copies single-file components into `src/components/ui/<name>/` and you use them like shadcn-vue: `<Button variant="outline">`, `<Card>`, `v-model` on `<Input>`, `<Checkbox>` and `<Switch>`. They render Bootstrap 6 classes, styled by shadcn-bootstrap's CSS.
+The CLI (planned for {CLI_VERSION}) will copy single-file components into `src/components/ui/<name>/`, and you use them like shadcn-vue: `<Button variant="outline">`, `<Card>`, `v-model` on `<Input>`, `<Checkbox>` and `<Switch>`. They render Bootstrap 6 classes, styled by shadcn-bootstrap's CSS.
 
 ## Install
 
@@ -27,7 +28,9 @@ The components import from `@/`, so add the alias to `vite.config.ts` and `tscon
 
 <Example title="Output: data-bs-toggle works" label="src/main.ts" lang="ts" code={vue.main} preview={jsDemoHtml} js minHeight="14rem" />
 
-Bootstrap's JavaScript listens on `document`, so `data-bs-*` attributes work in everything Vue renders later.
+Bootstrap's JavaScript handles clicks, focus and hover from `document`, so `data-bs-toggle`, `data-bs-dismiss` and similar attributes work in everything Vue renders later. A few Bootstrap plugins (OTP input, range, Combobox, nav overflow) only scan the page once, when it loads. The components built on one (Input OTP, Combobox's control, Carousel, Calendar) start it themselves when they mount; for markup you write by hand, call the plugin's `getOrCreateInstance()` after it renders.
+
+The CSS imports are the files the CLI writes. Until the CLI ships in {CLI_VERSION}, those three files don't exist in your project yet: import the bundle instead, with `import "shadcn-bootstrap";` in their place (in Nuxt, `"shadcn-bootstrap"` in the `css` array). It holds the tokens, the bridge and the CSS of every component released in the version you installed.
 
 ## Use components
 
@@ -39,9 +42,11 @@ Every component page shows its examples in the **Vue** tab.
 
 <Example title="Output: toggles the preview" label="src/components/ModeToggle.vue" lang="vue" code={vue.modeToggle} preview={modeToggleHtml} frame minHeight="8rem" />
 
+To restore the saved mode without a flash, add an inline script to `index.html`'s `<head>` that sets `data-bs-theme` from `localStorage` before the CSS loads.
+
 ## Nuxt
 
-`init` detects Nuxt and puts the CSS in `assets/css/`. Register it in `nuxt.config.ts`, Bootstrap first. This is config, so it has no output of its own:
+`init` detects Nuxt and puts the CSS in `assets/css/`. Register it in `nuxt.config.ts`, Bootstrap first:
 
 <CodeBlock lang="ts" label="nuxt.config.ts" code={vue.nuxtConfig} />
 

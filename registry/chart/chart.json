@@ -1,0 +1,88 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "chart",
+  "title": "Chart",
+  "description": "Theme tokens and presentational chrome for charts.",
+  "tier": 3,
+  "bootstrap": {
+    "classes": [
+      ".chart",
+      ".chart-plot",
+      ".chart-bars",
+      ".chart-bar-col",
+      ".chart-bar-group",
+      ".chart-bar",
+      ".chart-bar-label",
+      ".chart-legend",
+      ".chart-legend-content",
+      ".chart-legend-item",
+      ".chart-legend-swatch",
+      ".chart-tooltip",
+      ".chart-tooltip-content",
+      ".chart-tooltip-label",
+      ".chart-tooltip-item",
+      ".chart-tooltip-indicator",
+      ".chart-tooltip-indicator-dot",
+      ".chart-tooltip-indicator-line",
+      ".chart-tooltip-indicator-dashed",
+      ".chart-tooltip-name",
+      ".chart-tooltip-value"
+    ],
+    "js": false
+  },
+  "files": [
+    {
+      "path": "chart.css",
+      "type": "css"
+    },
+    {
+      "path": "chart.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/chart.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/ChartContainer.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ChartTooltip.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ChartTooltipContent.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ChartLegend.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ChartLegendContent.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/chart.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": [
+    "--chart-1",
+    "--chart-2",
+    "--chart-3",
+    "--chart-4",
+    "--chart-5",
+    "--background",
+    "--foreground",
+    "--muted-foreground",
+    "--border",
+    "--radius"
+  ]
+}

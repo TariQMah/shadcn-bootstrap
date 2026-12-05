@@ -1,0 +1,243 @@
+// Questionnaire: shadcn's multi-step question flow on custom classes.
+// Bootstrap 6 has .stepper for step indicators, but not choice/freeform/skip flows,
+// so these are new. No step state: Previous / Next / Skip / Submit are static buttons.
+//
+//   form.questionnaire
+//     .questionnaire-progress            (text and/or .progress)
+//     fieldset.questionnaire-item
+//       legend.questionnaire-title
+//       p.questionnaire-description
+//       .questionnaire-choices
+//         label.questionnaire-choice     (> .radio | .check, content, optional shortcut)
+//         input.form-control.questionnaire-input
+//       .questionnaire-error
+//     .questionnaire-actions
+//       .btn.questionnaire-previous | -skip | -next | -submit
+@use "../mixins" as *;
+
+@layer custom {
+  .questionnaire {
+    --bs-questionnaire-gap: 1.5rem;
+    --bs-questionnaire-choice-gap: 0.75rem;
+    --bs-questionnaire-choice-padding-x: 1rem;
+    --bs-questionnaire-choice-padding-y: 0.75rem;
+    --bs-questionnaire-choice-radius: var(--bs-radius-6);
+    --bs-questionnaire-choice-bg: color-mix(in oklch, var(--input) 20%, transparent);
+    --bs-questionnaire-choice-hover-bg: color-mix(in oklch, var(--input) 40%, transparent);
+    --bs-questionnaire-choice-checked-bg: color-mix(in oklch, var(--primary) 10%, transparent);
+    --bs-questionnaire-choice-checked-border: color-mix(in oklch, var(--primary) 40%, transparent);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--bs-questionnaire-gap);
+    width: 100%;
+    min-width: 0;
+  }
+
+  .questionnaire-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+    min-width: 0;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+    font-variant-numeric: tabular-nums;
+
+    > .progress {
+      width: 100%;
+    }
+  }
+
+  .questionnaire-item {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    outline: 0;
+
+    &[data-invalid="true"] {
+      .questionnaire-title,
+      .questionnaire-description {
+        color: var(--destructive);
+      }
+    }
+
+    &[disabled],
+    &:disabled {
+      pointer-events: none;
+      opacity: 0.5;
+    }
+  }
+
+  .questionnaire-title {
+    float: none;
+    width: auto;
+    padding: 0;
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5rem;
+    color: var(--foreground);
+    text-wrap: pretty;
+  }
+
+  .questionnaire-description {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+    text-wrap: pretty;
+
+    .questionnaire-title + & {
+      margin-block-start: -0.75rem;
+    }
+  }
+
+  .questionnaire-choices {
+    display: grid;
+    gap: var(--bs-questionnaire-choice-gap);
+    min-width: 0;
+  }
+
+  .questionnaire-choice {
+    position: relative;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    min-height: 2.75rem;
+    padding: var(--bs-questionnaire-choice-padding-y) var(--bs-questionnaire-choice-padding-x);
+    font-size: 0.875rem;
+    line-height: 1.375;
+    color: var(--foreground);
+    text-align: start;
+    cursor: pointer;
+    user-select: none;
+    background-color: var(--bs-questionnaire-choice-bg);
+    border: var(--bs-border-width) solid var(--input);
+    border-radius: var(--bs-questionnaire-choice-radius);
+    outline: 0;
+    transition: color 0.1s, background-color 0.1s, border-color 0.1s;
+
+    &:hover {
+      background-color: var(--bs-questionnaire-choice-hover-bg);
+    }
+
+    &:has(> :is(.radio, .check):checked) {
+      background-color: var(--bs-questionnaire-choice-checked-bg);
+      border-color: var(--bs-questionnaire-choice-checked-border);
+    }
+
+    &:has(> :is(.radio, .check):focus-visible) {
+      border-color: var(--ring);
+
+      @include focus-ring;
+    }
+
+    &:has(> :is(.radio, .check):disabled),
+    &[data-disabled="true"],
+    &:has([aria-disabled="true"]) {
+      pointer-events: none;
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    &:has(> :is(.radio, .check)[aria-invalid="true"]),
+    &[data-invalid="true"] {
+      border-color: var(--destructive);
+    }
+
+    > :is(.radio, .check) {
+      flex-shrink: 0;
+      margin-block-start: 0.125rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .questionnaire-choice-label {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-width: 0;
+    font-weight: 500;
+    line-height: 1.375;
+  }
+
+  .questionnaire-choice-description {
+    font-weight: 400;
+    color: var(--muted-foreground);
+  }
+
+  .questionnaire-choice-shortcut {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-inline-start: auto;
+    font-family: var(--bs-font-mono);
+    font-size: 0.625rem;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--muted-foreground);
+    pointer-events: none;
+    background-color: color-mix(in oklch, var(--background) 80%, transparent);
+    border: var(--bs-border-width) solid color-mix(in oklch, var(--primary) 10%, transparent);
+    border-radius: var(--bs-radius-pill);
+
+    .questionnaire-choice:has(.questionnaire-choice-description) > & {
+      margin-block-start: 0.125rem;
+    }
+  }
+
+  .questionnaire-input {
+    min-height: 2.75rem;
+    border-radius: var(--bs-questionnaire-choice-radius);
+  }
+
+  .questionnaire-error {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--destructive);
+
+    .questionnaire-choices + & {
+      margin-block-start: -0.5rem;
+    }
+  }
+
+  .questionnaire-actions {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 0.5rem;
+    align-items: center;
+    width: 100%;
+  }
+
+  .questionnaire-previous {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .questionnaire-skip {
+    grid-column: 2;
+    justify-self: end;
+  }
+
+  .questionnaire-next,
+  .questionnaire-submit {
+    grid-column: 3;
+    justify-self: end;
+  }
+}

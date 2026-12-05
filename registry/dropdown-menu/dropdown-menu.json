@@ -1,0 +1,127 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "dropdown-menu",
+  "title": "Dropdown Menu",
+  "description": "Displays a menu to the user, such as a set of actions or functions, triggered by a button.",
+  "tier": 2,
+  "bootstrap": {
+    "classes": [
+      ".dropdown-menu",
+      ".menu",
+      ".menu-header",
+      ".menu-item",
+      ".menu-item-inset",
+      ".menu-item-indicator",
+      ".menu-shortcut",
+      ".menu-divider",
+      ".submenu",
+      ".theme-danger"
+    ],
+    "js": true
+  },
+  "files": [
+    {
+      "path": "dropdown-menu.css",
+      "type": "css"
+    },
+    {
+      "path": "dropdown-menu.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/dropdown-menu.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/DropdownMenu.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/DropdownMenuCheckboxItem.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/DropdownMenuContent.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/DropdownMenuGroup.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/DropdownMenuItem.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/DropdownMenuLabel.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/DropdownMenuPortal.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/DropdownMenuRadioGroup.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/DropdownMenuRadioItem.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/DropdownMenuSeparator.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/DropdownMenuShortcut.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/DropdownMenuSub.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/DropdownMenuSubContent.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/DropdownMenuSubTrigger.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/DropdownMenuTrigger.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/dropdown-menu.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "cssVars": [
+    "--popover",
+    "--popover-foreground",
+    "--border",
+    "--accent",
+    "--accent-foreground",
+    "--muted-foreground",
+    "--destructive",
+    "--radius"
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "classes": "menu-item"
+    },
+    {
+      "name": "destructive",
+      "classes": "menu-item theme-danger"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+<!-- example: Default -->
+<div class="progress" role="progressbar" aria-label="Loading" aria-valuenow="66" aria-valuemin="0" aria-valuemax="100" style="width: 60%">
+  <div class="progress-bar" style="width: 66%"></div>
+</div>
+
+<!-- example: Label -->
+<div class="form-field w-100" role="group" style="max-width: 24rem">
+  <div class="field-title" id="progress-upload-label">
+    <span>Upload progress</span>
+    <span class="ms-auto">66%</span>
+  </div>
+  <div class="progress" id="progress-upload" role="progressbar" aria-labelledby="progress-upload-label" aria-valuenow="66" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar" style="width: 66%"></div>
+  </div>
+</div>
+
+<!-- example: Values -->
+<div class="d-flex flex-column gap-5 w-100" style="max-width: 24rem">
+  <div class="progress" role="progressbar" aria-label="Not started" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar" style="width: 0%"></div>
+  </div>
+  <div class="progress" role="progressbar" aria-label="Quarter done" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar" style="width: 25%"></div>
+  </div>
+  <div class="progress" role="progressbar" aria-label="Half done" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar" style="width: 50%"></div>
+  </div>
+  <div class="progress" role="progressbar" aria-label="Complete" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+    <div class="progress-bar" style="width: 100%"></div>
+  </div>
+</div>

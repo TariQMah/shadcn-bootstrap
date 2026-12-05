@@ -1,0 +1,30 @@
+<!-- example: Default -->
+<input type="text" class="form-control date-picker" data-bs-toggle="datepicker" placeholder="Pick a date" autocomplete="off" aria-label="Date">
+
+<!-- example: Button -->
+<button type="button" class="btn btn-outline date-picker-trigger" data-bs-toggle="datepicker" aria-haspopup="dialog">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+  <span data-bs-datepicker-display data-empty="true">Pick a date</span>
+</button>
+
+<!-- example: Range -->
+<button type="button" class="btn btn-outline date-picker-trigger" data-bs-toggle="datepicker" data-bs-selection-mode="multiple-ranged" data-bs-selected-dates='["2026-05-12","2026-05-20"]' aria-haspopup="dialog">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+  <span data-bs-datepicker-display>2026-05-12 - 2026-05-20</span>
+</button>
+
+<!-- example: With value -->
+<input type="text" class="form-control date-picker" data-bs-toggle="datepicker" data-bs-selected-dates='["2026-05-12"]' value="2026-05-12" placeholder="Pick a date" autocomplete="off" aria-label="Appointment date">
+
+<!-- example: Disabled -->
+<input type="text" class="form-control date-picker" data-bs-toggle="datepicker" placeholder="Pick a date" autocomplete="off" aria-label="Date" disabled>
+
+<!-- example: Invalid -->
+<input type="text" class="form-control date-picker" data-bs-toggle="datepicker" placeholder="Pick a date" autocomplete="off" aria-label="Date" aria-invalid="true" value="not-a-date">
+
+<!-- example: Form -->
+<div class="form-field" style="max-width: 16rem">
+  <label class="form-label" for="date-picker-dob">Date of birth</label>
+  <input type="text" class="form-control date-picker" id="date-picker-dob" name="dob" data-bs-toggle="datepicker" data-bs-date-max="2026-12-05" placeholder="Pick a date" autocomplete="bday">
+  <p class="form-text">Your date of birth is used to calculate your age.</p>
+</div>

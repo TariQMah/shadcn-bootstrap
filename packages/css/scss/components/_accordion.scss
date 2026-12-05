@@ -1,0 +1,81 @@
+// Accordion: shadcn's accordion on Bootstrap 6's .accordion, which is built on <details>/<summary>.
+//
+//   <div class="accordion">
+//     <details class="accordion-item" name="faq" open>       name = one open at a time (type="single")
+//       <summary class="accordion-header">Question <svg class="accordion-icon">…chevron-down…</svg></summary>
+//       <div class="accordion-body">Answer</div>
+//     </details>
+//   </div>
+//
+// No JavaScript: the browser opens and closes the items, and `name` makes them exclusive.
+// Borderless items with a bottom rule (none on the last), a text trigger that underlines on
+// hover, and a chevron that turns when the item opens. Disabled item: aria-disabled="true"
+// and tabindex="-1" on the summary (the components also cancel its click).
+@use "../mixins" as *;
+
+@layer custom {
+  .accordion {
+    --bs-accordion-padding-x: 0;
+    --bs-accordion-padding-y: 1rem;
+    --bs-accordion-font-size: 0.875rem;
+    --bs-accordion-color: var(--foreground);
+    --bs-accordion-bg: transparent;
+    --bs-accordion-border-color: var(--border);
+    --bs-accordion-border-radius: 0;
+    --bs-accordion-btn-color: var(--foreground);
+    --bs-accordion-btn-bg: transparent;
+    --bs-accordion-btn-icon-width: 1rem;
+    --bs-accordion-btn-icon-transform: rotate(180deg);
+    --bs-accordion-active-color: var(--foreground);
+    --bs-accordion-active-bg: transparent;
+    --bs-accordion-transition-property: color, outline-color;
+  }
+
+  .accordion-item {
+    margin-block-start: 0;
+    border: 0;
+    border-block-end: var(--bs-accordion-border-width) solid var(--bs-accordion-border-color);
+    border-radius: 0;
+
+    &:last-child {
+      border-block-end-width: 0;
+    }
+  }
+
+  // Bootstrap tints the open header and rounds the first and last ones; shadcn keeps them flat.
+  .accordion-header {
+    gap: 1rem;
+    align-items: flex-start;
+    font-weight: 500;
+    line-height: 1.25rem;
+    color: var(--bs-accordion-btn-color);
+    background-color: transparent;
+    border-radius: var(--bs-radius-5);
+    box-shadow: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    .accordion-icon {
+      margin-block-start: 0.125rem;
+      color: var(--muted-foreground);
+      pointer-events: none;
+    }
+
+    &[aria-disabled="true"] {
+      pointer-events: none;
+      opacity: 0.5;
+    }
+  }
+
+  .accordion-body {
+    padding: 0 0 1rem;
+    line-height: 1.25rem;
+    border-radius: 0;
+  }
+}

@@ -1,0 +1,88 @@
+<!-- example: Default -->
+<div class="dropdown-menu">
+  <button type="button" class="btn btn-outline" data-bs-toggle="menu" aria-haspopup="menu" aria-expanded="false">Open</button>
+  <div class="menu" role="menu" style="width: 14rem">
+    <div class="menu-header">My Account</div>
+    <button type="button" class="menu-item" role="menuitem">Profile<span class="menu-shortcut">⇧⌘P</span></button>
+    <button type="button" class="menu-item" role="menuitem">Billing<span class="menu-shortcut">⌘B</span></button>
+    <button type="button" class="menu-item" role="menuitem">Settings<span class="menu-shortcut">⌘S</span></button>
+    <button type="button" class="menu-item" role="menuitem">Keyboard shortcuts<span class="menu-shortcut">⌘K</span></button>
+    <hr class="menu-divider">
+    <button type="button" class="menu-item" role="menuitem">Team</button>
+    <div class="submenu">
+      <button type="button" class="menu-item" role="menuitem">Invite users</button>
+      <div class="menu" role="menu">
+        <button type="button" class="menu-item" role="menuitem">Email</button>
+        <button type="button" class="menu-item" role="menuitem">Message</button>
+        <hr class="menu-divider">
+        <button type="button" class="menu-item" role="menuitem">More...</button>
+      </div>
+    </div>
+    <button type="button" class="menu-item" role="menuitem">New Team<span class="menu-shortcut">⌘+T</span></button>
+    <hr class="menu-divider">
+    <button type="button" class="menu-item" role="menuitem">GitHub</button>
+    <button type="button" class="menu-item" role="menuitem">Support</button>
+    <button type="button" class="menu-item" role="menuitem" disabled>API</button>
+    <hr class="menu-divider">
+    <button type="button" class="menu-item" role="menuitem">Log out<span class="menu-shortcut">⇧⌘Q</span></button>
+  </div>
+</div>
+
+<!-- example: Checkboxes -->
+<div class="dropdown-menu">
+  <button type="button" class="btn btn-outline" data-bs-toggle="menu" aria-haspopup="menu" aria-expanded="false">Open</button>
+  <div class="menu" role="menu" style="width: 14rem">
+    <div class="menu-header">Appearance</div>
+    <hr class="menu-divider">
+    <button type="button" class="menu-item" role="menuitemcheckbox" aria-checked="true"><span class="menu-item-indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Status Bar</button>
+    <button type="button" class="menu-item" role="menuitemcheckbox" aria-checked="false" disabled><span class="menu-item-indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Activity Bar</button>
+    <button type="button" class="menu-item" role="menuitemcheckbox" aria-checked="false"><span class="menu-item-indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Panel</button>
+  </div>
+</div>
+
+<!-- example: Radio group -->
+<div class="dropdown-menu">
+  <button type="button" class="btn btn-outline" data-bs-toggle="menu" aria-haspopup="menu" aria-expanded="false">Open</button>
+  <div class="menu" role="menu" style="width: 14rem">
+    <div class="menu-header">Panel Position</div>
+    <hr class="menu-divider">
+    <button type="button" class="menu-item" role="menuitemradio" value="top" aria-checked="false"><span class="menu-item-indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg></span>Top</button>
+    <button type="button" class="menu-item" role="menuitemradio" value="bottom" aria-checked="true"><span class="menu-item-indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg></span>Bottom</button>
+    <button type="button" class="menu-item" role="menuitemradio" value="right" aria-checked="false"><span class="menu-item-indicator"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg></span>Right</button>
+  </div>
+</div>
+
+<!-- example: With icons -->
+<div class="dropdown-menu">
+  <button type="button" class="btn btn-outline" data-bs-toggle="menu" aria-haspopup="menu" aria-expanded="false">Open</button>
+  <div class="menu" role="menu" style="width: 10rem">
+    <button type="button" class="menu-item" role="menuitem"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Profile</button>
+    <button type="button" class="menu-item" role="menuitem"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>Billing</button>
+    <button type="button" class="menu-item" role="menuitem"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>Settings</button>
+    <hr class="menu-divider">
+    <button type="button" class="menu-item" role="menuitem"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>Log out</button>
+  </div>
+</div>
+
+<!-- example: Destructive -->
+<div class="dropdown-menu">
+  <button type="button" class="btn btn-outline" data-bs-toggle="menu" aria-haspopup="menu" aria-expanded="false">Actions</button>
+  <div class="menu" role="menu" style="width: 10rem">
+    <button type="button" class="menu-item" role="menuitem"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>Edit</button>
+    <button type="button" class="menu-item" role="menuitem"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg>Share</button>
+    <hr class="menu-divider">
+    <button type="button" class="menu-item theme-danger" role="menuitem"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>Delete</button>
+  </div>
+</div>
+
+<!-- example: Align end -->
+<div class="dropdown-menu">
+  <button type="button" class="btn btn-outline" data-bs-toggle="menu" data-bs-placement="bottom-end" aria-haspopup="menu" aria-expanded="false">Open</button>
+  <div class="menu" role="menu" style="width: 14rem">
+    <div class="menu-header">My Account</div>
+    <hr class="menu-divider">
+    <button type="button" class="menu-item" role="menuitem">Profile<span class="menu-shortcut">⇧⌘P</span></button>
+    <button type="button" class="menu-item" role="menuitem">Billing<span class="menu-shortcut">⌘B</span></button>
+    <button type="button" class="menu-item" role="menuitem">Settings<span class="menu-shortcut">⌘S</span></button>
+  </div>
+</div>

@@ -1,0 +1,190 @@
+// Field: shadcn's field layout on Bootstrap 6's .form-field.
+//
+//   fieldset.field-set > legend.field-legend, .form-text, .field-group
+//   .field-group > .form-field (+ .field-separator)
+//   .form-field[role=group] (.form-field-horizontal)
+//     label.form-label | .field-title
+//     input / .check / .switch …
+//     .form-field-content > .form-label, .form-text
+//     .form-text      (FieldDescription)
+//     .field-error    (FieldError)
+@layer custom {
+  .field-set {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    border: 0;
+
+    > .form-text {
+      margin-block-start: -1rem;
+    }
+
+    // Lists of checks, radios and switches sit closer together.
+    &:has(> .radio-group, > .field-group > .form-field > :is(.check, .radio, .switch)) {
+      gap: 0.75rem;
+    }
+  }
+
+  .field-legend {
+    float: none;
+    width: auto;
+    padding: 0;
+    margin-block-end: 0.75rem;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.5rem;
+
+    &.field-legend-label {
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+    }
+  }
+
+  .field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    width: 100%;
+    container-type: inline-size;
+
+    &:has(> .form-field > :is(.check, .radio, .switch)) {
+      gap: 0.75rem;
+    }
+
+    > .field-group {
+      gap: 1rem;
+    }
+  }
+
+  .form-field {
+    gap: 0.75rem;
+    width: 100%;
+
+    > .form-label {
+      margin-bottom: 0;
+    }
+
+    &[data-invalid="true"] {
+      color: var(--destructive);
+
+      > .form-label,
+      .form-field-content > .form-label {
+        color: var(--destructive);
+      }
+    }
+
+    &:has(> .check, > .radio, > .switch) {
+      align-items: center;
+      column-gap: 0.75rem;
+
+      &:has(> .form-field-content) {
+        align-items: start;
+      }
+    }
+  }
+
+  // Horizontal: control and label side by side.
+  .form-field-horizontal {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    > .form-label {
+      flex: 1 1 auto;
+    }
+
+    &:has(> .form-field-content) {
+      align-items: flex-start;
+    }
+
+    > :is(.check, .radio) {
+      margin-block-start: 0.125rem;
+    }
+  }
+
+  .form-field-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.375rem;
+    line-height: 1.375;
+  }
+
+  .field-title {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.375;
+  }
+
+  .form-field,
+  .field-set {
+    .form-text {
+      --bs-form-text-font-size: 0.875rem;
+      --bs-form-text-font-weight: 400;
+      --bs-form-text-color: var(--muted-foreground);
+
+      display: block;
+      margin: 0;
+      line-height: 1.375;
+
+      a {
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+
+        &:hover {
+          color: var(--primary);
+        }
+      }
+    }
+  }
+
+  .field-error {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--destructive);
+
+    ul {
+      padding-inline-start: 1rem;
+      margin: 0;
+    }
+  }
+
+  .field-separator {
+    position: relative;
+    display: block;
+    height: 1.25rem;
+    margin-block: -0.5rem;
+    font-size: 0.875rem;
+
+    &::before {
+      position: absolute;
+      inset-inline: 0;
+      top: 50%;
+      height: 1px;
+      content: "";
+      background-color: var(--border);
+    }
+
+    > span {
+      position: relative;
+      display: block;
+      width: fit-content;
+      padding-inline: 0.5rem;
+      margin-inline: auto;
+      color: var(--muted-foreground);
+      background-color: var(--background);
+
+      &:empty {
+        display: none;
+      }
+    }
+  }
+}

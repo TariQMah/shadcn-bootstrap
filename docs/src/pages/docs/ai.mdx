@@ -1,0 +1,47 @@
+---
+layout: ../../layouts/DocsLayout.astro
+title: AI
+description: Agent skills that walk coding agents through setting up shadcn-bootstrap, using its components, theming and converting shadcn/ui code.
+---
+import Terminal from "../../components/Terminal.astro";
+import { skills, REPO } from "../../lib/skills";
+import { allPages } from "../../lib/nav";
+
+export const guideTitle = (href) => (href === "/docs/components/" ? "Components" : allPages.find((p) => p.href === href)?.title ?? href);
+
+shadcn-bootstrap ships **agent skills**: focused, step-by-step playbooks for coding agents such as Claude Code, Cursor, GitHub Copilot and Codex. Each skill is a `SKILL.md` file whose description tells the agent when it applies, and whose steps follow these docs. They use the same format as [Bootstrap 6's own skills](https://getbootstrap.com/docs/6.0/getting-started/ai/#skills), adapted to this unofficial community port.
+
+## Install the skills
+
+Install every shadcn-bootstrap skill into your coding agent with the [Skills CLI](https://skills.sh/). It copies each `SKILL.md` from the `skills/` folder of <a href={`https://github.com/${REPO}/tree/HEAD/skills`}>our repository</a> into your agent:
+
+<Terminal command={`npx skills add ${REPO}`} />
+
+## Use a skill without the CLI
+
+Point your agent at the matching `SKILL.md` file (linked in the table below) and describe what you want to do. The skill keeps the agent on the steps these docs describe. Always review an agent's changes against the matching guide.
+
+## Skills
+
+<div class="docs-table-wrap">
+  <table class="docs-table">
+    <thead><tr><th>Skill</th><th>Description</th><th>Guide</th></tr></thead>
+    <tbody>
+      {skills.map((s) => (
+        <tr>
+          <td><a href={s.url}><code>{s.name}</code></a></td>
+          <td>{s.description}</td>
+          <td><a href={s.guide}>{guideTitle(s.guide)}</a></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+The setup skills follow the framework guides, the components skill covers adding and using components (copied by hand today, by the planned CLI later; all 66 are built, gated by each entry's catalog `release`), and the contributor skill follows the repository's `AGENTS.md` for changing or reviewing those components, starting with a check that Bootstrap 6 doesn't already ship the base.
+
+## Bootstrap's skills
+
+shadcn-bootstrap runs on stock Bootstrap 6, so Bootstrap's own skills apply too: installing and bundling Bootstrap, its color system and its utility API. Install them alongside these:
+
+<Terminal command="npx skills add twbs/bootstrap" />

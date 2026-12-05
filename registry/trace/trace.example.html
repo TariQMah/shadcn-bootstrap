@@ -1,0 +1,154 @@
+<!-- example: Default -->
+<div class="trace" style="max-width: 24rem">
+  <span class="trace-line">
+    <span class="trace-icon" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.3 20.3a2.4 2.4 0 0 0 3.4 0L12 18l-6-6 2.3-2.3a2.4 2.4 0 0 0 0-3.4l-2.6-2.6a2.4 2.4 0 0 0-3.4 0L2 7l6 6Z"/><path d="m15 9 6-6"/><path d="m21 3-6 6"/></svg>
+    </span>
+    <span class="trace-title">Created branch fix/frozen-lockfile</span>
+  </span>
+</div>
+
+<!-- example: Status -->
+<div class="trace" style="max-width: 24rem">
+  <span class="trace-line">
+    <span class="trace-icon" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+    </span>
+    <span class="trace-title">Ran pnpm install</span>
+  </span>
+  <span class="trace-line trace-line-error" data-status="error">
+    <span class="visually-hidden">Failed</span>
+    <span class="trace-icon" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>
+    </span>
+    <span class="trace-title">Failed to run pnpm lint</span>
+  </span>
+  <span class="trace-line trace-line-running" data-status="running">
+    <span class="visually-hidden">Running</span>
+    <span class="trace-icon" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>
+    </span>
+    <span class="trace-title">Running pnpm build</span>
+  </span>
+  <span class="trace-line trace-line-pending" data-status="pending">
+    <span class="visually-hidden">Pending</span>
+    <span class="trace-icon" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/></svg>
+    </span>
+    <span class="trace-title">Run pnpm test</span>
+  </span>
+</div>
+
+<!-- example: Description -->
+<div class="trace" style="max-width: 28rem">
+  <span class="trace-line">
+    <span class="trace-icon" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/></svg>
+    </span>
+    <span class="trace-title">Edited components/settings/notification-preferences-form.tsx</span>
+    <span class="trace-description font-monospace">+48 -12</span>
+  </span>
+  <span class="trace-line">
+    <span class="trace-icon" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+    </span>
+    <span class="trace-title">Ran pnpm test</span>
+    <span class="trace-description">14s</span>
+  </span>
+  <span class="trace-line">
+    <span class="trace-icon" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    </span>
+    <span class="trace-title">Searched for useChat</span>
+    <span class="trace-description">8 results</span>
+  </span>
+</div>
+
+<!-- example: Collapsible -->
+<div class="trace" style="max-width: 24rem">
+  <details class="trace-collapsible">
+    <summary class="trace-collapsible-trigger">
+      <span class="trace-line">
+        <span class="trace-icon" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+        </span>
+        <span class="trace-title">Ran node --version</span>
+      </span>
+      <span class="trace-icon collapsible-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </span>
+    </summary>
+    <div class="trace-collapsible-content">
+      <pre class="mb-0 font-monospace fs-sm">$ node --version
+v24.18.0</pre>
+    </div>
+  </details>
+</div>
+
+<!-- example: Nested -->
+<div class="trace" style="max-width: 24rem">
+  <details class="trace-collapsible" open>
+    <summary class="trace-collapsible-trigger">
+      <span class="trace-line">
+        <span class="trace-icon" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg>
+        </span>
+        <span class="trace-title">Searched for the checkout build log</span>
+      </span>
+      <span class="trace-icon collapsible-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+      </span>
+    </summary>
+    <div class="trace-collapsible-content">
+      <div class="trace">
+        <span class="trace-line">
+          <span class="trace-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+          </span>
+          <span class="trace-title">Read the last twelve deploys</span>
+        </span>
+        <span class="trace-line trace-line-running" data-status="running">
+          <span class="visually-hidden">Running</span>
+          <span class="trace-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </span>
+          <span class="trace-title">Searching for the cache key</span>
+        </span>
+      </div>
+    </div>
+  </details>
+</div>
+
+<!-- example: Group -->
+<div class="trace" style="max-width: 24rem">
+  <span class="trace-line">
+    <span class="trace-icon" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    </span>
+    <span class="trace-title">Searched for minimumReleaseAge</span>
+  </span>
+  <span class="trace-line">
+    <span class="trace-icon" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg>
+    </span>
+    <span class="trace-title">Read pnpm-workspace.yaml</span>
+  </span>
+  <span class="trace-line">
+    <span class="trace-icon" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+    </span>
+    <span class="trace-title">Ran pnpm install</span>
+  </span>
+</div>
+
+<!-- example: Link -->
+<div class="trace" style="max-width: 24rem">
+  <a href="https://docs.astro.build" target="_blank" rel="noreferrer">
+    <span class="trace-line">
+      <span class="trace-title">Install Astro<span class="visually-hidden"> (opens in a new tab)</span></span>
+      <span class="trace-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+      </span>
+    </span>
+  </a>
+</div>

@@ -1,0 +1,62 @@
+// Menubar: a bordered bar of triggers, each opening a dropdown-menu .menu.
+// Needs dropdown-menu's CSS for the menus and their items.
+//
+// The bar is a row of menu buttons, not an ARIA menubar: Tab moves between the
+// triggers, and arrow keys work inside an open menu (Bootstrap's menu.js). No
+// role="menubar", which would promise arrow-key focus between triggers.
+//
+// Markup:
+//   root      .menubar
+//   menu      .menubar-menu (display: contents; holds one trigger and its menu)
+//   trigger   button.menubar-trigger[data-bs-toggle="menu"][data-bs-offset="-4,8"]
+//   content   .menu[role="menu"] with dropdown-menu's items
+@use "../mixins" as *;
+
+@layer custom {
+  .menubar {
+    display: flex;
+    gap: 0.25rem;
+    align-items: center;
+    height: 2.25rem;
+    padding: 0.25rem;
+    background-color: var(--background);
+    border: var(--bs-border-width) solid var(--border);
+    border-radius: var(--bs-radius-4);
+    box-shadow: $shadow-xs;
+  }
+
+  .menubar-menu {
+    display: contents;
+
+    > .menu {
+      --bs-menu-min-width: 12rem;
+    }
+  }
+
+  .menubar-trigger {
+    display: flex;
+    align-items: center;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    color: var(--foreground);
+    user-select: none;
+    background-color: transparent;
+    border: 0;
+    border-radius: var(--bs-radius-3);
+    outline: 0;
+
+    &:focus,
+    &.show,
+    &[aria-expanded="true"] {
+      color: var(--accent-foreground);
+      background-color: var(--accent);
+    }
+
+    &:disabled {
+      pointer-events: none;
+      opacity: 0.5;
+    }
+  }
+}

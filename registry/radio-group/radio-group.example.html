@@ -1,0 +1,31 @@
+<!-- example: Default -->
+<div class="radio-group" role="radiogroup" aria-label="Density">
+  <div class="radio-group-item">
+    <input type="radio" class="radio" name="density" value="default" id="radio-default">
+    <label class="form-label" for="radio-default">Default</label>
+  </div>
+  <div class="radio-group-item">
+    <input type="radio" class="radio" name="density" value="comfortable" id="radio-comfortable" checked>
+    <label class="form-label" for="radio-comfortable">Comfortable</label>
+  </div>
+  <div class="radio-group-item">
+    <input type="radio" class="radio" name="density" value="compact" id="radio-compact">
+    <label class="form-label" for="radio-compact">Compact</label>
+  </div>
+</div>
+
+<!-- example: Disabled and invalid -->
+<div class="radio-group" role="radiogroup" aria-label="Notifications">
+  <div class="radio-group-item">
+    <input type="radio" class="radio" name="notify" value="all" id="radio-all" aria-invalid="true">
+    <label class="form-label" for="radio-all">All new messages</label>
+  </div>
+  <div class="radio-group-item">
+    <input type="radio" class="radio" name="notify" value="mentions" id="radio-mentions" checked disabled>
+    <label class="form-label" for="radio-mentions">Direct messages and mentions (disabled)</label>
+  </div>
+  <div class="radio-group-item">
+    <input type="radio" class="radio" name="notify" value="none" id="radio-none" disabled>
+    <label class="form-label" for="radio-none">Nothing (disabled)</label>
+  </div>
+</div>

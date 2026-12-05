@@ -1,0 +1,62 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "calendar",
+  "title": "Calendar",
+  "description": "A calendar component that allows users to select dates and date ranges.",
+  "tier": 2,
+  "bootstrap": {
+    "classes": [
+      ".calendar",
+      "[data-vc=calendar]",
+      "[data-vc-date-btn]",
+      "[data-vc-arrow]"
+    ],
+    "js": true
+  },
+  "files": [
+    {
+      "path": "calendar.css",
+      "type": "css"
+    },
+    {
+      "path": "calendar.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/calendar.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Calendar.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "vue/utils.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/calendar.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": [
+    "--background",
+    "--foreground",
+    "--primary",
+    "--primary-foreground",
+    "--muted-foreground",
+    "--accent",
+    "--accent-foreground",
+    "--popover",
+    "--popover-foreground",
+    "--border",
+    "--input",
+    "--ring",
+    "--radius"
+  ]
+}

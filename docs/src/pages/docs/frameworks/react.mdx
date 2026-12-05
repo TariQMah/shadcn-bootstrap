@@ -7,8 +7,9 @@ description: Use shadcn-bootstrap components in a React app built with Vite.
 import Example from "../../../components/Example.astro";
 import Terminal from "../../../components/Terminal.astro";
 import { installCommand, installOutput, addCommand, demoHtml, jsDemoHtml, modeToggleHtml, react } from "../../../lib/framework-snippets";
+import { CLI_VERSION } from "../../../lib/build-info";
 
-The CLI copies components into `src/components/ui/` and you use them like shadcn/ui: `<Button variant="outline">`, `<Card>`, `<CardHeader>`. They render Bootstrap 6 classes, styled by shadcn-bootstrap's CSS. This guide uses Vite; for server rendering, see [Next.js](/docs/frameworks/next/).
+The CLI (planned for {CLI_VERSION}) will copy components into `src/components/ui/`, and you use them like shadcn/ui: `<Button variant="outline">`, `<Card>`, `<CardHeader>`. They render Bootstrap 6 classes, styled by shadcn-bootstrap's CSS. This guide uses Vite; for server rendering, see [Next.js](/docs/frameworks/next/).
 
 ## Install
 
@@ -24,7 +25,9 @@ The components import from `@/`, so add the alias to `vite.config.ts` and `tscon
 
 ## Import CSS and JavaScript
 
-In `main.tsx`, import Bootstrap's CSS, then shadcn-bootstrap's files, then Bootstrap's JavaScript. Without server rendering it can load at the top level. It listens on `document`, so `data-bs-*` attributes work in everything React renders later.
+In `main.tsx`, import Bootstrap's CSS, then shadcn-bootstrap's files, then Bootstrap's JavaScript. Without server rendering it can load at the top level. It handles clicks, focus and hover from `document`, so `data-bs-toggle`, `data-bs-dismiss` and similar attributes work in everything React renders later. A few Bootstrap plugins (OTP input, range, Combobox, nav overflow) only scan the page once, when it loads. The components built on one (Input OTP, Combobox's control, Carousel, Calendar) start it themselves when they mount; for markup you write by hand, call the plugin's `getOrCreateInstance()` after it renders.
+
+These are the files the CLI writes. Until the CLI ships in {CLI_VERSION}, those three files don't exist in your project yet: import the bundle instead, with `import "shadcn-bootstrap";` in their place. It holds the tokens, the bridge and the CSS of every component released in the version you installed.
 
 <Example title="Output: data-bs-toggle works" label="src/main.tsx" lang="tsx" code={react.main} preview={jsDemoHtml} js minHeight="14rem" />
 

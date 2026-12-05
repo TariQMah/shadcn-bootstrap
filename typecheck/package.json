@@ -1,0 +1,23 @@
+{
+  "name": "shadcn-bootstrap-typecheck",
+  "private": true,
+  "description": "Compilers and framework types for `npm run typecheck` (scripts/typecheck-registry.mjs). Not published.",
+  "type": "module",
+  "devDependencies": {
+    "@angular/common": "20.3.36",
+    "@angular/compiler": "20.3.36",
+    "@angular/compiler-cli": "20.3.36",
+    "@angular/core": "20.3.36",
+    "@angular/forms": "20.3.36",
+    "@angular/platform-browser": "20.3.36",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "rxjs": "7.8.2",
+    "tslib": "2.9.1",
+    "typescript": "5.9.3",
+    "vue": "3.5.47",
+    "vue-tsc": "3.4.0"
+  }
+}

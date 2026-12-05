@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/DocsLayout.astro
 title: CLI
-description: Copy components and their CSS into your React, Next.js, Vue, Angular or plain HTML project. Planned for 0.1.0; output below is the designed behaviour.
+description: Copy components and their CSS into your React, Next.js, Vue, Angular or plain HTML project. Planned for {CLI_VERSION}; output below is the designed behavior.
 ---
 import Terminal from "../../components/Terminal.astro";
 import CodeBlock from "../../components/CodeBlock.astro";
@@ -34,13 +34,17 @@ export const snippet2 = `{
 }`;
 export const snippet3 = `✖ components/ui/button.tsx has local changes.
   Run "npx shadcn-bootstrap diff button" to compare, or pass --overwrite to replace it.`;
-export const snippet4 = `--- registry/button.css (${CLI_VERSION})
+export const snippet4 = `--- registry/button/button.css (${CLI_VERSION})
 +++ styles/components/button.css (yours)
-@@ -14,7 +14,7 @@
-   .btn-solid {
-     &:hover {
--      --bs-btn-hover-bg: color-mix(in oklch, var(--bs-theme-bg) 90%, transparent);
-+      --bs-btn-hover-bg: color-mix(in oklch, var(--bs-theme-bg) 85%, transparent);`;
+@@ -23,7 +23,7 @@
+     pointer-events: none;
+   }
+   .btn-solid:hover {
+-    --bs-btn-hover-bg: color-mix(in oklch, var(--bs-theme-bg) 90%, transparent);
++    --bs-btn-hover-bg: color-mix(in oklch, var(--bs-theme-bg) 85%, transparent);
+     --bs-btn-hover-border-color: transparent;
+   }
+   .btn-solid:active, .btn-solid.active {`;
 export const snippet5 = `Components (shadcn-bootstrap ${CLI_VERSION})
   ✔ button      installed
   ✔ checkbox    installed
@@ -49,20 +53,21 @@ export const snippet5 = `Components (shadcn-bootstrap ${CLI_VERSION})
     badge
     card
     input
-    switch`;
+    switch
+    …`;
 
-The CLI is the `bin` of the `shadcn-bootstrap` npm package, so `npx` runs it with no install. It has no runtime dependencies and needs Node 18+. It downloads registry files from jsDelivr at the version pinned in `components.json`, so your CSS and the CLI stay in step.
+The CLI will be the `bin` of the `shadcn-bootstrap` npm package, so `npx` will run it with no install. It will have no runtime dependencies and need Node 18+. It will download registry files from jsDelivr at the version pinned in `components.json`, so your CSS and the CLI stay in step.
 
-> The CLI ships in **{CLI_VERSION}**. Every terminal on this page is marked *planned* and shows the designed output.
+> The CLI is planned for **{CLI_VERSION}**. Every terminal on this page is marked *planned* and shows the designed output.
 
 ## init
 
-Detects your framework, writes `components.json`, copies `tokens.css`, `bridge.css` and an empty `components/index.css`, creates `lib/utils.ts` (the `cn` helper the React and Vue components use), and prints where to import the CSS. It never edits your existing source files.
+Detects your framework, writes `components.json`, copies `tokens.css` and `bridge.css`, and in framework projects adds an empty `components/index.css` and (React and Vue only) `lib/utils.ts`, the `cn` helper those components use. Then it prints where to import the CSS. It never edits your existing source files.
 
 | Detected by | Framework | Components go to | CSS goes to | Prints imports for |
 | --- | --- | --- | --- | --- |
-| `next.config.*` | Next.js | `components/ui/*.tsx` | `styles/` | `app/layout.tsx` |
 | `vite.config.*` + `react` | React (Vite) | `src/components/ui/*.tsx` | `src/styles/` | `src/main.tsx` |
+| `next.config.*` | Next.js | `components/ui/*.tsx` | `styles/` | `app/layout.tsx` |
 | `vite.config.*` + `vue`, or `nuxt.config.*` | Vue / Nuxt | `src/components/ui/<name>/*.vue` | `src/styles/` / `assets/css/` | `src/main.ts` / `nuxt.config.ts` |
 | `angular.json` | Angular | `src/app/ui/*.ts` | `src/styles/` | `angular.json` `styles` |
 | none of these | Plain HTML | none (classes only) | `css/` | `<link>` tags with SRI |
@@ -74,7 +79,7 @@ Detects your framework, writes `components.json`, copies `tokens.css`, `bridge.c
   <Terminal slot="html" title="Plain HTML project" command="npx shadcn-bootstrap init" output={snippet1} planned />
 </FrameworkTabs>
 
-`init` writes this config (Next.js project shown). It's a file, not something that renders, so it's shown on its own:
+`init` writes this config (Next.js project shown):
 
 <CodeBlock
   lang="json"
@@ -84,7 +89,7 @@ Detects your framework, writes `components.json`, copies `tokens.css`, `bridge.c
 
 ## add
 
-Resolves dependencies and copies each component: its CSS, plus the component source for your framework (`components/ui/checkbox.tsx`, `components/ui/checkbox/Checkbox.vue` or `src/app/ui/checkbox.ts`). It adds an `@import` for the CSS to `components/index.css`, records a hash of every file, and refuses to overwrite a file you've edited unless you pass `--overwrite`.
+Resolves dependencies and copies each component: its CSS, plus the component source for your framework (`components/ui/checkbox.tsx`, `src/components/ui/checkbox/Checkbox.vue` or `src/app/ui/checkbox.ts`). In framework projects it adds an `@import` for the CSS to `components/index.css`; in plain HTML projects it prints the `<link>` tags. It records a hash of every file and refuses to overwrite a file you've edited unless you pass `--overwrite`.
 
 <Terminal command="npx shadcn-bootstrap add checkbox" output={addOutput(["checkbox"], "react")} planned title="Next.js project" />
 

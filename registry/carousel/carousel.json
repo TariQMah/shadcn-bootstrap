@@ -1,0 +1,77 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "carousel",
+  "title": "Carousel",
+  "description": "A carousel with motion and swipe built using Bootstrap's scroll-snap Carousel.",
+  "tier": 2,
+  "bootstrap": {
+    "classes": [
+      ".carousel",
+      ".carousel-inner",
+      ".carousel-item",
+      ".carousel-center",
+      ".carousel-previous",
+      ".carousel-next",
+      ".carousel-control-play-pause",
+      ".carousel-play-pause",
+      ".carousel-items-2",
+      ".carousel-items-3",
+      ".carousel-items-4",
+      ".btn",
+      ".btn-outline",
+      ".btn-icon",
+      ".btn-sm"
+    ],
+    "js": true
+  },
+  "files": [
+    {
+      "path": "carousel.css",
+      "type": "css"
+    },
+    {
+      "path": "carousel.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/carousel.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Carousel.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/CarouselContent.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/CarouselItem.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/CarouselNext.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/CarouselPrevious.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/CarouselPlayPause.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/carousel.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "cssVars": []
+}

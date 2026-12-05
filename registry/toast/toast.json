@@ -1,0 +1,100 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "toast",
+  "title": "Toast",
+  "description": "A succinct message that is displayed temporarily, styled after Sonner.",
+  "tier": 2,
+  "bootstrap": {
+    "classes": [
+      ".toast",
+      ".toast-container",
+      ".toast-container-stacked",
+      ".toast-title",
+      ".toast-description",
+      ".toast-action",
+      ".toast-close",
+      ".theme-*"
+    ],
+    "js": true
+  },
+  "files": [
+    {
+      "path": "toast.css",
+      "type": "css"
+    },
+    {
+      "path": "toast.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/toast.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Toast.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ToastAction.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ToastClose.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ToastDescription.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ToastTitle.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/Toaster.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/toast.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "cssVars": [
+    "--popover",
+    "--popover-foreground",
+    "--muted",
+    "--muted-foreground",
+    "--border",
+    "--radius",
+    "--ring"
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "classes": "toast show"
+    },
+    {
+      "name": "success",
+      "classes": "toast show theme-success"
+    },
+    {
+      "name": "info",
+      "classes": "toast show theme-info"
+    },
+    {
+      "name": "warning",
+      "classes": "toast show theme-warning"
+    },
+    {
+      "name": "error",
+      "classes": "toast show theme-danger"
+    }
+  ]
+}

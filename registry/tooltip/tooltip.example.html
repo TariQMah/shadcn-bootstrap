@@ -1,0 +1,20 @@
+<!-- example: Default -->
+<button type="button" class="btn btn-outline" data-bs-toggle="tooltip" data-bs-title="Add to library">Hover</button>
+
+<!-- example: Sides -->
+<div class="d-flex flex-wrap gap-2">
+  <button type="button" class="btn btn-outline" data-bs-toggle="tooltip" data-bs-placement="left" data-bs-title="Add to library">Left</button>
+  <button type="button" class="btn btn-outline" data-bs-toggle="tooltip" data-bs-title="Add to library">Top</button>
+  <button type="button" class="btn btn-outline" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Add to library">Bottom</button>
+  <button type="button" class="btn btn-outline" data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="Add to library">Right</button>
+</div>
+
+<!-- example: With keyboard shortcut -->
+<button type="button" class="btn btn-outline btn-icon" aria-label="Save" data-bs-toggle="tooltip" data-bs-title="Save Changes (Ctrl+S)">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></svg>
+</button>
+
+<!-- example: Disabled button -->
+<span class="d-inline-block" tabindex="0" data-bs-toggle="tooltip" data-bs-title="This feature is currently unavailable">
+  <button type="button" class="btn btn-outline" disabled>Disabled</button>
+</span>

@@ -6,3 +6,4 @@ docs/.astro/
 *.log
 .env*
 node_modules
+typecheck/.stage/

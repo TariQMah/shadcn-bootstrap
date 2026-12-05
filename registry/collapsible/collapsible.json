@@ -1,0 +1,52 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "collapsible",
+  "title": "Collapsible",
+  "description": "An interactive component which expands/collapses a panel.",
+  "tier": 2,
+  "bootstrap": {
+    "classes": [
+      ".collapse",
+      ".show",
+      ".collapsible",
+      ".collapsible-icon"
+    ],
+    "js": true
+  },
+  "files": [
+    {
+      "path": "collapsible.css",
+      "type": "css"
+    },
+    {
+      "path": "collapsible.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/collapsible.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Collapsible.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/CollapsibleContent.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/CollapsibleTrigger.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/collapsible.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": []
+}

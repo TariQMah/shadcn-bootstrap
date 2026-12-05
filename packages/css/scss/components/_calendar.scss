@@ -1,0 +1,130 @@
+// Calendar: shadcn's Calendar on Bootstrap 6's Datepicker inline calendar
+// (`[data-vc="calendar"]`, vanilla-calendar-pro via `data-bs-toggle="datepicker"` +
+// `data-bs-inline="true"`).
+//
+//   <div class="calendar" data-bs-toggle="datepicker" data-bs-inline="true"
+//        data-bs-selected-dates='["2026-05-12"]'></div>
+//
+// Selection: data-bs-selection-mode="single" (default) | "multiple" | "multiple-ranged".
+// Months side by side: data-bs-display-months-count="2".
+// Bootstrap strips border and padding on inline calendars; `.calendar` puts a shadcn card
+// border back. Nav arrows get an outline-button look.
+//
+// Popup datepickers (Date Picker) share these `--bs-datepicker-*` overrides.
+@use "../mixins" as *;
+
+@layer custom {
+  [data-vc="calendar"] {
+    --bs-datepicker-padding: 0.75rem;
+    --bs-datepicker-bg: var(--background);
+    --bs-datepicker-color: var(--foreground);
+    --bs-datepicker-border-color: var(--border);
+    --bs-datepicker-border-width: 1px;
+    --bs-datepicker-border-radius: var(--bs-radius-6);
+    --bs-datepicker-box-shadow: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
+    --bs-datepicker-font-size: 0.875rem;
+    --bs-datepicker-min-width: 16.5rem;
+    --bs-datepicker-header-font-weight: 500;
+    --bs-datepicker-weekday-color: var(--muted-foreground);
+    --bs-datepicker-day-hover-bg: var(--accent);
+    --bs-datepicker-day-selected-bg: var(--primary);
+    --bs-datepicker-day-selected-color: var(--primary-foreground);
+    --bs-datepicker-day-today-bg: var(--accent);
+    --bs-datepicker-day-today-color: var(--accent-foreground);
+    --bs-datepicker-day-disabled-color: var(--muted-foreground);
+  }
+
+  // Popover-style popup (input / button triggers): use popover surface tokens.
+  [data-vc="calendar"][data-vc-input] {
+    --bs-datepicker-bg: var(--popover);
+    --bs-datepicker-color: var(--popover-foreground);
+  }
+
+  // Inline: Bootstrap removes border and padding; restore the shadcn bordered panel.
+  .calendar[data-vc="calendar"],
+  .calendar [data-vc="calendar"] {
+    padding: var(--bs-datepicker-padding);
+    background-color: var(--bs-datepicker-bg);
+    border: var(--bs-datepicker-border-width) solid var(--bs-datepicker-border-color);
+    border-radius: var(--bs-datepicker-border-radius);
+    box-shadow: none;
+  }
+
+  // Outline navigation buttons (prev / next).
+  [data-vc-arrow] {
+    color: var(--foreground);
+    background-color: light-dark(var(--background), color-mix(in oklch, var(--input) 30%, transparent));
+    border: 1px solid light-dark(var(--border), var(--input));
+    border-radius: var(--bs-radius-5);
+    box-shadow: $shadow-xs;
+
+    &::before {
+      background-color: currentcolor;
+    }
+
+    // RTL puts prev on the right: mirror the arrows so they point outward.
+    &:dir(rtl)::before {
+      scale: -1 1;
+    }
+
+    &:hover {
+      color: var(--accent-foreground);
+      background-color: light-dark(var(--accent), color-mix(in oklch, var(--input) 50%, transparent));
+    }
+
+    &:focus-visible {
+      border-color: var(--ring);
+
+      @include focus-ring;
+    }
+  }
+
+  [data-vc="month"],
+  [data-vc="year"] {
+    border-radius: var(--bs-radius-5);
+
+    &:hover:not(:disabled) {
+      color: var(--accent-foreground);
+      background-color: var(--accent);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  // Bootstrap already rounds day buttons and squares the inner cells of a range;
+  // restating border-radius here (in a higher layer) would undo that.
+  [data-vc-date-btn] {
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  // Outside-month days: muted, not just faded.
+  [data-vc-date-month="next"] [data-vc-date-btn],
+  [data-vc-date-month="prev"] [data-vc-date-btn] {
+    color: var(--muted-foreground);
+    opacity: 1;
+  }
+
+  [data-vc-date-disabled] [data-vc-date-btn] {
+    opacity: 0.5;
+  }
+
+  // Range middle cells: soft primary tint between the ends.
+  [data-vc-date-selected="middle"] [data-vc-date-btn] {
+    color: var(--primary);
+    background-color: color-mix(in oklch, var(--primary) 20%, transparent);
+    opacity: 1;
+  }
+
+  [data-vc-months-month],
+  [data-vc-years-year] {
+    border-radius: var(--bs-radius-5);
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+}

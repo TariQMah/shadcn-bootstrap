@@ -20,12 +20,12 @@ Add these to your <head>, Bootstrap first:
 
 > The current release is **{VERSION}**, on [npm](https://www.npmjs.com/package/shadcn-bootstrap) and [jsDelivr](https://www.jsdelivr.com/package/npm/shadcn-bootstrap). Bootstrap 6 is still in alpha and so is this port, so pin exact versions.
 
-Using a framework? Follow its guide instead: [Next.js](/docs/frameworks/next/), [React](/docs/frameworks/react/), [Vue](/docs/frameworks/vue/) or [Angular](/docs/frameworks/angular/). They cover the CLI, the components, CSS imports, loading Bootstrap's JavaScript on the client, and dark mode. This page covers plain HTML projects and the parts every setup shares.
+Using a framework? Follow its guide instead: [React](/docs/frameworks/react/), [Next.js](/docs/frameworks/next/), [Vue](/docs/frameworks/vue/) or [Angular](/docs/frameworks/angular/). They cover the CLI, the components, CSS imports, loading Bootstrap's JavaScript on the client, and dark mode. This page covers plain HTML projects and the parts every setup shares.
 
 ## Requirements
 
 - Bootstrap **6** (currently `{bootstrap.version}`). Bootstrap 5 isn't supported.
-- Browsers: the same floor as Bootstrap 6. Chrome and Edge 130+, Firefox 132+, Safari 18+.
+- Browsers: the same floor as Bootstrap 6 Alpha 2. Chrome and Edge 138+, Firefox 147+, Safari 26+.
 
 ## CDN
 
@@ -52,12 +52,12 @@ export const cdnPage = `<!doctype html>
 
 <Example code={cdnPage} document title="index.html" minHeight="8rem" />
 
-The bundle contains tokens, bridge and every built component. Keep the version in the URL so an update never changes your page unannounced; jsDelivr's [package page](https://www.jsdelivr.com/package/npm/shadcn-bootstrap) gives an SRI hash for each file.
+The bundle contains tokens, bridge and every component released in that version. Keep the version in the URL so an update never changes your page unannounced; jsDelivr's [package page](https://www.jsdelivr.com/package/npm/shadcn-bootstrap) gives an SRI hash for each file.
 
 ## npm
 
 <Terminal
-  command={`npm install bootstrap@${bootstrap.version} shadcn-bootstrap`}
+  command={`npm install --save-exact bootstrap@${bootstrap.version} shadcn-bootstrap@${VERSION}`}
   output={installOutput}
 />
 
@@ -78,7 +78,7 @@ export const importCss = `@import "bootstrap/dist/css/bootstrap.css";
 
 ## CLI
 
-The CLI copies files into your project instead of linking a bundle, so you can edit them: CSS for every project, plus React, Vue or Angular components in framework projects. It's the shadcn workflow, and it arrives in {CLI_VERSION}. Until then, the same files ship in the npm package under `node_modules/shadcn-bootstrap/dist/registry/<name>/` (CSS, plus `react/`, `vue/` and `angular/` folders) for you to copy by hand. In a plain HTML project the CLI will look like this:
+The CLI will copy files into your project instead of linking a bundle, so you can edit them: CSS for every project, plus React, Vue or Angular components in framework projects. It's the shadcn workflow, planned for {CLI_VERSION}. Until then, every component released in the version you installed is in the npm package under `node_modules/shadcn-bootstrap/dist/registry/<name>/` (CSS, plus `react/`, `vue/` and `angular/` folders) for you to copy by hand. The React and Vue components import `cn` from `@/lib/utils`, so also copy `node_modules/shadcn-bootstrap/dist/registry/lib/utils.ts` to where `@/lib/utils` resolves: `src/lib/utils.ts` in a Vite project (React, Vue), `lib/utils.ts` in Next.js. In a plain HTML project the CLI will look like this:
 
 <Terminal
   command="npx shadcn-bootstrap init"

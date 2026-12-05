@@ -1,0 +1,83 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "empty",
+  "title": "Empty",
+  "description": "Use the Empty component to display an empty state.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      ".empty",
+      ".empty-header",
+      ".empty-media",
+      ".empty-media-icon",
+      ".empty-title",
+      ".empty-description",
+      ".empty-content"
+    ]
+  },
+  "files": [
+    {
+      "path": "empty.css",
+      "type": "css"
+    },
+    {
+      "path": "empty.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/empty.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Empty.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/EmptyContent.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/EmptyDescription.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/EmptyHeader.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/EmptyMedia.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/EmptyTitle.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/empty.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": [
+    "--foreground",
+    "--muted",
+    "--muted-foreground",
+    "--primary",
+    "--border",
+    "--radius"
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "classes": "empty-media"
+    },
+    {
+      "name": "icon",
+      "classes": "empty-media empty-media-icon"
+    }
+  ]
+}

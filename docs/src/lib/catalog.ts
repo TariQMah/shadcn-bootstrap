@@ -18,7 +18,7 @@ export interface Manifest {
   description: string;
   tier: number;
   bootstrap: { classes: string[]; js?: boolean };
-  files: { path: string; type: "css" | "example" }[];
+  files: { path: string; type: "css" | "example" | "react" | "vue" | "angular" }[];
   registryDependencies: string[];
   cssVars: string[];
   variants?: { name: string; classes: string }[];
@@ -53,12 +53,31 @@ export function getExamples(name: string): ExampleSection[] {
   if (!raw) return [];
   const parts = raw.split(/<!--\s*example:\s*(.+?)\s*-->/);
   const sections: ExampleSection[] = [];
+  const taken = new Set(PAGE_SECTION_IDS);
   for (let i = 1; i < parts.length; i += 2) {
-    sections.push({ title: parts[i], slug: slugify(parts[i]), code: parts[i + 1].trim() });
+    // An example titled like a page section ("Variants") would duplicate that section's id.
+    let slug = slugify(parts[i]);
+    while (taken.has(slug)) slug = `${slug}-example`;
+    taken.add(slug);
+    sections.push({ title: parts[i], slug, code: parts[i + 1].trim() });
   }
   return sections;
 }
 
+/** Ids of the fixed sections on every component page (see pages/docs/components/[slug].astro). */
+const PAGE_SECTION_IDS = ["installation", "variants", "examples", "source", "css", "css-variables"];
+
 export const components = [...catalog.components].sort((a, b) => a.title.localeCompare(b.title));
 export const builtComponents = components.filter((c) => c.status === "built");
+
+/** a <= b for plain x.y.z versions ("1.x" and the like never count as reached). */
+function versionAtMost(a: string, b: string): boolean {
+  const pa = a.split(".").map(Number), pb = b.split(".").map(Number);
+  if (pa.length !== 3 || pa.some(Number.isNaN)) return false;
+  for (let i = 0; i < 3; i++) if (pa[i] !== pb[i]) return pa[i] < pb[i];
+  return true;
+}
+
+/** Built and in a published release (its catalog `release` is at most the package version). */
+export const isReleased = (c: CatalogEntry, version: string) => c.status === "built" && versionAtMost(c.release, version);
 export const tierLabel = (tier: number) => `Tier ${tier}: ${catalog.tiers[String(tier)]}`;

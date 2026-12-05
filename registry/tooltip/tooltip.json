@@ -1,0 +1,59 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "tooltip",
+  "title": "Tooltip",
+  "description": "A popup that displays information related to an element when the element receives keyboard focus or the mouse hovers over it.",
+  "tier": 2,
+  "bootstrap": {
+    "classes": [
+      ".tooltip",
+      ".tooltip-inner",
+      ".tooltip-arrow"
+    ],
+    "js": true
+  },
+  "files": [
+    {
+      "path": "tooltip.css",
+      "type": "css"
+    },
+    {
+      "path": "tooltip.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/tooltip.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Tooltip.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/TooltipContent.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/TooltipProvider.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/TooltipTrigger.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/tooltip.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": [
+    "--foreground",
+    "--background",
+    "--radius"
+  ]
+}
