@@ -50,7 +50,7 @@ One exception: Bootstrap 6 alpha.2 emits its `:root` tokens outside any layer, a
 
 ## Status
 
-{builtCount} of {catalog.components.length} components are built, and {releasedCount} of them are in the published {VERSION}. The others show as "Built · unreleased" until the release that ships them; [Components](/docs/components/) shows the status of each. Bootstrap 6 is itself in alpha, so class and token names can still change.
+{builtCount} of {catalog.components.length} components are built, and {releasedCount === builtCount ? "all of them are" : `${releasedCount} of them are`} in the published {VERSION}{releasedCount < builtCount ? '. The others show as "Built · unreleased" until the release that ships them' : ""}. [Components](/docs/components/) shows the status of each. Bootstrap 6 is itself in alpha, so class and token names can still change.
 
 ## Why components on top of Bootstrap
 
