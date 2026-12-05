@@ -8,7 +8,7 @@ interface Props { code: string; lang?: string; label?: string; class?: string }
 const { code, lang = "html", label, class: className } = Astro.props;
 const trimmed = code.replace(/^\n+|\s+$/g, "");
 ---
-<div class:list={["docs-code", className]}>
+<div class:list={["docs-code", className]} data-lang={lang}>
   <div class="docs-code-bar">
     <span class="docs-code-label">{label ?? lang.toUpperCase()}</span>
     <CopyButton code={trimmed} />

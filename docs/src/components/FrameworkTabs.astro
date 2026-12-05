@@ -1,6 +1,7 @@
 ---
-// Tabs for React / Next.js, Vue, Angular and plain HTML. The choice is shared by every
-// tab group on the site and remembered (see lib/client.ts). Fill the named slots.
+// Tabs for React / Next.js, Vue, Angular and plain HTML, plus an optional "AI prompt" tab.
+// The framework choice is shared by every tab group on the site and remembered (see
+// lib/client.ts); the AI prompt tab only switches its own group. Fill the named slots.
 interface Props { label?: string }
 const { label = "Framework" } = Astro.props;
 const tabs = [
@@ -8,6 +9,7 @@ const tabs = [
   { id: "vue", label: "Vue" },
   { id: "angular", label: "Angular" },
   { id: "html", label: "HTML" },
+  { id: "ai", label: "AI prompt" },
 ].filter((t) => Astro.slots.has(t.id));
 ---
 <div class="docs-syntax" data-syntax-group>
@@ -22,6 +24,7 @@ const tabs = [
       {t.id === "vue" && <slot name="vue" />}
       {t.id === "angular" && <slot name="angular" />}
       {t.id === "html" && <slot name="html" />}
+      {t.id === "ai" && <slot name="ai" />}
     </div>
   ))}
 </div>

@@ -257,6 +257,31 @@
     color: var(--muted-foreground);
   }
 
+  // "Copy page" and "Open in …" under the page title
+  .docs-page-actions {
+    margin-top: 1rem;
+
+    .icon-check {
+      display: none;
+    }
+
+    [data-copy-page].is-copied {
+      .icon-copy {
+        display: none;
+      }
+
+      .icon-check {
+        display: block;
+      }
+    }
+
+    .menu-item svg {
+      width: 1rem;
+      height: 1rem;
+      color: var(--muted-foreground);
+    }
+  }
+
   // Prose inside docs pages
   .docs-content {
     max-width: 52rem;
@@ -513,6 +538,25 @@
     [role="tabpanel"] {
       padding-top: 0.75rem;
     }
+  }
+
+  // Component pages: the "AI prompt" installation tab
+  .docs-ai-note {
+    margin-bottom: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--muted-foreground);
+  }
+
+  .docs-code-wrap pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .docs-ai-open {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: -0.75rem;
   }
 
   .docs-tab-note {

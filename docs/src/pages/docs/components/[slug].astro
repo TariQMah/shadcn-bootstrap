@@ -6,9 +6,10 @@ import Example from "../../../components/Example.astro";
 import Terminal from "../../../components/Terminal.astro";
 import CodeBlock from "../../../components/CodeBlock.astro";
 import FrameworkTabs from "../../../components/FrameworkTabs.astro";
-import StatusBadge from "../../../components/StatusBadge.astro";
 import { catalog, getExamples, getManifest, tierLabel, type CatalogEntry } from "../../../lib/catalog";
 import { CLI_VERSION, componentCss, ROOT } from "../../../lib/build-info";
+import { AI_PROVIDERS, componentPrompt } from "../../../lib/ai";
+import { REPO } from "../../../lib/skills";
 import { addOutput, addedFiles } from "../../../lib/cli-output";
 import { componentsIn, usageOnly } from "../../../lib/frameworks";
 
@@ -82,6 +83,20 @@ const variantOutput = (html: string) =>
 /** The component's opening tag in usage (the table shows the prop, not the content). */
 const openingTag = (code: string) => code.match(/^<[^>]+>/)?.[0] ?? code;
 
+// The "AI prompt" installation tab: what to paste into a coding agent to add this component.
+const aiPrompt = built
+  ? componentPrompt({
+      name: entry.name,
+      title: entry.title,
+      url: new URL(Astro.url.pathname, Astro.site).href,
+      installUrl: new URL("/docs/installation/", Astro.site).href,
+      release: entry.release,
+      deps,
+      cliVersion: CLI_VERSION,
+      repo: REPO,
+    })
+  : "";
+
 const headings = built
   ? [
       { depth: 2, slug: "installation", text: "Installation" },
@@ -95,12 +110,6 @@ const headings = built
   : [];
 ---
 <DocsLayout title={entry.title} description={manifest?.description ?? `Planned for ${entry.release}. ${tierLabel(entry.tier)}.`} eyebrow="Components" headings={headings}>
-  <div slot="header" class="d-flex flex-wrap gap-2 align-items-center">
-    <StatusBadge status={entry.status} release={entry.release} />
-    <span class="badge badge-outline">{tierLabel(entry.tier)}</span>
-    {entry.batch !== null && <span class="badge badge-outline">Batch {entry.batch}</span>}
-  </div>
-
   {built ? (
     <>
       <h2 id="installation">Installation</h2>
@@ -110,6 +119,15 @@ const headings = built
         <Terminal slot="vue" title="Vue project" command={`npx shadcn-bootstrap add ${entry.name}`} output={addOutput([entry.name], "vue")} planned />
         <Terminal slot="angular" title="Angular project" command={`npx shadcn-bootstrap add ${entry.name}`} output={addOutput([entry.name], "angular")} planned />
         <Terminal slot="html" title="Plain HTML project" command={`npx shadcn-bootstrap add ${entry.name}`} output={addOutput([entry.name], "html")} planned />
+        <div slot="ai">
+          <p class="docs-ai-note">Paste this into your coding agent (Claude Code, Cursor, GitHub Copilot, Codex…) or open it in an assistant. It works for any framework.</p>
+          <CodeBlock code={aiPrompt} lang="md" label="Prompt" class="docs-code-wrap" />
+          <div class="docs-ai-open">
+            {AI_PROVIDERS.filter((ai) => !ai.copiesPrompt).map((ai) => (
+              <a class="btn btn-outline btn-sm" href={ai.href(aiPrompt)} target="_blank" rel="noopener">Open in {ai.name}</a>
+            ))}
+          </div>
+        </div>
       </FrameworkTabs>
       <p>
         Prefer to copy by hand? The <a href="#source">source</a> below is the same code. Setup per framework:{" "}

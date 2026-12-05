@@ -4,6 +4,7 @@
 import Base from "./Base.astro";
 import Sidebar from "../components/Sidebar.astro";
 import Toc from "../components/Toc.astro";
+import PageActions from "../components/PageActions.astro";
 import { CLI_VERSION, VERSION } from "../lib/build-info";
 
 interface Props {
@@ -31,6 +32,7 @@ const headings = p.headings ?? [];
         <p class="docs-eyebrow">{eyebrow}</p>
         <h1>{title}</h1>
         {description && <p class="docs-lead">{description}</p>}
+        <PageActions />
         <slot name="header" />
       </div>
       <div class="docs-content">

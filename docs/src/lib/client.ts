@@ -2,6 +2,7 @@
 // iframe auto-height, quick page jump, mobile sidebar.
 
 import { installContextMenuHelper } from "./context-menu-helper";
+import { pageMarkdown } from "./page-markdown";
 
 installContextMenuHelper(document);
 
@@ -80,6 +81,28 @@ document.addEventListener("click", async (event) => {
     return;
   }
 
+  // "Copy page": the whole page as Markdown. Every copy-page control shows the check.
+  if (target.closest("[data-copy-page]")) {
+    try {
+      await navigator.clipboard.writeText(pageMarkdown());
+      document.querySelectorAll<HTMLElement>("[data-copy-page]").forEach((b) => b.classList.add("is-copied"));
+      document.querySelectorAll<HTMLElement>("[data-copy-page-label]").forEach((l) => (l.textContent = "Copied"));
+      setTimeout(() => {
+        document.querySelectorAll<HTMLElement>("[data-copy-page]").forEach((b) => b.classList.remove("is-copied"));
+        document.querySelectorAll<HTMLElement>("[data-copy-page-label]").forEach((l) => (l.textContent = "Copy page"));
+      }, 1500);
+    } catch {}
+    return;
+  }
+
+  // "Open in" an assistant that can't take a prompt from a link: copy it to paste there.
+  // The link itself still opens (no preventDefault).
+  const aiLink = target.closest<HTMLAnchorElement>("[data-ai-prompt]");
+  if (aiLink) {
+    navigator.clipboard.writeText(aiLink.dataset.aiPrompt ?? "").catch(() => {});
+    return;
+  }
+
   const copyBtn = target.closest<HTMLButtonElement>("[data-copy]");
   if (copyBtn) {
     try {
@@ -98,9 +121,13 @@ document.addEventListener("click", async (event) => {
 });
 
 // Code syntax: one choice for every example on the site, remembered across pages.
+// Tabs only some groups have (the component pages' "AI prompt") switch their own group.
 const SYNTAX_KEY = "sb-syntax";
-function setSyntax(syntax: string, save = true) {
-  document.querySelectorAll<HTMLElement>("[data-syntax-group]").forEach((group) => {
+const SHARED_SYNTAX = ["react", "vue", "angular", "html"];
+function setSyntax(syntax: string, save = true, only?: HTMLElement) {
+  const groups = only && !SHARED_SYNTAX.includes(syntax) ? [only] : document.querySelectorAll<HTMLElement>("[data-syntax-group]");
+  groups.forEach((group) => {
+    if (!group.querySelector(`[data-syntax-panel="${syntax}"]`)) return;
     group.querySelectorAll<HTMLButtonElement>("[data-syntax-tab]").forEach((tab) => {
       tab.setAttribute("aria-selected", String(tab.dataset.syntaxTab === syntax));
     });
@@ -108,7 +135,7 @@ function setSyntax(syntax: string, save = true) {
       panel.hidden = panel.dataset.syntaxPanel !== syntax;
     });
   });
-  if (save) {
+  if (save && SHARED_SYNTAX.includes(syntax)) {
     try {
       localStorage.setItem(SYNTAX_KEY, syntax);
     } catch {}
@@ -121,7 +148,7 @@ try {
 
 document.addEventListener("click", (event) => {
   const tab = (event.target as HTMLElement).closest<HTMLButtonElement>("[data-syntax-tab]");
-  if (tab) setSyntax(tab.dataset.syntaxTab!);
+  if (tab) setSyntax(tab.dataset.syntaxTab!, true, tab.closest<HTMLElement>("[data-syntax-group]")!);
 });
 
 // Iframe previews report their height.
