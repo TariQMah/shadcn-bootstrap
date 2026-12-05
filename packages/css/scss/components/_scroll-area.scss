@@ -1,0 +1,31 @@
+// Scroll Area: shadcn's ScrollArea on native scrolling. No JavaScript: the element itself
+// scrolls, and scrollbar-width / scrollbar-color give it shadcn's thin bg-border thumb.
+//
+//   .scroll-area                 scrolls vertically (like Radix, which only shows a vertical bar by default)
+//     …content…
+//     .scroll-area-scrollbar[data-orientation="horizontal"]
+//                                (shadcn's <ScrollBar orientation="horizontal" />): also scroll horizontally.
+//                                An empty marker; it renders nothing.
+@use "../mixins" as *;
+
+@layer custom {
+  .scroll-area {
+    position: relative;
+    display: block; // Angular's <sb-scroll-area> host is a custom element, inline by default
+    overflow: hidden auto;
+    scrollbar-color: var(--border) transparent;
+    scrollbar-width: thin;
+
+    &:has(> .scroll-area-scrollbar[data-orientation="horizontal"]) {
+      overflow-x: auto;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  .scroll-area-scrollbar {
+    display: none;
+  }
+}

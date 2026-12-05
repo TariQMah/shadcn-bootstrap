@@ -1,0 +1,35 @@
+// Context Menu: the dropdown-menu .menu, opened at the pointer on right click
+// (or long press). Needs dropdown-menu's CSS for the menu itself.
+//
+// Markup:
+//   root      .context-menu (display: contents)
+//   anchor    button.context-menu-anchor[data-bs-toggle="menu"][tabindex="-1"]
+//             An invisible 0x0 toggle. A small `contextmenu` handler moves it to the
+//             pointer and clicks it, so Bootstrap's menu.js opens the menu there.
+//   trigger   .context-menu-trigger (the area that listens for right clicks)
+//   content   .menu[role="menu"] with dropdown-menu's items
+@layer custom {
+  .context-menu {
+    display: contents;
+  }
+
+  // The helper sets left/top from the pointer's clientX/clientY, so these are
+  // physical on purpose.
+  .context-menu-anchor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    pointer-events: none;
+    border: 0;
+    opacity: 0;
+  }
+
+  .context-menu-trigger {
+    -webkit-touch-callout: none;
+  }
+}

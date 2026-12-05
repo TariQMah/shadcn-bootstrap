@@ -5,7 +5,7 @@ export type CliFramework = "react" | "vue" | "angular" | "html";
 
 const COMPONENT_DIR: Record<CliFramework, string> = {
   react: "components/ui",
-  vue: "components/ui",
+  vue: "src/components/ui",
   angular: "src/app/ui",
   html: "",
 };

@@ -1,5 +1,9 @@
-// Docs page behaviour: color mode, copy buttons, per-example color mode,
+// Docs page behavior: color mode, copy buttons, per-example color mode,
 // iframe auto-height, quick page jump, mobile sidebar.
+
+import { installContextMenuHelper } from "./context-menu-helper";
+
+installContextMenuHelper(document);
 
 const root = document.documentElement;
 const MODE_KEY = "sb-color-mode";

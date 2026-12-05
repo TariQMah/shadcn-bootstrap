@@ -1,0 +1,53 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "radio-group",
+  "title": "Radio Group",
+  "description": "A set of checkable buttons, known as radio buttons, where no more than one of the buttons can be checked at a time.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      ".radio-group",
+      ".radio-group-item",
+      ".radio"
+    ]
+  },
+  "files": [
+    {
+      "path": "radio-group.css",
+      "type": "css"
+    },
+    {
+      "path": "radio-group.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/radio-group.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/RadioGroup.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/RadioGroupItem.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/radio-group.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "label"
+  ],
+  "cssVars": [
+    "--input",
+    "--primary",
+    "--ring",
+    "--destructive"
+  ]
+}

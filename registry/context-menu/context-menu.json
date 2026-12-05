@@ -1,0 +1,51 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "context-menu",
+  "title": "Context Menu",
+  "description": "Displays a menu to the user, such as a set of actions or functions, triggered by a right click.",
+  "tier": 2,
+  "bootstrap": {
+    "classes": [
+      ".context-menu",
+      ".context-menu-anchor",
+      ".context-menu-trigger",
+      ".menu",
+      ".menu-item"
+    ],
+    "js": true
+  },
+  "files": [
+    {
+      "path": "context-menu.css",
+      "type": "css"
+    },
+    {
+      "path": "context-menu.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/context-menu.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/ContextMenu.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ContextMenuTrigger.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/context-menu.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "dropdown-menu"
+  ],
+  "cssVars": []
+}

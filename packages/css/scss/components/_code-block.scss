@@ -1,0 +1,281 @@
+// Code Block: shadcn's CodeBlock on a plain <pre><code>. Bootstrap 6 has no base for it,
+// so these are new classes. No JavaScript: copying is left to the page (see the example).
+//
+//   .code-block                        (+ .code-block-destructive, .code-block-sm)
+//     .code-block-header
+//       .code-block-title              filename or label, optional icon; truncates
+//       .code-block-actions            buttons (.btn.btn-text.btn-icon.btn-xs); a copy button carries
+//                                      data-code-block-copy for the page's own click handler, and
+//                                      .code-block-wrap-toggle[data-bs-toggle="button"] toggles wrapping
+//     .code-block-actions              as a direct child: floats at the top end, shows on hover/focus
+//     pre.code-block-content           (+ .code-block-numbered, .code-block-wrap); always dir="ltr"
+//       code.code-block-code           a string, or one .code-block-line per line
+//         .code-block-line             (+ .code-block-line-highlighted, -added, -removed)
+//     .code-block-footer
+@use "../mixins" as *;
+
+@layer custom {
+  .code-block {
+    --code-block-padding-x: 0.75rem;
+    --code-block-padding-y: 0.75rem;
+    --code-block-gutter: 3ch; // width of the line numbers; widen it for files past line 999
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 0.875rem;
+    color: var(--foreground);
+    background-color: light-dark(transparent, color-mix(in oklch, var(--input) 30%, transparent));
+    border: 1px solid var(--input);
+    border-radius: var(--bs-radius-6);
+
+    &:has(> .code-block-content:focus-visible) {
+      @include focus-ring;
+
+      border-color: var(--ring);
+    }
+  }
+
+  .code-block-destructive {
+    color: var(--destructive);
+    border-color: light-dark(
+      color-mix(in oklch, var(--destructive) 30%, transparent),
+      color-mix(in oklch, var(--destructive) 40%, transparent)
+    );
+  }
+
+  .code-block-sm {
+    --code-block-padding-x: 0.625rem;
+    --code-block-padding-y: 0.625rem;
+
+    font-size: 0.75rem;
+  }
+
+  .code-block-header,
+  .code-block-footer {
+    display: flex;
+    flex-shrink: 0;
+    gap: 0.5rem;
+    align-items: center;
+    min-width: 0;
+    padding-inline: var(--code-block-padding-x);
+    color: var(--muted-foreground);
+  }
+
+  .code-block-header {
+    padding-block-start: var(--code-block-padding-y);
+
+    // A title wrapped in a link (or any element) still truncates.
+    > :has(> .code-block-title) {
+      min-width: 0;
+    }
+
+    .code-block-destructive > & {
+      color: var(--destructive);
+    }
+  }
+
+  .code-block-footer {
+    padding-block-end: var(--code-block-padding-y);
+  }
+
+  .code-block-title {
+    min-width: 0;
+    overflow: hidden;
+    font-family: var(--bs-body-font-family);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--foreground);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    svg {
+      display: inline-block;
+      width: 0.875rem;
+      height: 0.875rem;
+      margin-inline-end: 0.375rem;
+      vertical-align: middle;
+      pointer-events: none;
+    }
+
+    .code-block-destructive & {
+      color: var(--destructive);
+    }
+
+    .code-block-sm & {
+      font-size: 0.75rem;
+    }
+  }
+
+  .code-block-actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: 0.25rem;
+    align-items: center;
+    margin-block: -0.25rem;
+    margin-inline: auto -0.375rem;
+
+    // shadcn's icon-xs button: 24px square, 12px icon.
+    > .btn {
+      --bs-btn-min-height: 1.5rem;
+
+      svg {
+        width: 0.75rem;
+        height: 0.75rem;
+      }
+    }
+
+    // Without a header the actions float over the content and show on hover or focus.
+    .code-block > & {
+      position: absolute;
+      inset-block-start: 0.5rem;
+      inset-inline-end: 0.5rem;
+      z-index: 1;
+      margin: 0;
+      opacity: 0;
+      transition: opacity 0.15s ease-in-out;
+
+      > .btn {
+        --bs-btn-bg: var(--background);
+
+        box-shadow: 0 0 0 1px color-mix(in oklch, var(--foreground) 10%, transparent);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+
+      @media (pointer: coarse) {
+        opacity: 1;
+      }
+    }
+
+    .code-block:hover > &,
+    .code-block:focus-within > & {
+      opacity: 1;
+    }
+
+    .code-block-sm > & {
+      inset-block-start: 0.375rem;
+      inset-inline-end: 0.375rem;
+    }
+  }
+
+  .code-block-content {
+    min-width: 0;
+    min-height: 0;
+    padding: var(--code-block-padding-y) var(--code-block-padding-x);
+    margin: 0;
+    overflow: auto;
+    font-family: var(--bs-font-mono);
+    font-size: inherit;
+    line-height: 1.625;
+    color: inherit;
+    text-align: start;
+    white-space: pre;
+    outline: 0;
+    scrollbar-color: var(--border) transparent;
+    scrollbar-width: thin;
+    scrollbar-gutter: auto;
+
+    .code-block-header ~ & {
+      padding-block-start: 0.5rem;
+    }
+
+    &:has(~ .code-block-footer) {
+      padding-block-end: 0.5rem;
+    }
+
+    .code-block-sm .code-block-header ~ & {
+      padding-block-start: 0.375rem;
+    }
+
+    // Line numbers come from a CSS counter; set counter-reset: line <n - 1> to start at line n.
+    &.code-block-numbered {
+      counter-reset: line;
+    }
+
+    // .code-block-wrap, or a pressed .code-block-wrap-toggle in the block (a Bootstrap
+    // data-bs-toggle="button", so wrapping can be switched from markup alone).
+    &.code-block-wrap,
+    .code-block:has(.code-block-wrap-toggle[aria-pressed="true"]) > & {
+      overflow-wrap: break-word;
+      white-space: pre-wrap;
+    }
+  }
+
+  // A grid drops the whitespace between line elements, and min-width: max-content lets
+  // line backgrounds run the full scroll width.
+  .code-block-code {
+    display: grid;
+    align-content: start;
+    min-width: max-content;
+    min-height: 1lh;
+    padding: 0;
+    font-size: inherit;
+    color: inherit;
+    background: none;
+
+    .code-block-wrap &,
+    .code-block:has(.code-block-wrap-toggle[aria-pressed="true"]) & {
+      min-width: 0;
+    }
+  }
+
+  .code-block-line {
+    position: relative;
+    display: block;
+    min-height: 1lh;
+    padding-inline: var(--code-block-padding-x);
+    margin-inline: calc(var(--code-block-padding-x) * -1);
+
+    // Line numbers and diff markers are pseudo-elements, so a selection never copies them.
+    .code-block-numbered & {
+      padding-inline-start: calc(var(--code-block-padding-x) * 2 + var(--code-block-gutter));
+      counter-increment: line;
+
+      &::before {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-start: var(--code-block-padding-x);
+        width: var(--code-block-gutter);
+        color: var(--muted-foreground);
+        text-align: end;
+        content: counter(line) / "";
+        user-select: none;
+      }
+    }
+
+    &::after {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-start: 0.25rem;
+      color: var(--muted-foreground);
+      user-select: none;
+    }
+  }
+
+  .code-block-line-highlighted {
+    background-color: var(--muted);
+  }
+
+  .code-block-line-added {
+    background-color: var(--muted);
+
+    &::after {
+      content: "+";
+    }
+  }
+
+  .code-block-line-removed {
+    background-color: color-mix(in oklch, var(--destructive) 10%, transparent);
+
+    &::after {
+      color: var(--destructive);
+      content: "\2212"; // minus sign
+    }
+  }
+}

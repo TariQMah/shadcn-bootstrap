@@ -1,0 +1,132 @@
+<!-- example: Bar chart -->
+<div class="chart">
+  <div class="chart-plot" role="img" aria-label="Desktop and mobile visitors by month">
+    <div class="chart-bars">
+      <div class="chart-bar-col">
+        <div class="chart-bar-group">
+          <div class="chart-bar" style="--chart-bar-height: 62%; background-color: var(--chart-1)"></div>
+          <div class="chart-bar" style="--chart-bar-height: 27%; background-color: var(--chart-2)"></div>
+        </div>
+        <span class="chart-bar-label">Jan</span>
+      </div>
+      <div class="chart-bar-col">
+        <div class="chart-bar-group">
+          <div class="chart-bar" style="--chart-bar-height: 100%; background-color: var(--chart-1)"></div>
+          <div class="chart-bar" style="--chart-bar-height: 66%; background-color: var(--chart-2)"></div>
+        </div>
+        <span class="chart-bar-label">Feb</span>
+      </div>
+      <div class="chart-bar-col">
+        <div class="chart-bar-group">
+          <div class="chart-bar" style="--chart-bar-height: 78%; background-color: var(--chart-1)"></div>
+          <div class="chart-bar" style="--chart-bar-height: 40%; background-color: var(--chart-2)"></div>
+        </div>
+        <span class="chart-bar-label">Mar</span>
+      </div>
+      <div class="chart-bar-col">
+        <div class="chart-bar-group">
+          <div class="chart-bar" style="--chart-bar-height: 24%; background-color: var(--chart-1)"></div>
+          <div class="chart-bar" style="--chart-bar-height: 63%; background-color: var(--chart-2)"></div>
+        </div>
+        <span class="chart-bar-label">Apr</span>
+      </div>
+      <div class="chart-bar-col">
+        <div class="chart-bar-group">
+          <div class="chart-bar" style="--chart-bar-height: 69%; background-color: var(--chart-1)"></div>
+          <div class="chart-bar" style="--chart-bar-height: 43%; background-color: var(--chart-2)"></div>
+        </div>
+        <span class="chart-bar-label">May</span>
+      </div>
+      <div class="chart-bar-col">
+        <div class="chart-bar-group">
+          <div class="chart-bar" style="--chart-bar-height: 71%; background-color: var(--chart-1)"></div>
+          <div class="chart-bar" style="--chart-bar-height: 46%; background-color: var(--chart-2)"></div>
+        </div>
+        <span class="chart-bar-label">Jun</span>
+      </div>
+    </div>
+  </div>
+  <div class="chart-legend">
+    <div class="chart-legend-content">
+      <div class="chart-legend-item">
+        <span class="chart-legend-swatch" style="background-color: var(--chart-1)"></span>
+        Desktop
+      </div>
+      <div class="chart-legend-item">
+        <span class="chart-legend-swatch" style="background-color: var(--chart-2)"></span>
+        Mobile
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- example: Tooltip -->
+<div class="chart-tooltip">
+  <div class="chart-tooltip-content">
+    <div class="chart-tooltip-label">January</div>
+    <div class="chart-tooltip-item">
+      <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-1)"></span>
+      <span class="chart-tooltip-name">Desktop</span>
+      <span class="chart-tooltip-value">186</span>
+    </div>
+    <div class="chart-tooltip-item">
+      <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-2)"></span>
+      <span class="chart-tooltip-name">Mobile</span>
+      <span class="chart-tooltip-value">80</span>
+    </div>
+  </div>
+</div>
+
+<!-- example: Tooltip indicators -->
+<div class="d-flex flex-wrap gap-3">
+  <div class="chart-tooltip-content">
+    <div class="chart-tooltip-label">Dot</div>
+    <div class="chart-tooltip-item">
+      <span class="chart-tooltip-indicator chart-tooltip-indicator-dot" style="--chart-indicator: var(--chart-1)"></span>
+      <span class="chart-tooltip-name">Desktop</span>
+      <span class="chart-tooltip-value">186</span>
+    </div>
+  </div>
+  <div class="chart-tooltip-content">
+    <div class="chart-tooltip-label">Line</div>
+    <div class="chart-tooltip-item">
+      <span class="chart-tooltip-indicator chart-tooltip-indicator-line" style="--chart-indicator: var(--chart-2)"></span>
+      <span class="chart-tooltip-name">Mobile</span>
+      <span class="chart-tooltip-value">80</span>
+    </div>
+  </div>
+  <div class="chart-tooltip-content">
+    <div class="chart-tooltip-label">Dashed</div>
+    <div class="chart-tooltip-item">
+      <span class="chart-tooltip-indicator chart-tooltip-indicator-dashed" style="--chart-indicator: var(--chart-3)"></span>
+      <span class="chart-tooltip-name">Tablet</span>
+      <span class="chart-tooltip-value">54</span>
+    </div>
+  </div>
+</div>
+
+<!-- example: Series colors -->
+<div class="chart">
+  <div class="d-flex flex-wrap gap-2" role="list" aria-label="Chart series colors">
+    <span class="chart-legend-item" role="listitem">
+      <span class="chart-legend-swatch" style="width: 1.5rem; height: 1.5rem; background-color: var(--chart-1)"></span>
+      --chart-1
+    </span>
+    <span class="chart-legend-item" role="listitem">
+      <span class="chart-legend-swatch" style="width: 1.5rem; height: 1.5rem; background-color: var(--chart-2)"></span>
+      --chart-2
+    </span>
+    <span class="chart-legend-item" role="listitem">
+      <span class="chart-legend-swatch" style="width: 1.5rem; height: 1.5rem; background-color: var(--chart-3)"></span>
+      --chart-3
+    </span>
+    <span class="chart-legend-item" role="listitem">
+      <span class="chart-legend-swatch" style="width: 1.5rem; height: 1.5rem; background-color: var(--chart-4)"></span>
+      --chart-4
+    </span>
+    <span class="chart-legend-item" role="listitem">
+      <span class="chart-legend-swatch" style="width: 1.5rem; height: 1.5rem; background-color: var(--chart-5)"></span>
+      --chart-5
+    </span>
+  </div>
+</div>

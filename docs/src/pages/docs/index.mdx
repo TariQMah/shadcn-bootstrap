@@ -4,19 +4,21 @@ title: Introduction
 description: The shadcn/ui look and "own your code" workflow for Bootstrap 6. Unofficial community port.
 ---
 import Example from "../../components/Example.astro";
-import { catalog } from "../../lib/catalog";
+import { catalog, isReleased } from "../../lib/catalog";
+import { CLI_VERSION, VERSION } from "../../lib/build-info";
 
 export const builtCount = catalog.components.filter((c) => c.status === "built").length;
+export const releasedCount = catalog.components.filter((c) => isReleased(c, VERSION)).length;
 
-shadcn-bootstrap gives Bootstrap 6 projects the [shadcn/ui](https://ui.shadcn.com) look. Bootstrap stays stock and loads from its CDN. shadcn-bootstrap adds CSS on top, and a CLI copies that CSS into your project so you can edit it.
+shadcn-bootstrap gives Bootstrap 6 projects the [shadcn/ui](https://ui.shadcn.com) look. Bootstrap stays stock, loaded from its CDN or npm. shadcn-bootstrap adds CSS on top, and a CLI (planned for {CLI_VERSION}) will copy that CSS into your project so you can edit it.
 
-It's built for **React, Next.js, Angular and Vue**. Like shadcn/ui, you get components (`<Button variant="outline">`, `<Card>`, `<CardHeader>`…) that a CLI copies into your project, so you own and edit them. Underneath, each component renders Bootstrap 6 classes, so plain HTML projects can use the same CSS with Bootstrap markup.
+It's built for **React, Next.js, Vue and Angular**. Like shadcn/ui, you get components (`<Button variant="outline">`, `<Card>`, `<CardHeader>`…) that you copy into your project (by hand today, with the CLI from {CLI_VERSION}), so you own and edit them. Underneath, each component renders Bootstrap 6 classes, so plain HTML projects can use the same CSS with Bootstrap markup.
 
 > **Unofficial community port.** shadcn-bootstrap is not affiliated with or endorsed by shadcn. shadcn/ui is MIT licensed; its notice ships in this project's LICENSE.
 
 ## Same markup, different look
 
-The CSS doesn't invent new class names: Bootstrap 6 markup looks like shadcn once it loads. Here is the same markup rendered with stock Bootstrap 6, then with shadcn-bootstrap added. The second example's tabs show the component version for each framework.
+Bootstrap 6 markup looks like shadcn once the CSS loads. The CSS only adds a class where shadcn has a part that Bootstrap doesn't, such as `.card-description` or `.alert-title`. Here is the same markup rendered with stock Bootstrap 6, then with shadcn-bootstrap added. The second example's tabs show the component version for each framework.
 
 export const sample = `<div class="d-flex flex-wrap gap-2 align-items-center">
   <button class="btn btn-solid theme-primary">Primary</button>
@@ -29,7 +31,7 @@ export const sample = `<div class="d-flex flex-wrap gap-2 align-items-center">
 <Example code={sample} base="none" title="Stock Bootstrap 6" minHeight="8rem" />
 <Example code={sample} title="With shadcn-bootstrap" minHeight="8rem" frameworks />
 
-Code examples on this site have four tabs. **React / Next.js**, **Vue** and **Angular** show shadcn-style components (`<Button variant="outline">`, `<Card>`, `<CardHeader>`…) that you copy into your project with the CLI. **HTML** shows the plain Bootstrap markup for projects without a framework. Your choice applies to every example.
+Component examples on this site have four tabs. **React / Next.js**, **Vue** and **Angular** show shadcn-style components (`<Button variant="outline">`, `<Card>`, `<CardHeader>`…) that you copy into your project (by hand today, with the CLI from {CLI_VERSION}). **HTML** shows the plain Bootstrap markup for projects without a framework. Your choice applies to every example.
 
 ## How it works
 
@@ -44,19 +46,19 @@ shadcn-bootstrap is three layers of CSS, loaded after Bootstrap, plus a componen
 
 Everything sits in Bootstrap 6's `custom` [cascade layer](https://developer.mozilla.org/docs/Web/CSS/@layer). It beats Bootstrap's components no matter how specific their selectors are, and still loses to Bootstrap's utilities, so `mt-3` or `d-none` keep working.
 
-One exception: Bootstrap 6 alpha.1 emits its `:root` tokens outside any layer, and unlayered CSS beats every layer. So the bridge's `:root` block is unlayered too, which is why shadcn-bootstrap must load **after** Bootstrap.
+One exception: Bootstrap 6 alpha.2 emits its `:root` tokens outside any layer, and unlayered CSS beats every layer. So the bridge's `:root` block is unlayered too, which is why shadcn-bootstrap must load **after** Bootstrap.
 
 ## Status
 
-{builtCount} of {catalog.components.length} components are built. The rest are planned in batches; [Components](/docs/components/) shows the status of each. Bootstrap 6 is itself in alpha, so class and token names can still change.
+{builtCount} of {catalog.components.length} components are built, and {releasedCount} of them are in the published {VERSION}. The others show as "Built · unreleased" until the release that ships them; [Components](/docs/components/) shows the status of each. Bootstrap 6 is itself in alpha, so class and token names can still change.
 
 ## Why components on top of Bootstrap
 
-shadcn/ui's components wrap Radix, which supplies the behaviour. Here, Bootstrap 6 supplies the behaviour for every framework through its JavaScript and `data-bs-*` attributes. So the components stay small: they map props like `variant="outline"` to Bootstrap classes, and the CSS does the rest. One CSS package serves React, Next.js, Angular, Vue and plain HTML alike.
+shadcn/ui's components wrap Radix, which supplies the behavior. Here, Bootstrap 6 supplies the behavior for every framework through its JavaScript and `data-bs-*` attributes. So the components stay small: they mostly map props like `variant="outline"` to Bootstrap classes and add only the state a framework needs (controlled values, ids). Bootstrap's JavaScript and the CSS do the rest. One CSS package serves React, Next.js, Vue, Angular and plain HTML alike.
 
 ## Next steps
 
-- Set up your framework: [Next.js](/docs/frameworks/next/), [React](/docs/frameworks/react/), [Vue](/docs/frameworks/vue/) or [Angular](/docs/frameworks/angular/)
+- Set up your framework: [React](/docs/frameworks/react/), [Next.js](/docs/frameworks/next/), [Vue](/docs/frameworks/vue/) or [Angular](/docs/frameworks/angular/)
 - [Installation](/docs/installation/): CDN, npm or the CLI
 - [Theming](/docs/theming/): tokens, base colors and your own colors
 - [Theme generator](/themes/): build a `tokens.css` block visually

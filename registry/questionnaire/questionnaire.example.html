@@ -1,0 +1,247 @@
+<!-- example: Single choice -->
+<form class="questionnaire" style="max-width: 28rem">
+  <div class="questionnaire-progress">
+    <div class="progress" role="progressbar" aria-label="Question 1 of 3" aria-valuenow="1" aria-valuemin="0" aria-valuemax="3">
+      <div class="progress-bar" style="width: 33.333%"></div>
+    </div>
+    Question 1 of 3
+  </div>
+  <fieldset class="questionnaire-item">
+    <legend class="questionnaire-title">What should the agent build next?</legend>
+    <p class="questionnaire-description">Choose a direction or describe another task.</p>
+    <div class="questionnaire-choices" role="radiogroup" aria-label="Direction">
+      <label class="questionnaire-choice">
+        <input class="radio" type="radio" name="direction" value="timeline" checked>
+        <span class="questionnaire-choice-label">
+          Tool call timeline
+          <span class="questionnaire-choice-description">Show what the agent ran and what came back.</span>
+        </span>
+      </label>
+      <label class="questionnaire-choice">
+        <input class="radio" type="radio" name="direction" value="approval">
+        <span class="questionnaire-choice-label">
+          Approval checkpoints
+          <span class="questionnaire-choice-description">Ask before sensitive or destructive actions.</span>
+        </span>
+      </label>
+      <label class="questionnaire-choice">
+        <input class="radio" type="radio" name="direction" value="handoffs">
+        <span class="questionnaire-choice-label">
+          Sub-agent handoffs
+          <span class="questionnaire-choice-description">Make delegated work and results easier to follow.</span>
+        </span>
+      </label>
+      <input class="form-control questionnaire-input" type="text" name="direction-other" aria-label="Another answer" placeholder="Type another answer…">
+    </div>
+  </fieldset>
+  <div class="questionnaire-actions">
+    <button type="button" class="btn btn-solid theme-primary questionnaire-next">Next</button>
+  </div>
+</form>
+
+<!-- example: Multiple choice -->
+<form class="questionnaire" style="max-width: 28rem">
+  <div class="questionnaire-progress">
+    <div class="progress" role="progressbar" aria-label="Question 2 of 3" aria-valuenow="2" aria-valuemin="0" aria-valuemax="3">
+      <div class="progress-bar" style="width: 66.666%"></div>
+    </div>
+    Question 2 of 3
+  </div>
+  <fieldset class="questionnaire-item" data-multiple="true">
+    <legend class="questionnaire-title">What context should the agent inspect?</legend>
+    <p class="questionnaire-description">Select every source that may affect the implementation.</p>
+    <div class="questionnaire-choices">
+      <label class="questionnaire-choice">
+        <input class="check" type="checkbox" name="context" value="repo" checked>
+        <span class="questionnaire-choice-label">Repository files</span>
+      </label>
+      <label class="questionnaire-choice">
+        <input class="check" type="checkbox" name="context" value="issues">
+        <span class="questionnaire-choice-label">Open issues</span>
+      </label>
+      <label class="questionnaire-choice">
+        <input class="check" type="checkbox" name="context" value="docs" checked>
+        <span class="questionnaire-choice-label">Project docs</span>
+      </label>
+    </div>
+  </fieldset>
+  <div class="questionnaire-actions">
+    <button type="button" class="btn btn-outline questionnaire-previous">Previous</button>
+    <button type="button" class="btn btn-outline questionnaire-skip">Skip</button>
+    <button type="button" class="btn btn-solid theme-primary questionnaire-next">Next</button>
+  </div>
+</form>
+
+<!-- example: Freeform answer -->
+<form class="questionnaire" style="max-width: 28rem">
+  <div class="questionnaire-progress">Question 1 of 2</div>
+  <fieldset class="questionnaire-item">
+    <legend class="questionnaire-title">How should the agent approach this refactor?</legend>
+    <p class="questionnaire-description">Choose a strategy or write a more specific instruction.</p>
+    <div class="questionnaire-choices" role="radiogroup" aria-label="Approach">
+      <label class="questionnaire-choice">
+        <input class="radio" type="radio" name="approach" value="smallest">
+        <span class="questionnaire-choice-label">Make the smallest safe change</span>
+      </label>
+      <label class="questionnaire-choice">
+        <input class="radio" type="radio" name="approach" value="module">
+        <span class="questionnaire-choice-label">Refactor one module at a time</span>
+      </label>
+      <label class="questionnaire-choice">
+        <input class="radio" type="radio" name="approach" value="replace">
+        <span class="questionnaire-choice-label">Replace the implementation completely</span>
+      </label>
+      <input class="form-control questionnaire-input" type="text" name="approach-other" aria-label="Use this approach" placeholder="Use this approach">
+    </div>
+  </fieldset>
+  <div class="questionnaire-actions">
+    <button type="button" class="btn btn-solid theme-primary questionnaire-next">Next</button>
+  </div>
+</form>
+
+<!-- example: Explicit skip -->
+<form class="questionnaire" style="max-width: 28rem">
+  <div class="questionnaire-progress">
+    <div class="progress" role="progressbar" aria-label="Question 2 of 3" aria-valuenow="2" aria-valuemin="0" aria-valuemax="3">
+      <div class="progress-bar" style="width: 66.666%"></div>
+    </div>
+    Question 2 of 3
+  </div>
+  <fieldset class="questionnaire-item">
+    <legend class="questionnaire-title">What kind of change is this?</legend>
+    <p class="questionnaire-description">Answer if needed, or intentionally skip this question.</p>
+    <div class="questionnaire-choices" role="radiogroup" aria-label="Change kind">
+      <label class="questionnaire-choice">
+        <input class="radio" type="radio" name="kind" value="feature">
+        <span class="questionnaire-choice-label">Feature</span>
+      </label>
+      <label class="questionnaire-choice">
+        <input class="radio" type="radio" name="kind" value="fix">
+        <span class="questionnaire-choice-label">Bug fix</span>
+      </label>
+      <label class="questionnaire-choice">
+        <input class="radio" type="radio" name="kind" value="chore">
+        <span class="questionnaire-choice-label">Chore</span>
+      </label>
+    </div>
+  </fieldset>
+  <div class="questionnaire-actions">
+    <button type="button" class="btn btn-outline questionnaire-previous">Previous</button>
+    <button type="button" class="btn btn-outline questionnaire-skip">Skip</button>
+    <button type="button" class="btn btn-solid theme-primary questionnaire-next">Next</button>
+  </div>
+</form>
+
+<!-- example: Submit -->
+<form class="questionnaire" style="max-width: 28rem">
+  <div class="questionnaire-progress">
+    <div class="progress" role="progressbar" aria-label="Question 3 of 3" aria-valuenow="3" aria-valuemin="0" aria-valuemax="3">
+      <div class="progress-bar" style="width: 100%"></div>
+    </div>
+    Question 3 of 3
+  </div>
+  <fieldset class="questionnaire-item">
+    <legend class="questionnaire-title">Choose when the agent should begin the work.</legend>
+    <div class="questionnaire-choices" role="radiogroup" aria-label="When to begin">
+      <label class="questionnaire-choice">
+        <input class="radio" type="radio" name="when" value="now" checked>
+        <span class="questionnaire-choice-label">Start now</span>
+      </label>
+      <label class="questionnaire-choice">
+        <input class="radio" type="radio" name="when" value="review">
+        <span class="questionnaire-choice-label">Wait for review</span>
+      </label>
+    </div>
+  </fieldset>
+  <div class="questionnaire-actions">
+    <button type="button" class="btn btn-outline questionnaire-previous">Previous</button>
+    <button type="submit" class="btn btn-solid theme-primary questionnaire-submit">Submit</button>
+  </div>
+</form>
+
+<!-- example: Invalid -->
+<form class="questionnaire" style="max-width: 28rem">
+  <div class="questionnaire-progress">Question 1 of 2</div>
+  <fieldset class="questionnaire-item" data-invalid="true">
+    <legend class="questionnaire-title">How much detail should the answer include?</legend>
+    <p class="questionnaire-description">Choose the response depth.</p>
+    <div class="questionnaire-choices" role="radiogroup" aria-label="Detail" aria-invalid="true" aria-describedby="questionnaire-detail-error">
+      <label class="questionnaire-choice" data-invalid="true">
+        <input class="radio" type="radio" name="detail" value="focused" aria-invalid="true">
+        <span class="questionnaire-choice-label">Focused</span>
+      </label>
+      <label class="questionnaire-choice" data-invalid="true">
+        <input class="radio" type="radio" name="detail" value="complete" aria-invalid="true">
+        <span class="questionnaire-choice-label">Complete flow</span>
+      </label>
+    </div>
+    <div class="questionnaire-error" id="questionnaire-detail-error" role="alert">Choose an answer to continue.</div>
+  </fieldset>
+  <div class="questionnaire-actions">
+    <button type="button" class="btn btn-solid theme-primary questionnaire-next" disabled>Next</button>
+  </div>
+</form>
+
+<!-- example: Shortcuts -->
+<form class="questionnaire" style="max-width: 28rem">
+  <div class="questionnaire-progress">Question 1 of 1</div>
+  <fieldset class="questionnaire-item">
+    <legend class="questionnaire-title">What should the agent do next?</legend>
+    <p class="questionnaire-description">Use the displayed shortcut or navigate with the keyboard.</p>
+    <div class="questionnaire-choices" role="radiogroup" aria-label="Next action">
+      <label class="questionnaire-choice">
+        <input class="radio" type="radio" name="next-action" value="implement">
+        <span class="questionnaire-choice-label">Implement the requested change</span>
+        <span class="questionnaire-choice-shortcut">A</span>
+      </label>
+      <label class="questionnaire-choice">
+        <input class="radio" type="radio" name="next-action" value="debug">
+        <span class="questionnaire-choice-label">Debug the current behavior</span>
+        <span class="questionnaire-choice-shortcut">B</span>
+      </label>
+      <label class="questionnaire-choice">
+        <input class="radio" type="radio" name="next-action" value="review">
+        <span class="questionnaire-choice-label">Review the implementation</span>
+        <span class="questionnaire-choice-shortcut">C</span>
+      </label>
+    </div>
+  </fieldset>
+  <div class="questionnaire-actions">
+    <button type="submit" class="btn btn-solid theme-primary questionnaire-submit">Submit</button>
+  </div>
+</form>
+
+<!-- example: Card -->
+<div class="card" style="max-width: 28rem">
+  <div class="card-header">
+    <div class="card-title">Clarify before continuing</div>
+    <div class="card-description">Answer a few questions so the agent can stay on track.</div>
+  </div>
+  <div class="card-body">
+    <form class="questionnaire">
+      <div class="questionnaire-progress">
+        <div class="progress" role="progressbar" aria-label="Question 1 of 2" aria-valuenow="1" aria-valuemin="0" aria-valuemax="2">
+          <div class="progress-bar" style="width: 50%"></div>
+        </div>
+        Question 1 of 2
+      </div>
+      <fieldset class="questionnaire-item">
+        <legend class="questionnaire-title">What should the agent work on?</legend>
+        <p class="questionnaire-description">Choose the task that should be handled next.</p>
+        <div class="questionnaire-choices" role="radiogroup" aria-label="Task">
+          <label class="questionnaire-choice">
+            <input class="radio" type="radio" name="task" value="tests">
+            <span class="questionnaire-choice-label">Write tests</span>
+          </label>
+          <label class="questionnaire-choice">
+            <input class="radio" type="radio" name="task" value="docs">
+            <span class="questionnaire-choice-label">Update the docs</span>
+          </label>
+        </div>
+      </fieldset>
+      <div class="questionnaire-actions">
+        <button type="button" class="btn btn-solid theme-primary questionnaire-next">Next</button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -7,6 +7,8 @@
 // - `preview`: markup to render when `code` itself isn't markup (e.g. a CSS @import file).
 // - `document`: `code` is a full HTML page; it renders as-is in an iframe.
 // - `base`: which shadcn-bootstrap CSS the iframe loads before `css` ("none" = stock Bootstrap).
+// - `depsCss`: CSS the iframe loads after `base` and before `css` without showing it
+//   (the CSS of the components `css` depends on).
 // - `frameworks`: show the snippet as component usage for React / Next.js, Vue and Angular
 //   (converted from the HTML: <Button variant="outline">…), with the HTML for plain projects.
 //   One tab choice applies to every example on the site.
@@ -27,6 +29,7 @@ interface Props {
   document?: boolean;
   frame?: boolean;
   base?: "bundle" | "bridge" | "none";
+  depsCss?: string;
   align?: "center" | "start";
   minHeight?: string;
   frameworks?: boolean;
@@ -43,6 +46,7 @@ const {
   label,
   document = false,
   base = "bundle",
+  depsCss,
   align = "center",
   minHeight = "10rem",
   frameworks = false,
@@ -52,7 +56,7 @@ const {
 const source = code.replace(/^\n+|\s+$/g, "");
 const previewHtml = (preview ?? source).trim();
 const useFrame = Astro.props.frame ?? (Boolean(css) || document || js || base !== "bundle" || lang !== "html");
-const srcdoc = useFrame ? frameDoc({ html: previewHtml, css, base, document, js }) : "";
+const srcdoc = useFrame ? frameDoc({ html: previewHtml, css, base, depsCss, document, js }) : "";
 const fw = frameworks ? toFrameworks(source) : null;
 ---
 <figure class="docs-example" data-example>

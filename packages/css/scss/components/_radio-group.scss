@@ -1,0 +1,62 @@
+// Radio Group: shadcn's radio group on Bootstrap 6's .radio (applied to the <input>).
+//
+//   <div class="radio-group" role="radiogroup">
+//     <div class="radio-group-item">
+//       <input type="radio" class="radio" name="plan" value="a" id="a"><label for="a">A</label>
+//     </div>
+//   </div>
+//
+// .radio-group-item is the row you write around each item (shadcn's `flex items-center gap-3` div);
+// data-slot="radio-group-item" marks the radio itself, as in shadcn.
+@use "../mixins" as *;
+
+@layer custom {
+  .radio-group {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .radio-group-item {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  .radio {
+    --bs-radio-size: 1rem;
+    --bs-radio-margin-block: 0;
+    --bs-radio-bg: light-dark(transparent, color-mix(in oklch, var(--input) 30%, transparent));
+    --bs-radio-border-color: var(--input);
+    --bs-radio-checked-bg: var(--bs-radio-bg);
+    --bs-radio-checked-border-color: var(--input);
+    --bs-radio-disabled-bg: var(--bs-radio-bg);
+
+    box-shadow: $shadow-xs;
+
+    // The dot is drawn in currentcolor: shadcn fills it with --primary. A .theme-* radio keeps
+    // Bootstrap's filled circle (--bs-theme-bg), so its dot takes the theme's contrast color.
+    &:checked {
+      color: var(--bs-theme-contrast, var(--primary));
+    }
+
+    &:focus-visible {
+      border-color: var(--ring);
+
+      @include focus-ring;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+
+    &[aria-invalid="true"],
+    &.is-invalid {
+      border-color: var(--destructive);
+
+      &:focus-visible {
+        outline-color: color-mix(in oklch, var(--destructive) 20%, transparent);
+      }
+    }
+  }
+}

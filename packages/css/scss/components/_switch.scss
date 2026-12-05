@@ -20,15 +20,17 @@
     --bs-switch-transition-duration: 0.15s;
     --bs-switch-transition-timing: ease;
 
+    // Gives the wrapper a box when it's an inline element, such as Angular's <sb-switch> host.
+    display: inline-flex;
     box-shadow: $shadow-xs;
 
     &::before {
-      background-color: var(--bs-switch-indicator-bg);
+      background-color: var(--bs-theme-contrast, var(--bs-switch-indicator-bg));
       box-shadow: none;
     }
 
     &:has(input:checked)::before {
-      background-color: light-dark(var(--background), var(--primary-foreground));
+      background-color: var(--bs-theme-contrast, light-dark(var(--background), var(--primary-foreground)));
     }
 
     input {

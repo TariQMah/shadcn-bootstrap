@@ -1,0 +1,23 @@
+// Skeleton: a muted, rounded block that pulses while content loads.
+//
+//   .skeleton   size it with width/height (or utilities such as .w-100, .rounded-circle)
+//
+// Bootstrap's .placeholder is an inline text-line placeholder in currentcolor whose
+// animation lives on a parent (.placeholder-glow); shadcn's Skeleton is a sized block in
+// --accent that animates itself, so it gets its own class. It reuses Bootstrap's
+// placeholder-pulse keyframes with shadcn's animate-pulse timing (opacity 1 -> 0.5).
+@layer custom {
+  .skeleton {
+    --bs-placeholder-opacity-min: 0.5;
+
+    display: block;
+    flex-shrink: 0;
+    background-color: var(--accent);
+    border-radius: var(--bs-radius-4);
+    animation: placeholder-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+}

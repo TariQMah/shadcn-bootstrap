@@ -13,5 +13,5 @@ const trimmed = code.replace(/^\n+|\s+$/g, "");
     <span class="docs-code-label">{label ?? lang.toUpperCase()}</span>
     <CopyButton code={trimmed} />
   </div>
-  <Code code={trimmed} lang={lang as any} themes={{ light: "github-light", dark: "github-dark-default" }} defaultColor={false} />
+  <Code code={trimmed} lang={lang as any} themes={{ light: "github-light-default", dark: "github-dark-default" }} defaultColor={false} />
 </div>

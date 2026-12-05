@@ -4,7 +4,7 @@
 
 **Docs:** [shadcn-bootstrap.vercel.app](https://shadcn-bootstrap.vercel.app)
 
-The [shadcn/ui](https://ui.shadcn.com) look and "own your code" workflow for **Bootstrap 6**, in **React, Next.js, Angular and Vue**.
+The [shadcn/ui](https://ui.shadcn.com) look and "own your code" workflow for **Bootstrap 6**, in **React, Next.js, Vue and Angular**.
 
 > **Unofficial community port.** Not affiliated with or endorsed by shadcn. shadcn/ui is MIT licensed and its notice is kept in [LICENSE](LICENSE).
 
@@ -23,7 +23,7 @@ Like shadcn/ui, you get components with the same structure and props, copied int
 </Card>
 ```
 
-React and Next.js get `.tsx` components, Vue gets single-file components, Angular gets standalone components and directives (`<button sbButton variant="outline">`). They render Bootstrap 6 classes, Bootstrap's JavaScript supplies behaviour through `data-bs-*` attributes, and shadcn-bootstrap's CSS supplies the look. Plain HTML projects skip the components and write the Bootstrap markup directly.
+React and Next.js get `.tsx` components, Vue gets single-file components, Angular gets standalone components and directives (`<button sbButton variant="outline">`). They render Bootstrap 6 classes, Bootstrap's JavaScript supplies behavior through `data-bs-*` attributes, and shadcn-bootstrap's CSS supplies the look. Plain HTML projects skip the components and write the Bootstrap markup directly.
 
 The CSS comes in three layers on top of stock Bootstrap:
 
@@ -31,22 +31,22 @@ The CSS comes in three layers on top of stock Bootstrap:
 2. **Bridge**: maps those tokens onto Bootstrap 6's `--bs-*` variables, so plain Bootstrap markup already looks like shadcn.
 3. **Components**: per-component CSS you copy into your project and edit.
 
-Tokens and components sit in Bootstrap 6's `custom` cascade layer, so Bootstrap utilities still win. The bridge's `:root` block is unlayered, because Bootstrap 6 alpha.1 emits its own `:root` tokens unlayered; load shadcn-bootstrap after Bootstrap. The same CSS also works in plain HTML and server templates.
+Tokens and components sit in Bootstrap 6's `custom` cascade layer, so Bootstrap utilities still win. The bridge's `:root` block is unlayered, because Bootstrap 6 alpha.2 emits its own `:root` tokens unlayered; load shadcn-bootstrap after Bootstrap. The same CSS also works in plain HTML and server templates.
 
-**Status:** early release, `0.0.3` on npm and jsDelivr. <!-- x-release-please-version --> Bootstrap 6 is still in alpha, so pin exact versions. Tokens, bridge and 8 components (Button, Badge, Card, Alert, Input, Label, Checkbox, Switch) are built, each as CSS plus React, Vue and Angular components. The rest of shadcn's 66 components are planned; the docs' Components page shows the status of each.
+**Status:** early release, `0.0.3` on npm and jsDelivr. <!-- x-release-please-version --> Targets Bootstrap `6.0.0-alpha.2` (pin exact versions; Alpha 2 includes XSS fixes over Alpha 1). Tokens, bridge and 8 components (Button, Badge, Card, Alert, Input, Label, Checkbox, Switch) are released, each as CSS plus React, Vue and Angular components. All 66 components are built in the repository (CSS plus React, Vue and Angular); the rest ship as "Built · unreleased" until later releases. See the [docs changelog](https://shadcn-bootstrap.vercel.app/docs/changelog/) for Alpha 2 notes.
 
 ## Use it in your framework
 
 ```bash
-npm install bootstrap@6.0.0-alpha.1 shadcn-bootstrap
+npm install bootstrap@6.0.0-alpha.2 shadcn-bootstrap
 ```
 
 Import Bootstrap's CSS first, then shadcn-bootstrap, once at the app root. Bootstrap 6's JavaScript is ESM and reads `document`, so load it on the client:
 
 | Framework | CSS | Bootstrap JavaScript |
 | --- | --- | --- |
-| Next.js (App Router) | `app/layout.tsx`: `import "bootstrap/dist/css/bootstrap.min.css"; import "shadcn-bootstrap";` | Client component: `useEffect(() => { import("bootstrap"); }, [])` |
-| React (Vite) | `src/main.tsx`: same two imports | `import "bootstrap";` in `src/main.tsx` |
+| React (Vite) | `src/main.tsx`: `import "bootstrap/dist/css/bootstrap.min.css"; import "shadcn-bootstrap";` | `import "bootstrap";` in `src/main.tsx` |
+| Next.js (App Router) | `app/layout.tsx`: same two imports | Client component: `useEffect(() => { import("bootstrap"); }, [])` |
 | Vue (Vite) | `src/main.ts`: same two imports | `import "bootstrap";` in `src/main.ts` |
 | Nuxt | `nuxt.config.ts`: `css: ["bootstrap/dist/css/bootstrap.min.css", "shadcn-bootstrap"]` | `plugins/bootstrap.client.ts`: `await import("bootstrap")` |
 | Angular | `angular.json` `styles`: Bootstrap's CSS, then `node_modules/shadcn-bootstrap/dist/css/shadcn-bootstrap.min.css` | `afterNextRender(() => import("bootstrap"))` in the root component |
@@ -56,24 +56,12 @@ Then add components with the CLI (`npx shadcn-bootstrap add button card`, planne
 ## Install from the CDN (no build step)
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/shadcn-bootstrap@0.0.3/dist/css/shadcn-bootstrap.min.css"> <!-- x-release-please-version -->
-<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
 ```
 
 Load Bootstrap first, then shadcn-bootstrap. Bootstrap 6's JS is ESM-only, so its script needs `type="module"`.
-
-## Install with the CLI (planned for 0.1.0)
-
-```bash
-npx shadcn-bootstrap init
-```
-
-```bash
-npx shadcn-bootstrap add button card input
-```
-
-`init` copies `tokens.css` and `bridge.css` into your project; `add` copies each component's CSS. The files are yours to edit.
 
 ## Theming
 
@@ -87,7 +75,7 @@ Switch base color by loading a theme file after the bundle, or paste a block fro
 
 Dark mode follows the OS by default. Force it with Bootstrap's attribute on any element: `<html data-bs-theme="dark">`.
 
-Browser support matches Bootstrap 6: Chrome/Edge 130+, Firefox 132+, Safari 18+.
+Browser support matches Bootstrap 6 Alpha 2: Chrome/Edge 138+, Firefox 147+, Safari 26+.
 
 ## Develop
 

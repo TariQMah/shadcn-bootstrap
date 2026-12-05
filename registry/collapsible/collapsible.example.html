@@ -1,0 +1,112 @@
+<!-- example: Default -->
+<div class="collapsible d-flex flex-column gap-3 w-100" style="max-width: 350px">
+  <div class="d-flex align-items-center justify-content-between gap-5 px-5">
+    <h4 class="fs-sm fw-semibold mb-0">Order #4189</h4>
+    <button type="button" class="btn btn-text btn-icon btn-sm" data-bs-toggle="collapse" data-bs-target="#collapsible-demo" aria-expanded="false" aria-controls="collapsible-demo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg><span class="visually-hidden">Toggle details</span></button>
+  </div>
+  <div class="d-flex align-items-center justify-content-between rounded-5 border px-5 py-3 fs-sm">
+    <span class="fg-3">Status</span>
+    <span class="fw-medium">Shipped</span>
+  </div>
+  <div class="collapse d-flex flex-column gap-3" id="collapsible-demo">
+    <div class="rounded-5 border px-5 py-3 fs-sm">
+      <p class="fw-medium mb-0">Shipping address</p>
+      <p class="fg-3 mb-0">100 Market St, San Francisco</p>
+    </div>
+    <div class="rounded-5 border px-5 py-3 fs-sm">
+      <p class="fw-medium mb-0">Items</p>
+      <p class="fg-3 mb-0">2x Studio Headphones</p>
+    </div>
+  </div>
+</div>
+
+<!-- example: Basic -->
+<div class="card w-100" style="max-width: 24rem">
+  <div class="card-body">
+    <div class="collapsible rounded-5">
+      <button type="button" class="btn btn-text w-100" data-bs-toggle="collapse" data-bs-target="#collapsible-basic" aria-expanded="false" aria-controls="collapsible-basic">Product details<svg class="collapsible-icon ms-auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="collapse" id="collapsible-basic">
+        <div class="d-flex flex-column align-items-start gap-3 p-3 pt-0 fs-sm">
+          <div>This panel can be expanded or collapsed to reveal additional content.</div>
+          <button type="button" class="btn btn-solid theme-primary btn-sm">Learn More</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- example: File tree -->
+<div class="card w-100" style="max-width: 16rem; --sb-collapsible-icon-rotate: 90deg">
+  <div class="card-body">
+    <div class="d-flex flex-column gap-1">
+      <div class="collapsible">
+        <button type="button" class="btn btn-text btn-sm w-100 justify-content-start" data-bs-toggle="collapse" data-bs-target="#file-tree-components" aria-expanded="false" aria-controls="file-tree-components"><svg class="collapsible-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>components</button>
+        <div class="collapse mt-1 ms-6" id="file-tree-components">
+          <div class="d-flex flex-column gap-1">
+            <div class="collapsible">
+              <button type="button" class="btn btn-text btn-sm w-100 justify-content-start" data-bs-toggle="collapse" data-bs-target="#file-tree-components-ui" aria-expanded="false" aria-controls="file-tree-components-ui"><svg class="collapsible-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>ui</button>
+              <div class="collapse mt-1 ms-6" id="file-tree-components-ui">
+                <div class="d-flex flex-column gap-1">
+                  <button type="button" class="btn btn-link btn-sm w-100 justify-content-start gap-3 fg-body"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg><span>button.tsx</span></button>
+                  <button type="button" class="btn btn-link btn-sm w-100 justify-content-start gap-3 fg-body"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg><span>card.tsx</span></button>
+                  <button type="button" class="btn btn-link btn-sm w-100 justify-content-start gap-3 fg-body"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg><span>dialog.tsx</span></button>
+                  <button type="button" class="btn btn-link btn-sm w-100 justify-content-start gap-3 fg-body"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg><span>input.tsx</span></button>
+                  <button type="button" class="btn btn-link btn-sm w-100 justify-content-start gap-3 fg-body"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg><span>select.tsx</span></button>
+                  <button type="button" class="btn btn-link btn-sm w-100 justify-content-start gap-3 fg-body"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg><span>table.tsx</span></button>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-link btn-sm w-100 justify-content-start gap-3 fg-body"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg><span>login-form.tsx</span></button>
+            <button type="button" class="btn btn-link btn-sm w-100 justify-content-start gap-3 fg-body"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg><span>register-form.tsx</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="collapsible">
+        <button type="button" class="btn btn-text btn-sm w-100 justify-content-start" data-bs-toggle="collapse" data-bs-target="#file-tree-lib" aria-expanded="false" aria-controls="file-tree-lib"><svg class="collapsible-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>lib</button>
+        <div class="collapse mt-1 ms-6" id="file-tree-lib">
+          <div class="d-flex flex-column gap-1">
+            <button type="button" class="btn btn-link btn-sm w-100 justify-content-start gap-3 fg-body"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg><span>utils.ts</span></button>
+            <button type="button" class="btn btn-link btn-sm w-100 justify-content-start gap-3 fg-body"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg><span>cn.ts</span></button>
+            <button type="button" class="btn btn-link btn-sm w-100 justify-content-start gap-3 fg-body"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg><span>api.ts</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="collapsible">
+        <button type="button" class="btn btn-text btn-sm w-100 justify-content-start" data-bs-toggle="collapse" data-bs-target="#file-tree-hooks" aria-expanded="false" aria-controls="file-tree-hooks"><svg class="collapsible-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>hooks</button>
+        <div class="collapse mt-1 ms-6" id="file-tree-hooks">
+          <div class="d-flex flex-column gap-1">
+            <button type="button" class="btn btn-link btn-sm w-100 justify-content-start gap-3 fg-body"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg><span>use-media-query.ts</span></button>
+            <button type="button" class="btn btn-link btn-sm w-100 justify-content-start gap-3 fg-body"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg><span>use-debounce.ts</span></button>
+            <button type="button" class="btn btn-link btn-sm w-100 justify-content-start gap-3 fg-body"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg><span>use-local-storage.ts</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="collapsible">
+        <button type="button" class="btn btn-text btn-sm w-100 justify-content-start" data-bs-toggle="collapse" data-bs-target="#file-tree-types" aria-expanded="false" aria-controls="file-tree-types"><svg class="collapsible-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>types</button>
+        <div class="collapse mt-1 ms-6" id="file-tree-types">
+          <div class="d-flex flex-column gap-1">
+            <button type="button" class="btn btn-link btn-sm w-100 justify-content-start gap-3 fg-body"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg><span>index.d.ts</span></button>
+            <button type="button" class="btn btn-link btn-sm w-100 justify-content-start gap-3 fg-body"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg><span>api.d.ts</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="collapsible">
+        <button type="button" class="btn btn-text btn-sm w-100 justify-content-start" data-bs-toggle="collapse" data-bs-target="#file-tree-public" aria-expanded="false" aria-controls="file-tree-public"><svg class="collapsible-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>public</button>
+        <div class="collapse mt-1 ms-6" id="file-tree-public">
+          <div class="d-flex flex-column gap-1">
+            <button type="button" class="btn btn-link btn-sm w-100 justify-content-start gap-3 fg-body"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg><span>favicon.ico</span></button>
+            <button type="button" class="btn btn-link btn-sm w-100 justify-content-start gap-3 fg-body"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg><span>logo.svg</span></button>
+            <button type="button" class="btn btn-link btn-sm w-100 justify-content-start gap-3 fg-body"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg><span>images</span></button>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="btn btn-link btn-sm w-100 justify-content-start gap-3 fg-body"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg><span>app.tsx</span></button>
+      <button type="button" class="btn btn-link btn-sm w-100 justify-content-start gap-3 fg-body"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg><span>layout.tsx</span></button>
+      <button type="button" class="btn btn-link btn-sm w-100 justify-content-start gap-3 fg-body"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg><span>globals.css</span></button>
+      <button type="button" class="btn btn-link btn-sm w-100 justify-content-start gap-3 fg-body"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg><span>package.json</span></button>
+      <button type="button" class="btn btn-link btn-sm w-100 justify-content-start gap-3 fg-body"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg><span>tsconfig.json</span></button>
+      <button type="button" class="btn btn-link btn-sm w-100 justify-content-start gap-3 fg-body"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg><span>README.md</span></button>
+      <button type="button" class="btn btn-link btn-sm w-100 justify-content-start gap-3 fg-body"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg><span>.gitignore</span></button>
+    </div>
+  </div>
+</div>

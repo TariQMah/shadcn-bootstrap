@@ -1,0 +1,92 @@
+// Carousel: shadcn's carousel on Bootstrap 6's .carousel (a scroll-snap track; the Carousel
+// plugin adds the prev/next buttons, keyboard arrows, autoplay and the disabled ends).
+//
+//   <div class="carousel" id="gallery" data-bs-ends="stop" role="region" aria-roledescription="carousel">
+//     <div class="carousel-inner">
+//       <div class="carousel-item active" role="group" aria-roledescription="slide">…</div>
+//       …
+//     </div>
+//     <button type="button" class="btn btn-outline btn-icon btn-sm carousel-previous"
+//             data-bs-target="#gallery" data-bs-slide="prev" disabled>…arrow-left…</button>
+//     <button type="button" class="btn btn-outline btn-icon btn-sm carousel-next"
+//             data-bs-target="#gallery" data-bs-slide="next">…arrow-right…</button>
+//   </div>
+//
+// Play/pause for autoplay (WCAG 2.2.2), inside the carousel: the plugin toggles .paused and the label.
+//     <button type="button" class="btn btn-outline btn-icon btn-sm carousel-control-play-pause carousel-play-pause"
+//             data-bs-target="#gallery" data-bs-play-label="Play slides" data-bs-pause-label="Pause slides"
+//             aria-label="Pause slides">…pause (.carousel-pause-icon)… …play (.carousel-play-icon)…</button>
+//
+// data-bs-ends="stop" matches shadcn (no loop): the plugin disables the button at each end.
+// "loop" = opts.loop. Autoplay: data-bs-autoplay="true" data-bs-interval="2000".
+//
+// Slides per view (shadcn's basis-1/2, basis-1/3 on each item) are set once on the carousel:
+//   .carousel-items-2 / -3 / -4, responsive sm: md: lg: xl: 2xl: (e.g. "carousel-items-2 lg:carousel-items-3"),
+//   or any number with style="--bs-carousel-items: 5".
+// Spacing between slides (shadcn's -ml-4 / pl-4, 1rem by default): style="--bs-carousel-items-gap: 0.25rem".
+$carousel-breakpoints: (
+  sm: 576px,
+  md: 768px,
+  lg: 1024px,
+  xl: 1280px,
+  "\\32 xl": 1536px, // 2xl; a leading digit is escaped in class names, as Bootstrap does
+);
+$carousel-counts: (1, 2, 3, 4);
+
+@layer custom {
+  .carousel {
+    --bs-carousel-items-gap: 1rem;
+  }
+
+  .carousel-previous,
+  .carousel-next {
+    position: absolute;
+    inset-block-start: 50%;
+    border-radius: 9999px;
+    translate: 0 -50%;
+  }
+
+  .carousel-previous {
+    inset-inline-start: -3rem;
+  }
+
+  .carousel-next {
+    inset-inline-end: -3rem;
+  }
+
+  // Below the slides, centered (left + translate centers in both directions).
+  .carousel-play-pause {
+    position: absolute;
+    inset-block-start: calc(100% + 0.5rem);
+    left: 50%;
+    border-radius: 9999px;
+    translate: -50% 0;
+  }
+
+  // The button holds both icons; the plugin adds .paused when autoplay is off.
+  .carousel-play-pause:not(.paused) .carousel-play-icon,
+  .carousel-play-pause.paused .carousel-pause-icon {
+    display: none;
+  }
+
+  // Arrows point the way the slides move.
+  [dir="rtl"] :is(.carousel-previous, .carousel-next) svg {
+    transform: scaleX(-1);
+  }
+
+  @each $n in $carousel-counts {
+    .carousel-items-#{$n} {
+      --bs-carousel-items: #{$n};
+    }
+  }
+
+  @each $bp, $min in $carousel-breakpoints {
+    @media (width >= $min) {
+      @each $n in $carousel-counts {
+        .#{$bp}\:carousel-items-#{$n} {
+          --bs-carousel-items: #{$n};
+        }
+      }
+    }
+  }
+}

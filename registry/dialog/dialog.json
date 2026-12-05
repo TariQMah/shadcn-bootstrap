@@ -1,0 +1,83 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "dialog",
+  "title": "Dialog",
+  "description": "A window overlaid on either the primary window or another dialog window, rendering the content underneath inert.",
+  "tier": 2,
+  "bootstrap": {
+    "classes": [
+      ".dialog",
+      ".dialog-header",
+      ".dialog-title",
+      ".dialog-description",
+      ".dialog-footer",
+      ".btn-close"
+    ],
+    "js": true
+  },
+  "files": [
+    {
+      "path": "dialog.css",
+      "type": "css"
+    },
+    {
+      "path": "dialog.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/dialog.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Dialog.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/DialogClose.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/DialogContent.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/DialogDescription.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/DialogFooter.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/DialogHeader.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/DialogTitle.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/DialogTrigger.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/dialog.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "cssVars": [
+    "--background",
+    "--foreground",
+    "--muted-foreground",
+    "--border",
+    "--ring",
+    "--radius"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "native-select",
+  "title": "Native Select",
+  "description": "A styled native HTML select element with consistent design system integration.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      "select.form-control",
+      ".form-control-sm"
+    ]
+  },
+  "files": [
+    {
+      "path": "native-select.css",
+      "type": "css"
+    },
+    {
+      "path": "native-select.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/native-select.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/NativeSelect.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/NativeSelectOptGroup.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/NativeSelectOption.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/native-select.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "input"
+  ],
+  "cssVars": [
+    "--input",
+    "--ring",
+    "--popover",
+    "--popover-foreground",
+    "--destructive"
+  ]
+}

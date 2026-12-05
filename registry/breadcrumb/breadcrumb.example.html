@@ -1,0 +1,68 @@
+<!-- example: Default -->
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Home</a></li>
+    <li class="breadcrumb-divider" role="presentation" aria-hidden="true"></li>
+    <li class="breadcrumb-item">
+      <span class="breadcrumb-ellipsis" role="presentation" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+        <span class="visually-hidden">More</span>
+      </span>
+    </li>
+    <li class="breadcrumb-divider" role="presentation" aria-hidden="true"></li>
+    <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Components</a></li>
+    <li class="breadcrumb-divider" role="presentation" aria-hidden="true"></li>
+    <li class="breadcrumb-item"><span class="breadcrumb-link active" role="link" aria-disabled="true" aria-current="page">Breadcrumb</span></li>
+  </ol>
+</nav>
+
+<!-- example: Basic -->
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Home</a></li>
+    <li class="breadcrumb-divider" role="presentation" aria-hidden="true"></li>
+    <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Components</a></li>
+    <li class="breadcrumb-divider" role="presentation" aria-hidden="true"></li>
+    <li class="breadcrumb-item"><span class="breadcrumb-link active" role="link" aria-disabled="true" aria-current="page">Breadcrumb</span></li>
+  </ol>
+</nav>
+
+<!-- example: Custom separator -->
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Home</a></li>
+    <li class="breadcrumb-divider" role="presentation" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 2 22"/></svg>
+    </li>
+    <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Components</a></li>
+    <li class="breadcrumb-divider" role="presentation" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 2 22"/></svg>
+    </li>
+    <li class="breadcrumb-item"><span class="breadcrumb-link active" role="link" aria-disabled="true" aria-current="page">Breadcrumb</span></li>
+  </ol>
+</nav>
+
+<!-- example: Dropdown -->
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item"><a class="breadcrumb-link" href="#">Home</a></li>
+    <li class="breadcrumb-divider" role="presentation" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 2 22"/></svg>
+    </li>
+    <li class="breadcrumb-item">
+      <button type="button" class="breadcrumb-link" data-bs-toggle="menu" aria-expanded="false">
+        Components
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="menu">
+        <a class="menu-item" href="#">Documentation</a>
+        <a class="menu-item" href="#">Themes</a>
+        <a class="menu-item" href="#">GitHub</a>
+      </div>
+    </li>
+    <li class="breadcrumb-divider" role="presentation" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 2 22"/></svg>
+    </li>
+    <li class="breadcrumb-item"><span class="breadcrumb-link active" role="link" aria-disabled="true" aria-current="page">Breadcrumb</span></li>
+  </ol>
+</nav>

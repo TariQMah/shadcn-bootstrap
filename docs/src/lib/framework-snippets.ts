@@ -1,13 +1,14 @@
 // Code for the framework guides. Kept in TypeScript rather than inline in MDX, because
 // MDX strips leading spaces from multi-line strings inside indented JSX attributes.
 // Each guide renders the HTML these produce, so every snippet shows its output.
-import { bootstrap } from "./build-info";
+import { bootstrap, VERSION } from "./build-info";
 import { addOutput } from "./cli-output";
 import { toFrameworks } from "./frameworks";
 
 const indent = (s: string, n: number) => s.split("\n").map((l) => (l.trim() ? " ".repeat(n) + l : l)).join("\n");
 
-export const installCommand = `npm install bootstrap@${bootstrap.version} shadcn-bootstrap`;
+// --save-exact: both are pre-1.0, so the docs tell readers to pin exact versions.
+export const installCommand = `npm install --save-exact bootstrap@${bootstrap.version} shadcn-bootstrap@${VERSION}`;
 export const installOutput = "added 6 packages, and audited 7 packages in 2s\n\n2 packages are looking for funding\n  run `npm fund` for details\n\nfound 0 vulnerabilities";
 export const addCommand = "npx shadcn-bootstrap add button card input label";
 
@@ -151,7 +152,8 @@ export const react = {
     `import "./styles/bridge.css";`,
     `import "./styles/components/index.css";`,
   ]).replace("lib/utils.ts", "src/lib/utils.ts"),
-  add: addOutput(["button", "card", "input", "label"], "react").replace(/✔ Created components\//g, "✔ Created src/components/").replace(/✔ Created styles\//g, "✔ Created src/styles/"),
+  // A Vite project keeps everything under src/ (the shared output is Next.js's layout).
+  add: addOutput(["button", "card", "input", "label"], "react").replaceAll("components/ui/", "src/components/ui/").replaceAll("styles/components/", "src/styles/components/"),
   main: `import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -197,7 +199,7 @@ export const vue = {
     `import "./styles/bridge.css";`,
     `import "./styles/components/index.css";`,
   ]).replace("lib/utils.ts", "src/lib/utils.ts"),
-  add: addOutput(["button", "card", "input", "label"], "vue").replace(/✔ Created components\//g, "✔ Created src/components/"),
+  add: addOutput(["button", "card", "input", "label"], "vue"),
   main: `import { createApp } from "vue";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./styles/tokens.css";

@@ -1,0 +1,90 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "alert-dialog",
+  "title": "Alert Dialog",
+  "description": "A modal dialog that interrupts the user with important content and expects a response.",
+  "tier": 2,
+  "bootstrap": {
+    "classes": [
+      ".dialog",
+      ".alert-dialog",
+      ".dialog-sm",
+      ".dialog-header",
+      ".dialog-title",
+      ".dialog-description",
+      ".dialog-footer",
+      ".alert-dialog-media"
+    ],
+    "js": true
+  },
+  "files": [
+    {
+      "path": "alert-dialog.css",
+      "type": "css"
+    },
+    {
+      "path": "alert-dialog.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/alert-dialog.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/AlertDialog.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/AlertDialogAction.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/AlertDialogCancel.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/AlertDialogContent.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/AlertDialogDescription.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/AlertDialogFooter.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/AlertDialogHeader.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/AlertDialogMedia.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/AlertDialogTitle.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/AlertDialogTrigger.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/alert-dialog.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "dialog",
+    "button"
+  ],
+  "cssVars": [
+    "--muted",
+    "--radius"
+  ]
+}

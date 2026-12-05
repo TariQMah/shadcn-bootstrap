@@ -30,11 +30,11 @@ function snippetsNeedOutput() {
 }
 
 export default defineConfig({
-  site: "https://shadcn-bootstrap.dev",
+  site: "https://shadcn-bootstrap.vercel.app",
   integrations: [mdx()],
   markdown: {
     shikiConfig: {
-      themes: { light: "github-light", dark: "github-dark-default" },
+      themes: { light: "github-light-default", dark: "github-dark-default" },
       defaultColor: false,
     },
   },

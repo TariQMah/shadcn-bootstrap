@@ -1,0 +1,112 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "combobox",
+  "title": "Combobox",
+  "description": "Autocomplete input with a list of suggestions.",
+  "tier": 2,
+  "bootstrap": {
+    "classes": [
+      ".combobox-toggle",
+      ".combobox-value",
+      ".combobox-placeholder",
+      ".combobox-caret",
+      ".combobox-search",
+      ".combobox-search-input",
+      ".combobox-no-results",
+      ".combobox-trigger",
+      ".combobox-content",
+      ".combobox-list",
+      ".combobox-control",
+      ".combobox-input",
+      ".form-ghost",
+      ".chip",
+      ".btn",
+      ".btn-outline",
+      ".menu",
+      ".menu-item",
+      ".menu-item-check",
+      ".d-none"
+    ],
+    "js": true
+  },
+  "files": [
+    {
+      "path": "combobox.css",
+      "type": "css"
+    },
+    {
+      "path": "combobox.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/combobox.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Combobox.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ComboboxContent.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ComboboxEmpty.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ComboboxInput.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ComboboxList.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ComboboxControl.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ComboboxControlInput.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ComboboxControlItem.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ComboboxControlList.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/ComboboxTrigger.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/combobox.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "select",
+    "button"
+  ],
+  "cssVars": [
+    "--popover",
+    "--popover-foreground",
+    "--accent",
+    "--accent-foreground",
+    "--muted-foreground",
+    "--foreground",
+    "--background",
+    "--secondary",
+    "--secondary-foreground",
+    "--input",
+    "--border",
+    "--ring"
+  ]
+}

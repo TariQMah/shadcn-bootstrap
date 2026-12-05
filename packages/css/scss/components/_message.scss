@@ -1,0 +1,87 @@
+// Message: shadcn's conversation row. Bootstrap 6 has no chat widget, so this is a
+// custom layout (.message).
+//
+//   .message-group
+//     .message[.message-end]
+//       .message-avatar
+//       .message-content
+//         .message-header
+//         …surface (Bubble, Attachment, Marker)…
+//         .message-footer
+@layer custom {
+  .message-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  .message {
+    --bs-message-gap: 0.75rem;
+    --bs-message-avatar-size: 2rem;
+
+    display: flex;
+    gap: var(--bs-message-gap);
+    align-items: flex-end;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .message-end {
+    flex-direction: row-reverse;
+
+    .message-content {
+      align-items: flex-end;
+    }
+
+    .message-footer {
+      justify-content: flex-end;
+    }
+  }
+
+  .message-avatar {
+    display: flex;
+    flex-shrink: 0;
+    align-items: flex-end;
+    justify-content: center;
+    width: var(--bs-message-avatar-size);
+    min-height: var(--bs-message-avatar-size);
+
+    // Keep the avatar on the message surface when a footer is present.
+    .message:has(.message-footer) > & {
+      align-self: flex-end;
+      margin-block-end: 1.5rem;
+    }
+
+    &:empty {
+      visibility: hidden;
+    }
+  }
+
+  .message-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.375rem;
+    align-items: flex-start;
+    min-width: 0;
+  }
+
+  .message-header {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1rem;
+    color: var(--muted-foreground);
+  }
+
+  .message-footer {
+    display: flex;
+    gap: 0.25rem;
+    align-items: center;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    color: var(--muted-foreground);
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "menubar",
+  "title": "Menubar",
+  "description": "A visually persistent menu common in desktop applications that provides quick access to a consistent set of commands.",
+  "tier": 2,
+  "bootstrap": {
+    "classes": [
+      ".menubar",
+      ".menubar-menu",
+      ".menubar-trigger",
+      ".menu",
+      ".menu-item"
+    ],
+    "js": true
+  },
+  "files": [
+    {
+      "path": "menubar.css",
+      "type": "css"
+    },
+    {
+      "path": "menubar.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/menubar.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Menubar.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/MenubarMenu.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/MenubarTrigger.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/menubar.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "dropdown-menu"
+  ],
+  "cssVars": [
+    "--background",
+    "--foreground",
+    "--border",
+    "--accent",
+    "--accent-foreground",
+    "--radius"
+  ]
+}

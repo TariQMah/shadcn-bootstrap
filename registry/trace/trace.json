@@ -1,0 +1,108 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "trace",
+  "title": "Trace",
+  "description": "A list of lines for the steps an agent takes: icon, title, optional description and status.",
+  "tier": 4,
+  "bootstrap": {
+    "classes": [
+      ".trace",
+      ".trace-line",
+      ".trace-line-running",
+      ".trace-line-error",
+      ".trace-line-pending",
+      ".trace-icon",
+      ".trace-title",
+      ".trace-description",
+      ".trace-collapsible",
+      ".trace-collapsible-trigger",
+      ".trace-collapsible-content",
+      ".collapse",
+      ".collapsible-icon"
+    ],
+    "js": true
+  },
+  "files": [
+    {
+      "path": "trace.css",
+      "type": "css"
+    },
+    {
+      "path": "trace.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/trace.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Trace.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/TraceLine.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/TraceIcon.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/TraceTitle.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/TraceDescription.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/TraceCollapsible.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/TraceCollapsibleTrigger.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/TraceCollapsibleContent.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/trace.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "collapsible"
+  ],
+  "cssVars": [
+    "--foreground",
+    "--muted-foreground",
+    "--destructive",
+    "--border",
+    "--ring",
+    "--radius"
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "classes": "trace-line"
+    },
+    {
+      "name": "running",
+      "classes": "trace-line trace-line-running"
+    },
+    {
+      "name": "error",
+      "classes": "trace-line trace-line-error"
+    },
+    {
+      "name": "pending",
+      "classes": "trace-line trace-line-pending"
+    }
+  ]
+}

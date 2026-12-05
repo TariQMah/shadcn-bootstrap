@@ -1,0 +1,141 @@
+<!-- example: Default -->
+<div class="select">
+  <button type="button" class="form-control combobox-toggle select-trigger" data-bs-toggle="combobox" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Fruit" style="width: 180px">
+    <span class="combobox-value combobox-placeholder">Select a fruit</span>
+    <svg class="combobox-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </button>
+  <div class="menu select-content" role="listbox">
+    <div class="select-group" role="group" aria-labelledby="select-fruits-label">
+      <div class="menu-header" id="select-fruits-label">Fruits</div>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="apple">Apple<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="banana">Banana<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="blueberry">Blueberry<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="grapes">Grapes<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="pineapple">Pineapple<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<!-- example: Scrollable -->
+<div class="select">
+  <button type="button" class="form-control combobox-toggle select-trigger" data-bs-toggle="combobox" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Timezone" style="width: 280px">
+    <span class="combobox-value combobox-placeholder">Select a timezone</span>
+    <svg class="combobox-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </button>
+  <div class="menu select-content" role="listbox">
+    <div class="select-group" role="group" aria-labelledby="select-tz-na">
+      <div class="menu-header" id="select-tz-na">North America</div>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="est">Eastern Standard Time (EST)<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="cst">Central Standard Time (CST)<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="mst">Mountain Standard Time (MST)<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="pst">Pacific Standard Time (PST)<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="akst">Alaska Standard Time (AKST)<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="hst">Hawaii Standard Time (HST)<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+    <hr class="menu-divider">
+    <div class="select-group" role="group" aria-labelledby="select-tz-eu">
+      <div class="menu-header" id="select-tz-eu">Europe &amp; Africa</div>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="gmt">Greenwich Mean Time (GMT)<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="cet">Central European Time (CET)<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="eet">Eastern European Time (EET)<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="west">Western European Summer Time (WEST)<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="cat">Central Africa Time (CAT)<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="eat">East Africa Time (EAT)<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+    <hr class="menu-divider">
+    <div class="select-group" role="group" aria-labelledby="select-tz-asia">
+      <div class="menu-header" id="select-tz-asia">Asia</div>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="msk">Moscow Time (MSK)<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="ist">India Standard Time (IST)<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="cst_china">China Standard Time (CST)<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="jst">Japan Standard Time (JST)<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="kst">Korea Standard Time (KST)<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="wita">Indonesia Central Standard Time (WITA)<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+    <hr class="menu-divider">
+    <div class="select-group" role="group" aria-labelledby="select-tz-au">
+      <div class="menu-header" id="select-tz-au">Australia &amp; Pacific</div>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="awst">Australian Western Standard Time (AWST)<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="acst">Australian Central Standard Time (ACST)<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="aest">Australian Eastern Standard Time (AEST)<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="nzst">New Zealand Standard Time (NZST)<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="fjt">Fiji Time (FJT)<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+    <hr class="menu-divider">
+    <div class="select-group" role="group" aria-labelledby="select-tz-sa">
+      <div class="menu-header" id="select-tz-sa">South America</div>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="art">Argentina Time (ART)<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="bot">Bolivia Time (BOT)<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="brt">Brasilia Time (BRT)<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="clt">Chile Standard Time (CLT)<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<!-- example: Sizes and states -->
+<div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
+  <div class="select">
+    <button type="button" class="form-control combobox-toggle select-trigger form-control-sm" data-bs-toggle="combobox" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Small" style="width: 150px">
+      <span class="combobox-value combobox-placeholder">Small</span>
+      <svg class="combobox-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="menu select-content" role="listbox">
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="todo">Todo<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="in-progress">In Progress<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="done">Done<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="canceled">Canceled<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="select">
+    <button type="button" class="form-control combobox-toggle select-trigger" data-bs-toggle="combobox" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Disabled" disabled style="width: 150px">
+      <span class="combobox-value combobox-placeholder">Disabled</span>
+      <svg class="combobox-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="menu select-content" role="listbox">
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="todo">Todo<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="in-progress">In Progress<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="done">Done<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="canceled">Canceled<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="select">
+    <button type="button" class="form-control combobox-toggle select-trigger" data-bs-toggle="combobox" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Invalid" aria-invalid="true" style="width: 150px">
+      <span class="combobox-value combobox-placeholder">Invalid</span>
+      <svg class="combobox-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="menu select-content" role="listbox">
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="todo">Todo<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="in-progress">In Progress<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="done">Done<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="canceled">Canceled<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+  <div class="select">
+    <button type="button" class="form-control combobox-toggle select-trigger" data-bs-toggle="combobox" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-label="Status with a disabled item" style="width: 150px">
+      <span class="combobox-value combobox-placeholder">Disabled item</span>
+      <svg class="combobox-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="menu select-content" role="listbox">
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="todo">Todo<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="in-progress">In Progress<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="done">Done<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="canceled" disabled>Canceled<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<!-- example: Form -->
+<div class="d-flex flex-column gap-2" style="width: 16rem">
+  <label class="form-label" for="select-email">Email</label>
+  <div class="select">
+    <button type="button" class="form-control combobox-toggle select-trigger" data-bs-toggle="combobox" role="combobox" aria-haspopup="listbox" aria-expanded="false" id="select-email" data-bs-name="email" style="width: 100%">
+      <span class="combobox-value">m@example.com</span>
+      <svg class="combobox-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="menu select-content" role="listbox">
+      <button type="button" class="menu-item selected" role="option" aria-selected="true" data-bs-value="m@example.com">m@example.com<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="m@google.com">m@google.com<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+      <button type="button" class="menu-item" role="option" aria-selected="false" data-bs-value="m@support.com">m@support.com<svg class="menu-item-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+    </div>
+  </div>
+</div>

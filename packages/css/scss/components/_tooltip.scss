@@ -1,0 +1,46 @@
+// Tooltip: shadcn's TooltipContent on Bootstrap 6's .tooltip.
+//
+// Markup: Bootstrap's JS builds the tip from the trigger's attributes.
+//   <button class="btn btn-outline" data-bs-toggle="tooltip" data-bs-title="Add to library">Hover</button>
+//   data-bs-placement="top|right|bottom|left" is shadcn's `side` (default top).
+//
+// Look: foreground fill, background text, text-xs, rounded-md, small arrow, fade and zoom in.
+@layer custom {
+  .tooltip {
+    --bs-tooltip-max-width: 20rem;
+    --bs-tooltip-padding-x: 0.75rem;
+    --bs-tooltip-padding-y: 0.375rem;
+    --bs-tooltip-font-size: 0.75rem;
+    --bs-tooltip-color: var(--background);
+    --bs-tooltip-bg: var(--foreground);
+    --bs-tooltip-border-radius: var(--bs-radius-4);
+    --bs-tooltip-opacity: 1;
+    --bs-tooltip-arrow-width: 0.625rem;
+    --bs-tooltip-arrow-height: 0.3125rem;
+    --bs-tooltip-transition-property: opacity, scale;
+
+    line-height: 1rem;
+    scale: 0.95;
+
+    &.show {
+      scale: 1;
+    }
+
+    &[data-bs-placement^="top"] { transform-origin: bottom center; }
+    &[data-bs-placement^="bottom"] { transform-origin: top center; }
+    &[data-bs-placement^="right"] { transform-origin: center left; }
+    &[data-bs-placement^="left"] { transform-origin: center right; }
+  }
+
+  @starting-style {
+    .tooltip:not(.tooltip-instant).show {
+      scale: 0.95;
+    }
+  }
+
+  .tooltip-inner {
+    width: fit-content;
+    text-align: start;
+    text-wrap: balance;
+  }
+}

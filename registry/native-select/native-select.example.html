@@ -1,0 +1,34 @@
+<!-- example: Default -->
+<select class="form-control" aria-label="Status" style="max-width: 14rem">
+  <option value="">Select status</option>
+  <option value="todo">Todo</option>
+  <option value="in-progress">In Progress</option>
+  <option value="done">Done</option>
+  <option value="canceled">Canceled</option>
+</select>
+
+<!-- example: Groups -->
+<select class="form-control" aria-label="Department" style="max-width: 14rem">
+  <option value="">Select department</option>
+  <optgroup label="Engineering">
+    <option value="frontend">Frontend</option>
+    <option value="backend">Backend</option>
+  </optgroup>
+  <optgroup label="Sales">
+    <option value="sales-rep">Sales Rep</option>
+    <option value="account-manager">Account Manager</option>
+  </optgroup>
+</select>
+
+<!-- example: Sizes and states -->
+<div class="d-flex flex-wrap align-items-center gap-3">
+  <select class="form-control form-control-sm" aria-label="Small" style="width: 10rem">
+    <option>Small</option>
+  </select>
+  <select class="form-control" aria-label="Disabled" style="width: 10rem" disabled>
+    <option>Disabled</option>
+  </select>
+  <select class="form-control" aria-label="Invalid" style="width: 10rem" aria-invalid="true">
+    <option>Invalid</option>
+  </select>
+</div>

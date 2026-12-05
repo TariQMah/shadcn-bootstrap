@@ -1,0 +1,241 @@
+// Trace: shadcn's Trace (Oct 2026) for agent step lists. Bootstrap 6 has a
+// stepper, but that is a wizard track, not a list of agent steps, so Trace is a
+// new .trace composition. No agent runtime ships here: mapping AI SDK / tool
+// parts onto status, title and description is the app's responsibility.
+//
+//   .trace
+//     span.trace-line                  (+ .trace-line-running|error|pending)
+//       span.visually-hidden           with a status: "Running", "Failed" or "Pending"
+//       span.trace-icon                decorative; aria-hidden
+//       span.trace-title               truncates; pulses while running
+//       span.trace-description         secondary (duration, count, diff)
+//     .trace-collapsible               Collapsible or details/summary
+//       .trace-collapsible-trigger     wraps a .trace-line; chevron after
+//       .trace-collapsible-content     detail (muted; border-inline-start)
+//
+// Nested steps are plain markup: put another .trace inside the content.
+@use "../mixins" as *;
+
+@layer custom {
+  .trace {
+    --bs-trace-gap: 0.5rem;
+    --bs-trace-line-gap: 0.5rem;
+    --bs-trace-icon-size: 1rem;
+    --bs-trace-font-size: 0.875rem;
+    --bs-trace-color: var(--muted-foreground);
+    --bs-trace-color-error: var(--destructive);
+    --bs-trace-description-color: color-mix(in oklch, var(--muted-foreground) 70%, transparent);
+    --bs-trace-content-color: var(--muted-foreground);
+    --bs-trace-content-border: var(--border);
+    --bs-trace-radius: var(--bs-radius-4);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--bs-trace-gap);
+    width: 100%;
+    min-width: 0;
+    font-size: var(--bs-trace-font-size);
+
+    // Any link or trigger that wraps a line: flex row, focus ring, hover color.
+    > :has(> .trace-line) {
+      display: flex;
+      gap: 0.25rem;
+      align-items: center;
+      width: fit-content;
+      max-width: 100%;
+      min-width: 0;
+      color: var(--bs-trace-color);
+      text-align: start;
+      text-decoration: none;
+      outline: 0;
+      border-radius: var(--bs-trace-radius);
+      transition: color 0.1s;
+
+      &:hover {
+        color: var(--foreground);
+      }
+
+      &:focus-visible {
+        @include focus-ring;
+      }
+
+      &:has(.trace-line-error),
+      &:has(.trace-line[data-status="error"]) {
+        color: var(--bs-trace-color-error);
+
+        &:hover {
+          color: var(--bs-trace-color-error);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+  }
+
+  .trace-line {
+    display: flex;
+    gap: var(--bs-trace-line-gap);
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    min-width: 0;
+    color: var(--bs-trace-color);
+    transition: color 0.1s;
+
+    a:hover > &,
+    button:hover > & {
+      color: var(--foreground);
+      cursor: pointer;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .trace-line-error,
+  .trace-line[data-status="error"] {
+    color: var(--bs-trace-color-error);
+
+    a:hover > &,
+    button:hover > & {
+      color: var(--bs-trace-color-error);
+    }
+  }
+
+  .trace-line-pending,
+  .trace-line[data-status="pending"] {
+    opacity: 0.6;
+  }
+
+  // Running title: reuse Bootstrap's placeholder-pulse (same timing as .skeleton).
+  .trace-line-running .trace-title,
+  .trace-line[data-status="running"] .trace-title {
+    --bs-placeholder-opacity-min: 0.5;
+
+    animation: placeholder-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  .trace-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--bs-trace-icon-size);
+    height: var(--bs-trace-icon-size);
+
+    svg {
+      width: var(--bs-trace-icon-size);
+      height: var(--bs-trace-icon-size);
+      pointer-events: none;
+    }
+
+    // Trailing indicator (chevron, external-link) sits tighter after the title.
+    .trace-title ~ & {
+      margin-inline-start: -0.25rem;
+    }
+  }
+
+  .trace-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .trace-description {
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+    color: var(--bs-trace-description-color);
+  }
+
+  .trace-collapsible {
+    // Chevron-right turns 90deg when open (see .collapsible-icon).
+    --sb-collapsible-icon-rotate: 90deg;
+
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+
+    &:dir(rtl) {
+      --sb-collapsible-icon-rotate: -90deg;
+    }
+  }
+
+  .trace-collapsible-trigger {
+    display: flex;
+    gap: 0.25rem;
+    align-items: center;
+    width: fit-content;
+    max-width: 100%;
+    min-width: 0;
+    padding: 0;
+    font: inherit;
+    color: var(--bs-trace-color);
+    text-align: start;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    border-radius: var(--bs-trace-radius);
+    outline: 0;
+    transition: color 0.1s;
+    list-style: none; // native <summary>: no disclosure triangle
+
+    &:hover {
+      color: var(--foreground);
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    &:has(.trace-line-error),
+    &:has(.trace-line[data-status="error"]) {
+      color: var(--bs-trace-color-error);
+    }
+
+    // Native <summary> in WebKit: hide the disclosure triangle.
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    // RTL: the closed chevron points the way the line reads; it turns the other way to point down.
+    &:dir(rtl) > .collapsible-icon svg {
+      scale: -1 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .trace-collapsible-content {
+    min-width: 0;
+    margin-block: 0.5rem 0.25rem;
+    margin-inline-start: calc(0.5rem - 1px);
+    padding-inline: 1rem 0.25rem;
+    // Clip, but leave room for the focus ring of nested lines and links at the edges.
+    overflow: clip;
+    overflow-clip-margin: var(--bs-focus-ring-width);
+    line-height: 1.625;
+    color: var(--bs-trace-content-color);
+    overflow-wrap: break-word;
+    border-inline-start: var(--bs-border-width) solid var(--bs-trace-content-border);
+  }
+
+  // details/summary: show content only when open (collapse plugin toggles .show).
+  details.trace-collapsible:not([open]) > .trace-collapsible-content {
+    display: none;
+  }
+
+  details.trace-collapsible[open] > .trace-collapsible-trigger .collapsible-icon {
+    transform: rotate(var(--sb-collapsible-icon-rotate, 90deg));
+  }
+}

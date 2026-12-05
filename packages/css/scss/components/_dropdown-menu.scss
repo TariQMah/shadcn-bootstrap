@@ -1,0 +1,175 @@
+// Dropdown Menu: shadcn's popover menu on Bootstrap 6's .menu (Bootstrap's menu.js
+// opens it, positions it with Floating UI, and handles arrow keys, Home/End, Escape
+// and sub-menus). Context Menu and Menubar reuse everything here.
+//
+// Markup (plain Bootstrap 6 classes, plus a few shadcn parts):
+//   root           .dropdown-menu (display: contents; holds the toggle and the menu)
+//   trigger        [data-bs-toggle="menu"] (any button, e.g. .btn.btn-outline)
+//   content        .menu[role="menu"]
+//   label          .menu-header (+ .menu-item-inset)
+//   item           .menu-item[role="menuitem"] (+ .menu-item-inset, .theme-danger, :disabled / .disabled)
+//   shortcut       .menu-shortcut
+//   separator      hr.menu-divider
+//   checkbox item  .menu-item[role="menuitemcheckbox"][aria-checked] > .menu-item-indicator > svg
+//   radio item     .menu-item[role="menuitemradio"][aria-checked] > .menu-item-indicator > svg
+//   sub-menu       .submenu > .menu-item + .menu
+// Items must be direct children of .menu (or of .submenu): Bootstrap's keyboard
+// navigation only looks there, so groups are not wrapped in an element.
+// Tailwind's shadow-md and shadow-lg, as in shadcn's menus and sub-menus.
+$shadow-md: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
+$shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
+
+@layer custom {
+  // Radix's root renders no box; the wrapper only groups the toggle with its menu.
+  .dropdown-menu {
+    display: contents;
+  }
+
+  .menu {
+    --bs-menu-gap: 0;
+    --bs-menu-min-width: 8rem;
+    --bs-menu-padding-x: 0.25rem;
+    --bs-menu-padding-y: 0.25rem;
+    --bs-menu-font-size: 0.875rem;
+    --bs-menu-color: var(--popover-foreground);
+    --bs-menu-bg: var(--popover);
+    --bs-menu-border-color: var(--border);
+    --bs-menu-border-radius: var(--bs-radius-4);
+    --bs-menu-box-shadow: #{$shadow-md};
+    --bs-menu-divider-bg: var(--border);
+    --bs-menu-divider-margin-y: 0.25rem;
+    --bs-menu-divider-margin-x: -0.25rem;
+    --bs-menu-item-color: var(--popover-foreground);
+    --bs-menu-item-hover-color: var(--accent-foreground);
+    --bs-menu-item-hover-bg: var(--accent);
+    --bs-menu-item-active-color: var(--accent-foreground);
+    --bs-menu-item-active-bg: var(--accent);
+    --bs-menu-item-disabled-color: var(--popover-foreground);
+    --bs-menu-item-gap: 0.5rem;
+    --bs-menu-item-padding-x: 0.5rem;
+    --bs-menu-item-padding-y: 0.375rem;
+    --bs-menu-item-border-radius: var(--bs-radius-3);
+    --bs-menu-header-color: var(--popover-foreground);
+    --bs-menu-header-padding-x: 0.5rem;
+    --bs-menu-header-padding-y: 0.375rem;
+
+    line-height: 1.25rem;
+  }
+
+  // Angular's sub-menu hosts (<sb-dropdown-menu-sub>, <sb-context-menu-sub>, <sb-menubar-sub>)
+  // are custom elements, inline by default; Bootstrap only sets position on .submenu.
+  .submenu {
+    display: block;
+  }
+
+  // shadcn's SubContent sits one shadow step higher.
+  .submenu > .menu {
+    --bs-menu-box-shadow: #{$shadow-lg};
+  }
+
+  .menu-header {
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .menu-item {
+    position: relative;
+    cursor: default;
+    user-select: none;
+
+    // shadcn's [&_svg]: 16px, muted, never the click target.
+    svg {
+      flex-shrink: 0;
+      width: 1rem;
+      height: 1rem;
+      color: var(--muted-foreground);
+      pointer-events: none;
+    }
+
+    &.disabled,
+    &:disabled,
+    &[aria-disabled="true"] {
+      pointer-events: none;
+      opacity: 0.5;
+    }
+  }
+
+  // Inset: line the text up with items that carry an icon or indicator.
+  .menu-item-inset {
+    padding-inline-start: 2rem;
+  }
+
+  // Destructive (shadcn variant="destructive"): red text, red-tinted highlight.
+  .menu-item.theme-danger {
+    color: var(--destructive);
+
+    svg {
+      color: var(--destructive);
+    }
+
+    &:hover,
+    &:focus,
+    &:active,
+    &.active {
+      color: var(--destructive);
+      background-color: light-dark(
+        color-mix(in oklch, var(--destructive) 10%, transparent),
+        color-mix(in oklch, var(--destructive) 20%, transparent)
+      );
+    }
+  }
+
+  .menu-shortcut {
+    margin-inline-start: auto;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--muted-foreground);
+  }
+
+  // Checkbox and radio items: the indicator sits in the inset gutter.
+  .menu-item[role="menuitemcheckbox"],
+  .menu-item[role="menuitemradio"] {
+    padding-inline-start: 2rem;
+  }
+
+  .menu-item-indicator {
+    position: absolute;
+    inset-inline-start: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 0.875rem;
+    height: 0.875rem;
+    pointer-events: none;
+    visibility: hidden;
+
+    svg {
+      color: currentcolor;
+    }
+
+    [aria-checked="true"] > & {
+      visibility: visible;
+    }
+
+    [role="menuitemradio"] > & svg {
+      width: 0.5rem;
+      height: 0.5rem;
+      fill: currentcolor;
+    }
+  }
+
+  // Sub-menu trigger: Bootstrap draws the chevron with ::after; make it shadcn's
+  // muted 16px chevron. It already flips under dir="rtl".
+  .submenu > .menu-item::after {
+    width: 0.4rem;
+    height: 0.4rem;
+    margin-inline-end: 0.25rem;
+    border-color: var(--muted-foreground);
+    border-width: 0 1.5px 1.5px 0;
+  }
+
+  .submenu.show > .menu-item {
+    color: var(--accent-foreground);
+    background-color: var(--accent);
+  }
+}

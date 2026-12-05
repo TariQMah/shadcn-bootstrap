@@ -1,0 +1,16 @@
+// Direction: shadcn's DirectionProvider. Bootstrap 6 and every shadcn-bootstrap partial use
+// logical properties, so the dir attribute mirrors the CSS of everything inside:
+//
+//   <div class="direction" dir="rtl">…</div>
+//
+// Bootstrap's JS reads only document.documentElement.dir (isRTL()), so what it places or
+// handles by direction (menu and tooltip placement, carousel keys, drawer swipes) follows the
+// page, not this subtree. Set dir on <html> for a fully RTL page.
+//
+// This rule only keeps the provider's wrapper out of layout, like shadcn's provider, which
+// renders no element. `dir` still applies to everything inside.
+@layer custom {
+  .direction {
+    display: contents;
+  }
+}

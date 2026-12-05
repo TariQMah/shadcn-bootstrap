@@ -1,0 +1,79 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "breadcrumb",
+  "title": "Breadcrumb",
+  "description": "Displays the path to the current resource using a hierarchy of links.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      ".breadcrumb",
+      ".breadcrumb-item",
+      ".breadcrumb-link",
+      ".breadcrumb-divider",
+      ".breadcrumb-ellipsis",
+      ".visually-hidden",
+      ".menu",
+      ".menu-item"
+    ],
+    "js": true
+  },
+  "files": [
+    {
+      "path": "breadcrumb.css",
+      "type": "css"
+    },
+    {
+      "path": "breadcrumb.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/breadcrumb.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Breadcrumb.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/BreadcrumbEllipsis.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/BreadcrumbItem.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/BreadcrumbLink.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/BreadcrumbList.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/BreadcrumbPage.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/BreadcrumbSeparator.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/breadcrumb.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "dropdown-menu"
+  ],
+  "cssVars": [
+    "--foreground",
+    "--muted-foreground",
+    "--ring",
+    "--radius"
+  ]
+}

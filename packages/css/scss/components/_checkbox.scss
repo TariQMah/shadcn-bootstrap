@@ -13,10 +13,6 @@
     border-radius: 4px;
     box-shadow: $shadow-xs;
 
-    &::before {
-      background-color: var(--primary-foreground);
-    }
-
     &:focus-visible {
       border-color: var(--ring);
 
@@ -31,6 +27,10 @@
     &[aria-invalid="true"],
     &.is-invalid {
       border-color: var(--destructive);
+
+      &:focus-visible {
+        outline-color: color-mix(in oklch, var(--destructive) 20%, transparent);
+      }
     }
   }
 

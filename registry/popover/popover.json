@@ -1,0 +1,71 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "popover",
+  "title": "Popover",
+  "description": "Displays rich content in a floating panel, triggered by a button.",
+  "tier": 2,
+  "bootstrap": {
+    "classes": [
+      ".popover",
+      ".popover-header",
+      ".popover-title",
+      ".popover-description",
+      ".popover-body"
+    ],
+    "js": false
+  },
+  "files": [
+    {
+      "path": "popover.css",
+      "type": "css"
+    },
+    {
+      "path": "popover.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/popover.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Popover.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/PopoverContent.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/PopoverDescription.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/PopoverHeader.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/PopoverTitle.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/PopoverTrigger.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/popover.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": [
+    "--popover",
+    "--popover-foreground",
+    "--muted-foreground",
+    "--border",
+    "--radius"
+  ]
+}

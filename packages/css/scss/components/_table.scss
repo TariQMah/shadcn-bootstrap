@@ -1,0 +1,94 @@
+// Table: shadcn's table on Bootstrap 6's .table (content layer).
+//
+//   div.table-container          (horizontal scroll wrapper, rendered by <Table>)
+//     table.table
+//       caption                  (TableCaption, shown below)
+//       thead > tr > th          (TableHeader, TableRow, TableHead)
+//       tbody > tr > td          (TableBody, TableRow, TableCell)
+//       tfoot > tr > td          (TableFooter)
+//   Rows highlight on hover; tr[data-state="selected"] marks a selected row.
+//
+// Why not Bootstrap's .table-responsive: that class is a container-query context that
+// only scrolls below a breakpoint (and drives .table-stacked). shadcn's Table always
+// renders a relative wrapper that scrolls at every width, so .table-container mirrors
+// that. Wrap the Table in .table-responsive if you want .table-stacked.
+@layer custom {
+  .table-container {
+    position: relative;
+    display: block; // Angular's <sb-table> host is a custom element, inline by default
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .table {
+    --bs-table-cell-padding-y: 0.5rem;
+    --bs-table-cell-padding-x: 0.5rem;
+    --bs-table-cell-vertical-align: middle;
+    --bs-table-color: currentcolor;
+    --bs-table-bg: transparent;
+    --bs-table-border-color: var(--border);
+    --bs-table-hover-bg: color-mix(in oklch, var(--muted) 50%, transparent);
+    --bs-table-active-bg: var(--muted);
+
+    width: 100%;
+    margin-bottom: 0;
+    font-size: 0.875rem;
+    caption-side: bottom;
+
+    > :not(caption) > tr > * {
+      white-space: nowrap;
+      vertical-align: middle;
+      transition: box-shadow 0.15s ease-in-out;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+
+    > :not(caption) > tr > th {
+      height: 2.5rem;
+      padding-block: 0;
+      font-weight: 500;
+      color: var(--foreground);
+      text-align: start;
+    }
+
+    // Checkbox columns: no end padding, nudge the box onto the text baseline.
+    > :not(caption) > tr > :has(> .check, > [role="checkbox"]) {
+      padding-inline-end: 0;
+
+      > .check,
+      > [role="checkbox"] {
+        translate: 0 2px;
+      }
+    }
+
+    > :not(caption) > tr:hover > * {
+      --bs-table-bg-state: var(--bs-table-hover-bg);
+    }
+
+    > :not(caption) > tr[data-state="selected"] > * {
+      --bs-table-bg-state: var(--bs-table-active-bg);
+    }
+
+    > tfoot {
+      font-weight: 500;
+
+      > tr > * {
+        --bs-table-accent-bg: color-mix(in oklch, var(--muted) 50%, transparent);
+      }
+    }
+
+    // No rule under the table's last row (shadcn: last body row, or the footer).
+    > :is(tbody, tfoot):not(:has(~ tbody, ~ tfoot)) > tr:last-child > * {
+      border-block-end-width: 0;
+    }
+
+    > caption {
+      padding-block: 0;
+      margin-block-start: 1rem;
+      color: var(--muted-foreground);
+      text-align: center;
+    }
+  }
+}

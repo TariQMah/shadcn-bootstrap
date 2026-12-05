@@ -1,0 +1,113 @@
+<!-- example: Default -->
+<div class="tabs w-100" style="max-width: 400px">
+  <div class="nav tabs-list" role="tablist">
+    <button type="button" class="nav-link active" data-value="account" id="tabs-demo-account-tab" data-bs-toggle="tab" data-bs-target="#tabs-demo-account" role="tab" aria-controls="tabs-demo-account" aria-selected="true">Account</button>
+    <button type="button" class="nav-link" data-value="password" id="tabs-demo-password-tab" data-bs-toggle="tab" data-bs-target="#tabs-demo-password" role="tab" aria-controls="tabs-demo-password" aria-selected="false" tabindex="-1">Password</button>
+  </div>
+  <div class="tab-pane active" id="tabs-demo-account" data-value="account" role="tabpanel" aria-labelledby="tabs-demo-account-tab" tabindex="0">
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Account</h3>
+        <p class="card-description">Make changes to your account here. Click save when you're done.</p>
+      </div>
+      <div class="card-body d-grid gap-4">
+        <div class="d-grid gap-2">
+          <label class="form-label mb-0" for="tabs-demo-name">Name</label>
+          <input class="form-control" id="tabs-demo-name" type="text" value="Pedro Duarte">
+        </div>
+        <div class="d-grid gap-2">
+          <label class="form-label mb-0" for="tabs-demo-username">Username</label>
+          <input class="form-control" id="tabs-demo-username" type="text" value="@peduarte">
+        </div>
+      </div>
+      <div class="card-footer">
+        <button type="button" class="btn btn-solid theme-primary">Save changes</button>
+      </div>
+    </div>
+  </div>
+  <div class="tab-pane" id="tabs-demo-password" data-value="password" role="tabpanel" aria-labelledby="tabs-demo-password-tab" tabindex="0">
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Password</h3>
+        <p class="card-description">Change your password here. After saving, you'll be logged out.</p>
+      </div>
+      <div class="card-body d-grid gap-4">
+        <div class="d-grid gap-2">
+          <label class="form-label mb-0" for="tabs-demo-current">Current password</label>
+          <input class="form-control" id="tabs-demo-current" type="password">
+        </div>
+        <div class="d-grid gap-2">
+          <label class="form-label mb-0" for="tabs-demo-new">New password</label>
+          <input class="form-control" id="tabs-demo-new" type="password">
+        </div>
+      </div>
+      <div class="card-footer">
+        <button type="button" class="btn btn-solid theme-primary">Save password</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- example: Disabled -->
+<div class="tabs">
+  <div class="nav tabs-list" role="tablist">
+    <button type="button" class="nav-link active" data-value="home" id="tabs-disabled-home-tab" data-bs-toggle="tab" data-bs-target="#tabs-disabled-home" role="tab" aria-controls="tabs-disabled-home" aria-selected="true">Home</button>
+    <button type="button" class="nav-link" data-value="settings" id="tabs-disabled-settings-tab" data-bs-toggle="tab" data-bs-target="#tabs-disabled-settings" role="tab" aria-controls="tabs-disabled-settings" aria-selected="false" tabindex="-1" disabled>Settings</button>
+  </div>
+  <div class="tab-pane active" id="tabs-disabled-home" data-value="home" role="tabpanel" aria-labelledby="tabs-disabled-home-tab" tabindex="0">
+    <p class="fg-3 fs-sm mb-0">Your home page.</p>
+  </div>
+  <div class="tab-pane" id="tabs-disabled-settings" data-value="settings" role="tabpanel" aria-labelledby="tabs-disabled-settings-tab" tabindex="0">
+    <p class="fg-3 fs-sm mb-0">Your settings.</p>
+  </div>
+</div>
+
+<!-- example: With icons -->
+<div class="tabs">
+  <div class="nav tabs-list" role="tablist">
+    <button type="button" class="nav-link active" data-value="preview" id="tabs-icons-preview-tab" data-bs-toggle="tab" data-bs-target="#tabs-icons-preview" role="tab" aria-controls="tabs-icons-preview" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M10 4v4"/><path d="M2 8h20"/><path d="M6 4v4"/></svg>Preview</button>
+    <button type="button" class="nav-link" data-value="code" id="tabs-icons-code-tab" data-bs-toggle="tab" data-bs-target="#tabs-icons-code" role="tab" aria-controls="tabs-icons-code" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>Code</button>
+  </div>
+  <div class="tab-pane active" id="tabs-icons-preview" data-value="preview" role="tabpanel" aria-labelledby="tabs-icons-preview-tab" tabindex="0">
+    <p class="fg-3 fs-sm mb-0">A preview of the component.</p>
+  </div>
+  <div class="tab-pane" id="tabs-icons-code" data-value="code" role="tabpanel" aria-labelledby="tabs-icons-code-tab" tabindex="0">
+    <p class="fg-3 fs-sm mb-0">The component's source code.</p>
+  </div>
+</div>
+
+<!-- example: Line -->
+<div class="tabs">
+  <div class="nav tabs-list tabs-list-line" role="tablist">
+    <button type="button" class="nav-link active" data-value="overview" id="tabs-line-overview-tab" data-bs-toggle="tab" data-bs-target="#tabs-line-overview" role="tab" aria-controls="tabs-line-overview" aria-selected="true">Overview</button>
+    <button type="button" class="nav-link" data-value="analytics" id="tabs-line-analytics-tab" data-bs-toggle="tab" data-bs-target="#tabs-line-analytics" role="tab" aria-controls="tabs-line-analytics" aria-selected="false" tabindex="-1">Analytics</button>
+    <button type="button" class="nav-link" data-value="reports" id="tabs-line-reports-tab" data-bs-toggle="tab" data-bs-target="#tabs-line-reports" role="tab" aria-controls="tabs-line-reports" aria-selected="false" tabindex="-1">Reports</button>
+  </div>
+  <div class="tab-pane active" id="tabs-line-overview" data-value="overview" role="tabpanel" aria-labelledby="tabs-line-overview-tab" tabindex="0">
+    <p class="fg-3 fs-sm mb-0">Your team's activity at a glance.</p>
+  </div>
+  <div class="tab-pane" id="tabs-line-analytics" data-value="analytics" role="tabpanel" aria-labelledby="tabs-line-analytics-tab" tabindex="0">
+    <p class="fg-3 fs-sm mb-0">Traffic and conversion for the last 30 days.</p>
+  </div>
+  <div class="tab-pane" id="tabs-line-reports" data-value="reports" role="tabpanel" aria-labelledby="tabs-line-reports-tab" tabindex="0">
+    <p class="fg-3 fs-sm mb-0">Download monthly and quarterly reports.</p>
+  </div>
+</div>
+
+<!-- example: Vertical -->
+<div class="tabs tabs-vertical w-100" style="max-width: 400px">
+  <div class="nav tabs-list" role="tablist" aria-orientation="vertical">
+    <button type="button" class="nav-link active" data-value="account" id="tabs-vertical-account-tab" data-bs-toggle="tab" data-bs-target="#tabs-vertical-account" role="tab" aria-controls="tabs-vertical-account" aria-selected="true">Account</button>
+    <button type="button" class="nav-link" data-value="password" id="tabs-vertical-password-tab" data-bs-toggle="tab" data-bs-target="#tabs-vertical-password" role="tab" aria-controls="tabs-vertical-password" aria-selected="false" tabindex="-1">Password</button>
+    <button type="button" class="nav-link" data-value="notifications" id="tabs-vertical-notifications-tab" data-bs-toggle="tab" data-bs-target="#tabs-vertical-notifications" role="tab" aria-controls="tabs-vertical-notifications" aria-selected="false" tabindex="-1">Notifications</button>
+  </div>
+  <div class="tab-pane active" id="tabs-vertical-account" data-value="account" role="tabpanel" aria-labelledby="tabs-vertical-account-tab" tabindex="0">
+    <p class="fg-3 fs-sm mb-0">Update your name, email and avatar.</p>
+  </div>
+  <div class="tab-pane" id="tabs-vertical-password" data-value="password" role="tabpanel" aria-labelledby="tabs-vertical-password-tab" tabindex="0">
+    <p class="fg-3 fs-sm mb-0">Change your password and enable two-factor authentication.</p>
+  </div>
+  <div class="tab-pane" id="tabs-vertical-notifications" data-value="notifications" role="tabpanel" aria-labelledby="tabs-vertical-notifications-tab" tabindex="0">
+    <p class="fg-3 fs-sm mb-0">Choose what we email you about.</p>
+  </div>
+</div>

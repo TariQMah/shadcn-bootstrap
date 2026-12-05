@@ -1,0 +1,161 @@
+// Hover Card: shadcn's HoverCard as a .popover card that opens on hover or keyboard focus.
+//
+// Markup (CSS only, no JavaScript):
+//   <div class="hover-card">                                            HoverCard
+//     <a class="btn btn-link hover-card-trigger" href="#">@nextjs</a>   HoverCardTrigger
+//     <div class="popover hover-card-content">…</div>                   HoverCardContent
+//   </div>
+//   data-side="top|right|bottom|left" (default bottom), data-align="start|center|end" (default
+//   center) on .hover-card-content. Right and left follow the reading direction.
+//   --sb-hover-card-open-delay (700ms), --sb-hover-card-close-delay (300ms) and
+//   --sb-hover-card-offset (4px) on .hover-card: shadcn's openDelay, closeDelay and sideOffset.
+//
+// The card lives inside .hover-card, so moving the pointer onto it keeps it open. It is
+// positioned against the trigger and does not flip at the viewport edge; choose data-side.
+@layer custom {
+  .hover-card {
+    --sb-hover-card-open-delay: 700ms;
+    --sb-hover-card-close-delay: 300ms;
+    --sb-hover-card-offset: 4px;
+
+    position: relative;
+    display: inline-block;
+  }
+
+  .hover-card > .hover-card-content {
+    position: absolute;
+    inset-block-start: 100%;
+    left: 50%; // with translate, centers in either direction
+    width: 16rem;
+    padding: 1rem;
+    margin-block-start: var(--sb-hover-card-offset);
+    // Closed cards leave layout (display: none), so they never widen the page near an edge.
+    display: none;
+    visibility: hidden;
+    opacity: 0;
+    translate: -50% 0;
+    scale: 0.95;
+    transform-origin: top center;
+
+    // Bridges the gap to the trigger so the pointer can cross it.
+    &::before {
+      position: absolute;
+      inset-block-end: 100%;
+      inset-inline: 0;
+      height: var(--sb-hover-card-offset);
+      content: "";
+    }
+
+    &[data-align="start"] {
+      left: auto;
+      inset-inline-start: 0;
+      translate: none;
+    }
+
+    &[data-align="end"] {
+      left: auto;
+      inset-inline-end: 0;
+      translate: none;
+    }
+
+    &[data-side="top"] {
+      inset-block: auto 100%;
+      margin-block: 0 var(--sb-hover-card-offset);
+      transform-origin: bottom center;
+
+      &::before {
+        inset-block: 100% auto;
+      }
+    }
+
+    &:is([data-side="right"], [data-side="left"]) {
+      inset-block-start: 50%;
+      left: auto;
+      margin-block: 0;
+      translate: 0 -50%;
+      transform-origin: center;
+
+      &::before {
+        inset-block: 0;
+        width: var(--sb-hover-card-offset);
+        height: auto;
+      }
+
+      &[data-align="start"] {
+        inset-block-start: 0;
+        translate: none;
+      }
+
+      &[data-align="end"] {
+        inset-block: auto 0;
+        translate: none;
+      }
+    }
+
+    &[data-side="right"] {
+      inset-inline: 100% auto;
+      margin-inline-start: var(--sb-hover-card-offset);
+
+      &::before {
+        inset-inline: auto 100%;
+      }
+    }
+
+    &[data-side="left"] {
+      inset-inline: auto 100%;
+      margin-inline-end: var(--sb-hover-card-offset);
+
+      &::before {
+        inset-inline: 100% auto;
+      }
+    }
+  }
+
+  .hover-card:is(:hover, :focus-within) > .hover-card-content {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+    scale: 1;
+
+    // Fade in from here once the card is displayed.
+    @starting-style {
+      opacity: 0;
+      scale: 0.95;
+    }
+  }
+
+  // display switches discretely: shown after openDelay, removed after closeDelay + the fade.
+  @media (prefers-reduced-motion: no-preference) {
+    .hover-card > .hover-card-content {
+      transition:
+        opacity 0.15s ease-out var(--sb-hover-card-close-delay),
+        scale 0.15s ease-out var(--sb-hover-card-close-delay),
+        visibility 0s linear calc(var(--sb-hover-card-close-delay) + 0.15s),
+        display 0s linear calc(var(--sb-hover-card-close-delay) + 0.15s) allow-discrete;
+    }
+
+    // The fade starts when the card appears, so it carries no delay of its own.
+    .hover-card:is(:hover, :focus-within) > .hover-card-content {
+      transition:
+        opacity 0.15s ease-out,
+        scale 0.15s ease-out,
+        visibility 0s linear var(--sb-hover-card-open-delay),
+        display 0s linear var(--sb-hover-card-open-delay) allow-discrete;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    // Keep the delays, drop the motion.
+    .hover-card > .hover-card-content {
+      transition:
+        visibility 0s linear var(--sb-hover-card-close-delay),
+        display 0s linear var(--sb-hover-card-close-delay) allow-discrete;
+    }
+
+    .hover-card:is(:hover, :focus-within) > .hover-card-content {
+      transition:
+        visibility 0s linear var(--sb-hover-card-open-delay),
+        display 0s linear var(--sb-hover-card-open-delay) allow-discrete;
+    }
+  }
+}

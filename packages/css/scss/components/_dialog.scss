@@ -1,0 +1,124 @@
+// Dialog: shadcn's Dialog on Bootstrap 6's native <dialog class="dialog">.
+//
+//   button[data-bs-toggle="dialog"][data-bs-target="#id"]      DialogTrigger
+//   dialog.dialog#id                                            DialogContent
+//     .dialog-header > .dialog-title, .dialog-description       DialogHeader / Title / Description
+//     …content…
+//     .dialog-footer                                            DialogFooter
+//     button.btn-close[data-bs-dismiss="dialog"]                close X (last, so focus starts on the content)
+//
+// Bootstrap's JS does the rest: showModal() (top layer, inert page, focus moves in),
+// Escape, backdrop click, focus return to the trigger, and page scroll lock.
+// shadcn's `sm` (640px) is Bootstrap's `sm` (576px) here, so `sm:` utilities line up.
+@use "../mixins" as *;
+
+// shadcn's `shadow-lg`.
+$shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
+
+// lucide `x`, drawn through Bootstrap's .btn-close mask.
+$close-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M18 6 6 18'/%3e%3cpath d='m6 6 12 12'/%3e%3c/svg%3e");
+
+@layer custom {
+  .dialog {
+    --bs-dialog-padding: 0;
+    --bs-dialog-color: var(--foreground);
+    --bs-dialog-bg: var(--background);
+    --bs-dialog-border-color: var(--border);
+    --bs-dialog-box-shadow: #{$shadow-lg};
+    --bs-dialog-transition-duration: 0.2s;
+    --bs-dialog-backdrop-bg: rgb(0 0 0 / 50%);
+    --bs-dialog-backdrop-blur: 0;
+    --bs-dialog-header-padding: 0;
+    --bs-dialog-header-border-width: 0;
+    --bs-dialog-footer-padding: 0;
+    --bs-dialog-footer-border-width: 0;
+    --bs-dialog-footer-gap: 0.5rem;
+
+    gap: 1rem;
+    padding: 1.5rem;
+
+    // Leave Bootstrap's size and fullscreen modifiers alone (.dialog-2xl is Alpha 2).
+    &:not(.dialog-sm, .dialog-lg, .dialog-xl, .dialog-2xl, [class*="dialog-fullscreen"]) {
+      --bs-dialog-width: 32rem;
+    }
+
+    &:not([class*="dialog-fullscreen"]) {
+      --bs-dialog-margin: 1rem;
+      --bs-dialog-border-radius: var(--bs-radius-6);
+    }
+
+    // shadcn zooms in from 95% as it fades. Bootstrap's slide variants keep their own transform.
+    &:not(.dialog-instant, .dialog-slide-up, .dialog-slide-down) {
+      transform: scale(0.95);
+    }
+
+    &[open]:not(.hiding) {
+      transform: none;
+      // Entry doesn't transition visibility: it must be visible the moment showModal()
+      // runs, or the browser can't move focus into the dialog. The exit keeps Bootstrap's
+      // visibility transition.
+      transition-property: opacity, transform;
+    }
+
+    // Static backdrop "bounce" (AlertDialog), restated so it outranks the open state above.
+    &[open].dialog-static:not(.hiding) {
+      transform: scale(1.02);
+    }
+
+    // Close X, top end.
+    > .btn-close {
+      --bs-btn-close-size: 1rem;
+      --bs-btn-close-icon: #{$close-icon};
+      --bs-btn-close-opacity: 0.7;
+      --bs-btn-close-hover-opacity: 1;
+      --bs-btn-close-focus-opacity: 1;
+
+      position: absolute;
+      inset-block-start: 1rem;
+      inset-inline-end: 1rem;
+      border-radius: 0.125rem;
+
+      &:focus-visible {
+        @include focus-ring(2px);
+      }
+    }
+  }
+
+  .dialog-header {
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .dialog-title {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .dialog-description {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+  }
+
+  .dialog-footer {
+    flex-flow: column-reverse nowrap;
+    align-items: stretch;
+  }
+
+  @media (width >= 576px) {
+    .dialog-header {
+      text-align: start;
+    }
+
+    .dialog-footer {
+      flex-direction: row;
+      align-items: center;
+      justify-content: flex-end;
+    }
+  }
+}

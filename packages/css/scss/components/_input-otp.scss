@@ -1,0 +1,142 @@
+// Input OTP: shadcn's input-otp on Bootstrap 6's .otp. One real <input> backs the control, so
+// forms, password managers and SMS autofill (autocomplete="one-time-code") work as usual; Bootstrap's
+// OtpInput plugin draws the slots over it.
+//
+//   <div class="otp" data-bs-otp data-bs-groups="[3,3]">
+//     <input type="text" class="otp-input" maxlength="6" autocomplete="one-time-code" aria-label="One-time code">
+//   </div>
+//
+// The plugin renders .otp-slots > .otp-slot (+ .otp-separator between data-bs-groups).
+// Characters: data-bs-type="numeric" (default) | "alphanumeric" | "alpha".
+// Slots are joined within each group, like shadcn's InputOTPGroup; the separator is a minus icon.
+// Sizes: .otp-sm, .otp-lg. Invalid: aria-invalid="true" on the input (or .is-invalid on .otp).
+// Disabled: disabled on the input.
+@use "../mixins" as *;
+
+$minus-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpath d='M5 12h14'/%3e%3c/svg%3e");
+
+@layer custom {
+  .otp {
+    --bs-otp-size: 2.25rem;
+    --bs-otp-font-size: 0.875rem;
+    --bs-otp-gap: 0.5rem;
+    --bs-otp-slot-fg: var(--foreground);
+    --bs-otp-slot-bg: light-dark(transparent, color-mix(in oklch, var(--input) 30%, transparent));
+    --bs-otp-slot-border-color: var(--input);
+    --bs-otp-slot-border-radius: var(--bs-radius-5);
+
+    align-items: center;
+    width: fit-content;
+
+    &:has(.otp-input:disabled) {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+
+  .otp-sm {
+    --bs-otp-size: 2rem;
+    --bs-otp-font-size: 0.875rem;
+  }
+
+  .otp-lg {
+    // 3rem slots, shrinking on phones so six of them fit in a card.
+    --bs-otp-size: clamp(2.25rem, 11vw, 3rem);
+    --bs-otp-font-size: 1.25rem;
+  }
+
+  // Before the plugin runs (or without JavaScript) the input is a plain text field.
+  .otp:not(.otp-rendered) > .otp-input {
+    height: var(--bs-otp-size);
+    padding-inline: 0.75rem;
+    font-size: var(--bs-otp-font-size);
+    color: var(--bs-otp-slot-fg);
+    letter-spacing: 0.5em;
+    background-color: var(--bs-otp-slot-bg);
+    border: 1px solid var(--bs-otp-slot-border-color);
+    border-radius: var(--bs-otp-slot-border-radius);
+    box-shadow: $shadow-xs;
+  }
+
+  .otp-input:disabled {
+    cursor: not-allowed;
+  }
+
+  // Groups of joined slots: no gap; the separator spaces the groups.
+  .otp-slots {
+    gap: 0;
+    align-items: center;
+  }
+
+  .otp-slot {
+    position: relative;
+    height: var(--bs-otp-size);
+    margin-inline-start: calc(var(--bs-otp-slot-border-width) * -1);
+    font-weight: 400;
+    border-radius: 0;
+    box-shadow: $shadow-xs;
+
+    &:first-child,
+    .otp-separator + & {
+      margin-inline-start: 0;
+      border-start-start-radius: var(--bs-otp-slot-border-radius);
+      border-end-start-radius: var(--bs-otp-slot-border-radius);
+    }
+
+    &:last-child,
+    &:has(+ .otp-separator) {
+      border-start-end-radius: var(--bs-otp-slot-border-radius);
+      border-end-end-radius: var(--bs-otp-slot-border-radius);
+    }
+  }
+
+  // The slot at the caret: ring color border and shadcn's 3px ring.
+  .otp-slot-active {
+    z-index: 1;
+    border-color: var(--ring);
+
+    @include focus-ring;
+
+    &:not(.otp-slot-filled)::after {
+      width: 1px;
+      height: 1rem;
+      background-color: var(--foreground);
+
+      // Bootstrap blinks the caret; hold it steady for reduced motion.
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
+    }
+  }
+
+  // Bootstrap greys disabled slots; shadcn fades the whole control instead (above).
+  .otp-input:disabled ~ .otp-slots .otp-slot {
+    background-color: var(--bs-otp-slot-bg);
+  }
+
+  .otp:is(.is-invalid, :has(> .otp-input[aria-invalid="true"])) {
+    .otp-slot {
+      --bs-otp-slot-border-color: var(--destructive);
+    }
+
+    .otp-slot-active {
+      border-color: var(--destructive);
+      outline-color: var(--bs-danger-focus-ring);
+    }
+  }
+
+  // shadcn's InputOTPSeparator: a minus icon.
+  .otp-separator {
+    padding-inline: var(--bs-otp-gap);
+    font-size: 0;
+    color: var(--foreground);
+
+    &::before {
+      width: 1rem;
+      height: 1rem;
+      content: "";
+      background-color: currentcolor;
+      mask: $minus-icon center / contain no-repeat;
+    }
+  }
+}

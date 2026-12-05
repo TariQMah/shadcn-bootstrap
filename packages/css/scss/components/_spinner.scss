@@ -1,0 +1,16 @@
+// Spinner: shadcn's spinning lucide loader-circle icon.
+//
+//   svg.spinner.spinner-rotate[role=status][aria-label=Loading]
+//
+// .spinner-rotate is Bootstrap 6's generic "rotate a custom spinner" class; .spinner
+// sizes the icon (shadcn's size-4). Change the size with width/height and the color
+// with a text color (.fg-*), since it strokes in currentcolor. Inside .btn and .badge
+// their own icon sizing applies.
+@layer custom {
+  .spinner {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    vertical-align: middle;
+  }
+}

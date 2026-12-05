@@ -1,0 +1,154 @@
+// Drawer: shadcn's (Vaul) Drawer on Bootstrap 6's native <dialog class="drawer">.
+//
+//   button[data-bs-toggle="drawer"][data-bs-target="#id"]       DrawerTrigger
+//   dialog.drawer.drawer-bottom#id                               DrawerContent (direction="bottom")
+//     .drawer-handle                                             drag handle (bottom only)
+//     .drawer-header > .drawer-title, .drawer-description         DrawerHeader / Title / Description
+//     .drawer-footer                                             DrawerFooter
+//   Other directions: .drawer-top, .drawer-start (left), .drawer-end (right).
+//
+// Bootstrap's JS opens it with showModal() (focus moves in, page inert), closes it on Escape,
+// a backdrop click, [data-bs-dismiss="drawer"] or a swipe towards its edge, and returns focus.
+//
+// This partial sets properties, not tokens: Bootstrap 6 alpha.1 emitted the --bs-drawer-* tokens
+// outside any cascade layer, where they beat @layer custom. Alpha 2 moved them into
+// @layer components, so token overrides would work now; the properties still do.
+@layer custom {
+  // Entry doesn't transition visibility: it must be visible the moment showModal() runs,
+  // or the browser can't move focus into the drawer (Bootstrap 6 alpha.1 leaves focus on
+  // <body>). The exit keeps Bootstrap's visibility transition. Also covers the responsive
+  // drawers (.md:drawer …, e.g. the Sidebar on phones).
+  :is(.drawer, [class*=":drawer"])[open]:not(.hiding) {
+    transition-property: transform;
+  }
+
+  // Bootstrap mirrors the closed start/end transforms only under :root:dir(rtl), so in a
+  // dir="rtl" subtree (DirectionProvider) they'd slide in across the screen. :dir() follows the
+  // nearest dir. Above their breakpoint the responsive drawers keep Bootstrap's !important none.
+  :is(.drawer, [class*=":drawer"]):not(.drawer-instant, [open]):dir(rtl) {
+    &.drawer-start {
+      transform: translateX(calc(100% + var(--bs-drawer-inset)));
+    }
+
+    &.drawer-end {
+      transform: translateX(calc(-100% - var(--bs-drawer-inset)));
+    }
+  }
+
+  .drawer {
+    max-width: none;
+    max-height: none;
+    color: var(--foreground);
+    background-color: var(--background);
+    border: 0 solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+
+    &::backdrop {
+      background-color: rgb(0 0 0 / 50%);
+      backdrop-filter: none;
+    }
+
+    // Edge to edge, like Vaul.
+    &.drawer-bottom {
+      inset: auto 0 0;
+      height: auto;
+      max-height: 80vh;
+      border-block-start-width: 1px;
+      border-start-start-radius: var(--bs-radius-6);
+      border-start-end-radius: var(--bs-radius-6);
+    }
+
+    &.drawer-top {
+      inset: 0 0 auto;
+      height: auto;
+      max-height: 80vh;
+      border-block-end-width: 1px;
+      border-end-start-radius: var(--bs-radius-6);
+      border-end-end-radius: var(--bs-radius-6);
+    }
+
+    &.drawer-start,
+    &.drawer-end {
+      inset-block: 0;
+      width: 75%;
+      max-width: 24rem;
+      height: auto;
+    }
+
+    &.drawer-start {
+      inset-inline-start: 0;
+      border-inline-end-width: 1px;
+    }
+
+    &.drawer-end {
+      inset-inline-end: 0;
+      border-inline-start-width: 1px;
+    }
+  }
+
+  // Backdrop fades in (the rule above would otherwise also win in the starting style).
+  @starting-style {
+    .drawer::backdrop {
+      background-color: transparent;
+    }
+  }
+
+  // Vaul's grab handle; shown on bottom drawers only.
+  .drawer-handle {
+    display: none;
+    flex-shrink: 0;
+    width: 100px;
+    height: 0.5rem;
+    margin: 1rem auto 0;
+    background-color: var(--muted);
+    border-radius: 999px;
+
+    .drawer-bottom > & {
+      display: block;
+    }
+  }
+
+  .drawer-header {
+    flex-direction: column;
+    gap: 0.125rem;
+    align-items: stretch;
+    padding: 1rem;
+  }
+
+  :is(.drawer-top, .drawer-bottom) .drawer-header {
+    text-align: center;
+  }
+
+  .drawer-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--foreground);
+  }
+
+  .drawer-description {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+  }
+
+  .drawer-footer {
+    flex-flow: column nowrap;
+    gap: 0.5rem;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 1rem;
+    margin-block-start: auto;
+    border-block-start: 0;
+  }
+
+  @media (width >= 768px) {
+    .drawer .drawer-header {
+      gap: 0.375rem;
+      text-align: start;
+    }
+  }
+}

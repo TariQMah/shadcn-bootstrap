@@ -1,0 +1,185 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "sidebar",
+  "title": "Sidebar",
+  "description": "A composable, themeable and customizable sidebar component.",
+  "tier": 2,
+  "bootstrap": {
+    "classes": [
+      ".md:drawer",
+      ".drawer-start",
+      ".drawer-end",
+      ".btn",
+      ".btn-text",
+      ".btn-icon",
+      ".btn-sm",
+      ".form-control",
+      ".tooltip",
+      ".sidebar-wrapper",
+      ".sidebar",
+      ".sidebar-inner",
+      ".sidebar-rail",
+      ".sidebar-inset",
+      ".sidebar-trigger",
+      ".sidebar-trigger-mobile",
+      ".sidebar-trigger-desktop",
+      ".sidebar-header",
+      ".sidebar-footer",
+      ".sidebar-content",
+      ".sidebar-separator",
+      ".sidebar-input",
+      ".sidebar-group",
+      ".sidebar-group-label",
+      ".sidebar-group-action",
+      ".sidebar-group-content",
+      ".sidebar-menu",
+      ".sidebar-menu-item",
+      ".sidebar-menu-button",
+      ".sidebar-menu-button-sm",
+      ".sidebar-menu-button-lg",
+      ".sidebar-menu-button-outline",
+      ".sidebar-menu-action",
+      ".sidebar-menu-action-hover",
+      ".sidebar-menu-badge",
+      ".sidebar-menu-sub",
+      ".sidebar-menu-sub-item",
+      ".sidebar-menu-sub-button",
+      ".sidebar-menu-sub-button-sm",
+      ".sidebar-menu-skeleton",
+      ".sidebar-menu-skeleton-icon",
+      ".sidebar-menu-skeleton-text",
+      ".sidebar-tooltip"
+    ],
+    "js": true
+  },
+  "files": [
+    {
+      "path": "sidebar.css",
+      "type": "css"
+    },
+    {
+      "path": "sidebar.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/sidebar.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Sidebar.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SidebarContent.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SidebarFooter.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SidebarGroup.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SidebarGroupAction.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SidebarGroupContent.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SidebarGroupLabel.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SidebarHeader.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SidebarInput.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SidebarInset.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SidebarMenu.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SidebarMenuAction.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SidebarMenuBadge.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SidebarMenuButton.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SidebarMenuItem.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SidebarMenuSkeleton.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SidebarMenuSub.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SidebarMenuSubButton.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SidebarMenuSubItem.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SidebarProvider.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SidebarRail.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SidebarSeparator.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SidebarTrigger.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/sidebar.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "button",
+    "input",
+    "tooltip"
+  ],
+  "cssVars": [
+    "--sidebar",
+    "--sidebar-foreground",
+    "--sidebar-primary",
+    "--sidebar-primary-foreground",
+    "--sidebar-accent",
+    "--sidebar-accent-foreground",
+    "--sidebar-border",
+    "--sidebar-ring",
+    "--background"
+  ]
+}

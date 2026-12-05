@@ -1,0 +1,27 @@
+// Collapsible: shadcn's collapsible on Bootstrap 6's .collapse plugin (no new look of its own).
+//
+//   <div class="collapsible">
+//     <button type="button" class="btn btn-text btn-icon btn-sm" data-bs-toggle="collapse"
+//             data-bs-target="#details" aria-expanded="false" aria-controls="details">…</button>
+//     <div class="collapse" id="details">…</div>              open by default: .collapse.show
+//   </div>
+//
+// Bootstrap's JS toggles .show and aria-expanded; the browser animates the height.
+// .collapse is unlayered in Bootstrap 6, so display utilities on it (d-flex, d-grid) only apply
+// while it is shown.
+//
+// Trigger icons: .collapsible-icon turns when its trigger is expanded (180deg, like a chevron-down);
+// set --sb-collapsible-icon-rotate (e.g. 90deg for a chevron-right) to change the angle.
+@layer custom {
+  .collapsible-icon {
+    transition: transform 0.2s ease-in-out;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+
+    [aria-expanded="true"] > & {
+      transform: rotate(var(--sb-collapsible-icon-rotate, 180deg));
+    }
+  }
+}

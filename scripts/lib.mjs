@@ -24,6 +24,15 @@ export function compileScss(source, { sourceMap = false } = {}) {
   });
 }
 
+/**
+ * Sass starts its output with @charset when the CSS has non-ASCII characters. The rule only counts
+ * as the very first thing in a file, so move it above the banner (and the tokens, in the bundle).
+ */
+export function hoistCharset(css) {
+  const charset = '@charset "UTF-8";';
+  return css.includes(charset) ? `${charset}\n${css.replaceAll(`${charset}\n`, "").replaceAll(charset, "")}` : css;
+}
+
 /** Write file, creating folders. */
 export async function write(file, contents) {
   await mkdir(dirname(file), { recursive: true });
@@ -32,7 +41,7 @@ export async function write(file, contents) {
 
 /** Autoprefix + write `name.css` (+ .map), then minify to `name.min.css` (+ .map). */
 export async function emitCss(file, css) {
-  const prefixed = await postcss([autoprefixer]).process(css, { from: undefined, to: file, map: { inline: false, annotation: true } });
+  const prefixed = await postcss([autoprefixer]).process(hoistCharset(css), { from: undefined, to: file, map: { inline: false, annotation: true } });
   await write(file, prefixed.css);
   await write(`${file}.map`, prefixed.map.toString());
   const minFile = file.replace(/\.css$/, ".min.css");

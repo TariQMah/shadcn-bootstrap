@@ -1,0 +1,110 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "code-block",
+  "title": "Code Block",
+  "description": "Displays code, terminal output and diffs with an optional header, line numbers and a copy button.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      ".code-block",
+      ".code-block-destructive",
+      ".code-block-sm",
+      ".code-block-header",
+      ".code-block-title",
+      ".code-block-actions",
+      ".code-block-content",
+      ".code-block-numbered",
+      ".code-block-wrap",
+      ".code-block-wrap-toggle",
+      ".code-block-code",
+      ".code-block-line",
+      ".code-block-line-highlighted",
+      ".code-block-line-added",
+      ".code-block-line-removed",
+      ".code-block-footer",
+      ".btn",
+      ".btn-text",
+      ".btn-icon",
+      ".btn-xs"
+    ],
+    "js": true
+  },
+  "files": [
+    {
+      "path": "code-block.css",
+      "type": "css"
+    },
+    {
+      "path": "code-block.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/code-block.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/CodeBlock.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/CodeBlockActions.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/CodeBlockContent.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/CodeBlockCopyButton.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/CodeBlockFooter.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/CodeBlockHeader.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/CodeBlockLine.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/CodeBlockTitle.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/code-block.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "cssVars": [
+    "--foreground",
+    "--background",
+    "--muted",
+    "--muted-foreground",
+    "--destructive",
+    "--border",
+    "--input",
+    "--ring",
+    "--radius"
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "classes": "code-block"
+    },
+    {
+      "name": "destructive",
+      "classes": "code-block code-block-destructive"
+    }
+  ]
+}

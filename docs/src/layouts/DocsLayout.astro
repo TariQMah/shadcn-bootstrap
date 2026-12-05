@@ -4,6 +4,7 @@
 import Base from "./Base.astro";
 import Sidebar from "../components/Sidebar.astro";
 import Toc from "../components/Toc.astro";
+import { CLI_VERSION, VERSION } from "../lib/build-info";
 
 interface Props {
   frontmatter?: { title: string; description?: string; eyebrow?: string };
@@ -14,7 +15,11 @@ interface Props {
 }
 const p = Astro.props;
 const title = p.frontmatter?.title ?? p.title ?? "";
-const description = p.frontmatter?.description ?? p.description;
+// MDX frontmatter is static YAML: {VERSION} and {CLI_VERSION} in it are filled in here, so
+// descriptions never hard-code a version (see AGENTS.md, Docs).
+const description = (p.frontmatter?.description ?? p.description)
+  ?.replaceAll("{VERSION}", VERSION)
+  .replaceAll("{CLI_VERSION}", CLI_VERSION);
 const eyebrow = p.frontmatter?.eyebrow ?? p.eyebrow ?? "Docs";
 const headings = p.headings ?? [];
 ---

@@ -1,0 +1,40 @@
+<!-- example: Default -->
+<div class="hover-card">
+  <a class="btn btn-link hover-card-trigger" href="https://nextjs.org">@nextjs</a>
+  <div class="popover hover-card-content" style="width: 20rem">
+    <div class="d-flex justify-content-between gap-4">
+      <img class="rounded-circle flex-shrink-0" src="https://github.com/vercel.png" alt="Vercel" width="40" height="40">
+      <div class="d-grid gap-1">
+        <h4 class="fs-sm fw-semibold mb-0">@nextjs</h4>
+        <p class="mb-0">The React Framework, created and maintained by @vercel.</p>
+        <div class="fs-xs fg-3">Joined December 2021</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- example: Sides -->
+<div class="d-flex flex-wrap gap-2">
+  <div class="hover-card">
+    <button type="button" class="btn btn-outline hover-card-trigger">Left</button>
+    <div class="popover hover-card-content" data-side="left">The React Framework, created and maintained by @vercel.</div>
+  </div>
+  <div class="hover-card">
+    <button type="button" class="btn btn-outline hover-card-trigger">Top</button>
+    <div class="popover hover-card-content" data-side="top">The React Framework, created and maintained by @vercel.</div>
+  </div>
+  <div class="hover-card">
+    <button type="button" class="btn btn-outline hover-card-trigger">Bottom</button>
+    <div class="popover hover-card-content">The React Framework, created and maintained by @vercel.</div>
+  </div>
+  <div class="hover-card">
+    <button type="button" class="btn btn-outline hover-card-trigger">Right</button>
+    <div class="popover hover-card-content" data-side="right">The React Framework, created and maintained by @vercel.</div>
+  </div>
+</div>
+
+<!-- example: Trigger delays -->
+<div class="hover-card" style="--sb-hover-card-open-delay: 100ms; --sb-hover-card-close-delay: 200ms">
+  <a class="btn btn-link hover-card-trigger" href="https://nextjs.org">Hover</a>
+  <div class="popover hover-card-content" data-align="start">Opens after 100ms and closes 200ms after the pointer leaves.</div>
+</div>

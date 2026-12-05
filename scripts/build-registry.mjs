@@ -4,7 +4,7 @@ import { readFile, readdir, rm, access } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
 import Ajv2020 from "ajv/dist/2020.js";
-import { root, scssDir, dist, compileScss, write, banner, pkg } from "./lib.mjs";
+import { root, scssDir, dist, compileScss, write, banner, pkg, hoistCharset } from "./lib.mjs";
 
 const registryDir = join(root, "registry");
 const out = join(dist, "registry");
@@ -65,7 +65,7 @@ for (const m of manifests) {
   for (const f of m.files) {
     let contents;
     if (f.type === "css") {
-      contents = banner + compileScss(`@use "layers";\n@use "components/${m.name}";`).css + "\n";
+      contents = hoistCharset(banner + compileScss(`@use "layers";\n@use "components/${m.name}";`).css + "\n");
     } else {
       contents = await readFile(join(registryDir, m.name, f.path), "utf8");
     }

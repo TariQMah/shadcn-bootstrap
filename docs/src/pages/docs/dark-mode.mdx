@@ -26,15 +26,17 @@ export const forced = `<div class="d-flex flex-wrap gap-3">
 
 ## Add a toggle
 
-A toggle only needs to set `data-bs-theme` on `<html>` and remember the choice. Run the snippet in the preview; it toggles that preview only. Each framework guide has the same toggle as a component: [Next.js](/docs/frameworks/next/#dark-mode), [React](/docs/frameworks/react/#dark-mode), [Vue](/docs/frameworks/vue/#dark-mode), [Angular](/docs/frameworks/angular/#dark-mode).
+A toggle only needs to set `data-bs-theme` on `<html>` and remember the choice. Run the snippet in the preview; it toggles that preview only. Each framework guide has the same toggle as a component: [React](/docs/frameworks/react/#dark-mode), [Next.js](/docs/frameworks/next/#dark-mode), [Vue](/docs/frameworks/vue/#dark-mode), [Angular](/docs/frameworks/angular/#dark-mode).
 
 export const toggle = `<button type="button" class="btn btn-outline" id="mode-toggle">Toggle dark mode</button>
 <script>
   const root = document.documentElement;
   document.getElementById("mode-toggle").addEventListener("click", () => {
-    const dark = root.getAttribute("data-bs-theme") !== "dark";
-    root.setAttribute("data-bs-theme", dark ? "dark" : "light");
-    try { localStorage.setItem("color-mode", dark ? "dark" : "light"); } catch {}
+    const current = root.getAttribute("data-bs-theme") ??
+      (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    const next = current === "dark" ? "light" : "dark";
+    root.setAttribute("data-bs-theme", next);
+    try { localStorage.setItem("color-mode", next); } catch {}
   });
 </script>`;
 

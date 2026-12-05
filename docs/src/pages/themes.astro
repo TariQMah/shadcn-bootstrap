@@ -1,6 +1,7 @@
 ---
 import DocsLayout from "../layouts/DocsLayout.astro";
 import CopyButton from "../components/CopyButton.astro";
+import { CLI_VERSION } from "../lib/build-info";
 import { baseColors, accentColors, radii, renderTheme, DEFAULT_THEME } from "../../../packages/css/themes/themes.mjs";
 
 const initial = renderTheme(DEFAULT_THEME);
@@ -45,7 +46,7 @@ const headings = [
       <div class="d-flex flex-wrap gap-2">
         {radii.map((r) => (
           <label class="btn btn-outline btn-sm btn-check">
-            <input type="radio" name="radius" value={r} checked={r === DEFAULT_THEME.radius}>{r}
+            <input type="radio" name="radius" value={r} checked={r === DEFAULT_THEME.radius}>{r}rem
           </label>
         ))}
       </div>
@@ -98,7 +99,7 @@ const headings = [
   </figure>
 
   <h2 id="css">CSS</h2>
-  <p>Save as <code>tokens.css</code> (replacing the one <code>init</code> wrote), or paste after the shadcn-bootstrap bundle.</p>
+  <p>Save as <code>tokens.css</code> (replacing your current one, or the one <code>init</code> will write from {CLI_VERSION}), or paste after the shadcn-bootstrap bundle.</p>
   <div class="docs-code">
     <div class="docs-code-bar">
       <span class="docs-code-label">tokens.css</span>

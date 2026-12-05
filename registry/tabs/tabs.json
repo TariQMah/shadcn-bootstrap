@@ -1,0 +1,77 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "tabs",
+  "title": "Tabs",
+  "description": "A set of layered sections of content (tab panels) that are displayed one at a time.",
+  "tier": 2,
+  "bootstrap": {
+    "classes": [
+      ".nav",
+      ".nav-link",
+      ".tab-pane",
+      ".tabs",
+      ".tabs-vertical",
+      ".tabs-list",
+      ".tabs-list-line"
+    ],
+    "js": true
+  },
+  "files": [
+    {
+      "path": "tabs.css",
+      "type": "css"
+    },
+    {
+      "path": "tabs.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/tabs.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Tabs.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/TabsContent.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/TabsList.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/TabsTrigger.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/tabs.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": [
+    "--muted",
+    "--muted-foreground",
+    "--foreground",
+    "--background",
+    "--input",
+    "--ring",
+    "--radius"
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "classes": "nav tabs-list"
+    },
+    {
+      "name": "line",
+      "classes": "nav tabs-list tabs-list-line"
+    }
+  ]
+}

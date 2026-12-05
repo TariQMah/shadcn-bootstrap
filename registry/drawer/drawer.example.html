@@ -1,0 +1,118 @@
+<!-- example: Move goal -->
+<button type="button" class="btn btn-outline" data-bs-toggle="drawer" data-bs-target="#drawer-demo" aria-haspopup="dialog" aria-controls="drawer-demo">Open Drawer</button>
+<dialog class="drawer drawer-bottom" id="drawer-demo" aria-labelledby="drawer-demo-title" aria-describedby="drawer-demo-description">
+  <div class="drawer-handle" aria-hidden="true"></div>
+  <div class="mx-auto w-100" style="max-width: 24rem">
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="drawer-demo-title">Move Goal</h2>
+      <p class="drawer-description" id="drawer-demo-description">Set your daily activity goal.</p>
+    </div>
+    <div class="p-5 pb-0">
+      <div class="d-flex align-items-center justify-content-center gap-3">
+        <button type="button" class="btn btn-outline btn-icon btn-sm rounded-circle flex-shrink-0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg>
+          <span class="visually-hidden">Decrease</span>
+        </button>
+        <div class="flex-grow-1 text-center">
+          <div class="fw-bold" style="font-size: 4.5rem; line-height: 1; letter-spacing: -0.05em">350</div>
+          <div class="text-uppercase fg-3" style="font-size: 0.7rem">Calories/day</div>
+        </div>
+        <button type="button" class="btn btn-outline btn-icon btn-sm rounded-circle flex-shrink-0">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+          <span class="visually-hidden">Increase</span>
+        </button>
+      </div>
+      <div class="d-flex align-items-end gap-2 mt-4" style="height: 120px" aria-hidden="true">
+        <div class="flex-fill" style="height: 100%; background-color: var(--foreground); opacity: 0.9"></div>
+        <div class="flex-fill" style="height: 75%; background-color: var(--foreground); opacity: 0.9"></div>
+        <div class="flex-fill" style="height: 50%; background-color: var(--foreground); opacity: 0.9"></div>
+        <div class="flex-fill" style="height: 75%; background-color: var(--foreground); opacity: 0.9"></div>
+        <div class="flex-fill" style="height: 50%; background-color: var(--foreground); opacity: 0.9"></div>
+        <div class="flex-fill" style="height: 69.5%; background-color: var(--foreground); opacity: 0.9"></div>
+        <div class="flex-fill" style="height: 47.25%; background-color: var(--foreground); opacity: 0.9"></div>
+        <div class="flex-fill" style="height: 59.75%; background-color: var(--foreground); opacity: 0.9"></div>
+        <div class="flex-fill" style="height: 75%; background-color: var(--foreground); opacity: 0.9"></div>
+        <div class="flex-fill" style="height: 50%; background-color: var(--foreground); opacity: 0.9"></div>
+        <div class="flex-fill" style="height: 69.5%; background-color: var(--foreground); opacity: 0.9"></div>
+        <div class="flex-fill" style="height: 47.25%; background-color: var(--foreground); opacity: 0.9"></div>
+        <div class="flex-fill" style="height: 87.25%; background-color: var(--foreground); opacity: 0.9"></div>
+      </div>
+    </div>
+    <div class="drawer-footer">
+      <button type="button" class="btn btn-solid theme-primary">Submit</button>
+      <button type="button" class="btn btn-outline" data-bs-dismiss="drawer">Cancel</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- example: Scrollable content -->
+<button type="button" class="btn btn-outline" data-bs-toggle="drawer" data-bs-target="#drawer-scroll" aria-haspopup="dialog" aria-controls="drawer-scroll">Scrollable Content</button>
+<dialog class="drawer drawer-end" id="drawer-scroll" aria-labelledby="drawer-scroll-title" aria-describedby="drawer-scroll-description">
+  <div class="drawer-header">
+    <h2 class="drawer-title" id="drawer-scroll-title">About drawers</h2>
+    <p class="drawer-description" id="drawer-scroll-description">The content scrolls; the header and footer stay put.</p>
+  </div>
+  <div class="flex-grow-1 overflow-y-auto px-5" style="min-height: 0" tabindex="0" aria-label="About drawers">
+    <p>Bootstrap 6 drawers are native dialog elements, so the page behind them is inert while they are open.</p>
+    <p>Swipe a bottom drawer down to dismiss it on touch screens, or press Escape on a keyboard.</p>
+    <p>Long content scrolls inside the drawer while the header and footer stay where they are.</p>
+    <p>Focus moves into the drawer when it opens and returns to the button that opened it when it closes.</p>
+    <p>Drawers can open from any edge: top, bottom, left or right. Left and right follow the reading direction.</p>
+    <p>Give the scrolling region a label and a tabindex so keyboard users can scroll it too.</p>
+    <p>Use a drawer for short, focused tasks. For longer flows, a page or a dialog is usually a better fit.</p>
+    <p>The backdrop dims the page and closes the drawer when clicked, unless the drawer is marked as static.</p>
+  </div>
+  <div class="drawer-footer">
+    <button type="button" class="btn btn-solid theme-primary">Submit</button>
+    <button type="button" class="btn btn-outline" data-bs-dismiss="drawer">Cancel</button>
+  </div>
+</dialog>
+
+<!-- example: Sides -->
+<div class="d-grid gap-3" style="grid-template-columns: repeat(2, minmax(0, 1fr))">
+  <button type="button" class="btn btn-outline" data-bs-toggle="drawer" data-bs-target="#drawer-side-top" aria-haspopup="dialog" aria-controls="drawer-side-top">Top</button>
+  <dialog class="drawer drawer-top" id="drawer-side-top" aria-labelledby="drawer-side-top-title" aria-describedby="drawer-side-top-description">
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="drawer-side-top-title">Edit profile</h2>
+      <p class="drawer-description" id="drawer-side-top-description">Make changes to your profile here. Click save when you're done.</p>
+    </div>
+    <div class="drawer-footer">
+      <button type="button" class="btn btn-solid theme-primary">Save changes</button>
+      <button type="button" class="btn btn-outline" data-bs-dismiss="drawer">Cancel</button>
+    </div>
+  </dialog>
+  <button type="button" class="btn btn-outline" data-bs-toggle="drawer" data-bs-target="#drawer-side-right" aria-haspopup="dialog" aria-controls="drawer-side-right">Right</button>
+  <dialog class="drawer drawer-end" id="drawer-side-right" aria-labelledby="drawer-side-right-title" aria-describedby="drawer-side-right-description">
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="drawer-side-right-title">Edit profile</h2>
+      <p class="drawer-description" id="drawer-side-right-description">Make changes to your profile here. Click save when you're done.</p>
+    </div>
+    <div class="drawer-footer">
+      <button type="button" class="btn btn-solid theme-primary">Save changes</button>
+      <button type="button" class="btn btn-outline" data-bs-dismiss="drawer">Cancel</button>
+    </div>
+  </dialog>
+  <button type="button" class="btn btn-outline" data-bs-toggle="drawer" data-bs-target="#drawer-side-bottom" aria-haspopup="dialog" aria-controls="drawer-side-bottom">Bottom</button>
+  <dialog class="drawer drawer-bottom" id="drawer-side-bottom" aria-labelledby="drawer-side-bottom-title" aria-describedby="drawer-side-bottom-description">
+    <div class="drawer-handle" aria-hidden="true"></div>
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="drawer-side-bottom-title">Edit profile</h2>
+      <p class="drawer-description" id="drawer-side-bottom-description">Make changes to your profile here. Click save when you're done.</p>
+    </div>
+    <div class="drawer-footer">
+      <button type="button" class="btn btn-solid theme-primary">Save changes</button>
+      <button type="button" class="btn btn-outline" data-bs-dismiss="drawer">Cancel</button>
+    </div>
+  </dialog>
+  <button type="button" class="btn btn-outline" data-bs-toggle="drawer" data-bs-target="#drawer-side-left" aria-haspopup="dialog" aria-controls="drawer-side-left">Left</button>
+  <dialog class="drawer drawer-start" id="drawer-side-left" aria-labelledby="drawer-side-left-title" aria-describedby="drawer-side-left-description">
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="drawer-side-left-title">Edit profile</h2>
+      <p class="drawer-description" id="drawer-side-left-description">Make changes to your profile here. Click save when you're done.</p>
+    </div>
+    <div class="drawer-footer">
+      <button type="button" class="btn btn-solid theme-primary">Save changes</button>
+      <button type="button" class="btn btn-outline" data-bs-dismiss="drawer">Cancel</button>
+    </div>
+  </dialog>
+</div>

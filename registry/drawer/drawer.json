@@ -1,0 +1,87 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "drawer",
+  "title": "Drawer",
+  "description": "A panel that slides in from the edge of the screen, with a drag handle when it opens from the bottom.",
+  "tier": 2,
+  "bootstrap": {
+    "classes": [
+      ".drawer",
+      ".drawer-bottom",
+      ".drawer-top",
+      ".drawer-start",
+      ".drawer-end",
+      ".drawer-handle",
+      ".drawer-header",
+      ".drawer-title",
+      ".drawer-description",
+      ".drawer-footer"
+    ],
+    "js": true
+  },
+  "files": [
+    {
+      "path": "drawer.css",
+      "type": "css"
+    },
+    {
+      "path": "drawer.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/drawer.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Drawer.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/DrawerClose.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/DrawerContent.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/DrawerDescription.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/DrawerFooter.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/DrawerHeader.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/DrawerTitle.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/DrawerTrigger.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/drawer.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "cssVars": [
+    "--background",
+    "--foreground",
+    "--muted",
+    "--muted-foreground",
+    "--border",
+    "--radius"
+  ]
+}

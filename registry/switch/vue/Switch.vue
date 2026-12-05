@@ -7,7 +7,8 @@ defineOptions({ inheritAttrs: false });
 
 // v-model for a controlled switch, or default-checked for an uncontrolled one.
 const props = withDefaults(defineProps<{ size?: "sm" | "default" | "lg"; defaultChecked?: boolean }>(), { size: "default" });
-const checked = defineModel<boolean>();
+// `default: undefined` keeps an absent v-model undefined (Vue casts absent Boolean props to false).
+const checked = defineModel<boolean | undefined>({ default: undefined });
 if (checked.value === undefined) checked.value = props.defaultChecked ?? false;
 const attrs = useAttrs();
 const inputAttrs = computed(() => {

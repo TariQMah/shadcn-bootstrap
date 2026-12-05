@@ -1,0 +1,83 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "pagination",
+  "title": "Pagination",
+  "description": "Pagination with page navigation, next and previous links.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      ".pagination",
+      ".page-item",
+      ".btn",
+      ".btn-text",
+      ".btn-outline",
+      ".btn-icon",
+      ".visually-hidden",
+      ".d-none",
+      ".sm:d-block"
+    ]
+  },
+  "files": [
+    {
+      "path": "pagination.css",
+      "type": "css"
+    },
+    {
+      "path": "pagination.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/pagination.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Pagination.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/PaginationContent.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/PaginationEllipsis.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/PaginationItem.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/PaginationLink.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/PaginationNext.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/PaginationPrevious.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/pagination.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "button"
+  ],
+  "cssVars": [
+    "--foreground",
+    "--accent",
+    "--accent-foreground",
+    "--background",
+    "--border",
+    "--input",
+    "--ring",
+    "--radius"
+  ]
+}

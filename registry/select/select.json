@@ -1,0 +1,96 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "select",
+  "title": "Select",
+  "description": "Displays a list of options for the user to pick from, triggered by a button.",
+  "tier": 2,
+  "bootstrap": {
+    "classes": [
+      ".combobox-toggle",
+      ".combobox-value",
+      ".combobox-placeholder",
+      ".combobox-caret",
+      ".form-control",
+      ".form-control-sm",
+      ".menu",
+      ".menu-item",
+      ".menu-item-check",
+      ".menu-header",
+      ".menu-divider",
+      ".select",
+      ".select-trigger",
+      ".select-content",
+      ".select-group"
+    ],
+    "js": true
+  },
+  "files": [
+    {
+      "path": "select.css",
+      "type": "css"
+    },
+    {
+      "path": "select.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/select.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Select.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SelectContent.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SelectGroup.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SelectItem.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SelectLabel.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SelectSeparator.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SelectTrigger.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/SelectValue.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/select.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "input"
+  ],
+  "cssVars": [
+    "--popover",
+    "--popover-foreground",
+    "--accent",
+    "--accent-foreground",
+    "--muted-foreground",
+    "--border",
+    "--input",
+    "--ring",
+    "--destructive",
+    "--radius"
+  ]
+}

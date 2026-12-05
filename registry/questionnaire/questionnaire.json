@@ -1,0 +1,151 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "questionnaire",
+  "title": "Questionnaire",
+  "description": "A multi-step questionnaire with single-choice, multiple-choice, freeform, and skippable questions.",
+  "tier": 4,
+  "bootstrap": {
+    "classes": [
+      ".questionnaire",
+      ".questionnaire-progress",
+      ".questionnaire-item",
+      ".questionnaire-title",
+      ".questionnaire-description",
+      ".questionnaire-choices",
+      ".questionnaire-choice",
+      ".questionnaire-choice-label",
+      ".questionnaire-choice-description",
+      ".questionnaire-choice-shortcut",
+      ".questionnaire-input",
+      ".questionnaire-error",
+      ".questionnaire-actions",
+      ".questionnaire-previous",
+      ".questionnaire-skip",
+      ".questionnaire-next",
+      ".questionnaire-submit",
+      ".radio",
+      ".check",
+      ".form-control",
+      ".progress",
+      ".progress-bar",
+      ".btn",
+      ".btn-outline",
+      ".btn-solid",
+      ".theme-primary",
+      ".card",
+      ".card-header",
+      ".card-title",
+      ".card-description",
+      ".card-body"
+    ]
+  },
+  "files": [
+    {
+      "path": "questionnaire.css",
+      "type": "css"
+    },
+    {
+      "path": "questionnaire.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/questionnaire.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Questionnaire.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/QuestionnaireActions.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/QuestionnaireChoice.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/QuestionnaireChoiceDescription.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/QuestionnaireChoiceLabel.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/QuestionnaireChoiceShortcut.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/QuestionnaireChoices.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/QuestionnaireDescription.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/QuestionnaireError.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/QuestionnaireInput.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/QuestionnaireItem.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/QuestionnaireNext.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/QuestionnairePrevious.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/QuestionnaireProgress.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/QuestionnaireSkip.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/QuestionnaireSubmit.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/QuestionnaireTitle.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/questionnaire.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "button",
+    "radio-group",
+    "checkbox",
+    "input",
+    "progress",
+    "card"
+  ],
+  "cssVars": [
+    "--foreground",
+    "--muted-foreground",
+    "--primary",
+    "--destructive",
+    "--input",
+    "--ring",
+    "--background",
+    "--border",
+    "--radius"
+  ]
+}

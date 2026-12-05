@@ -1,0 +1,160 @@
+// Typography: shadcn's typography styles on Bootstrap 6's .prose.
+//
+// .prose styles plain elements, so the same CSS serves Markdown output, CMS HTML and every
+// framework; nothing inside needs a class. Like Bootstrap's own .prose, elements that have a
+// class (components, utilities) are left alone:
+//   h1 h2 h3 h4, p, a, blockquote, ul / ol, table, inline code
+// Four text styles work inside or outside .prose:
+//   .lead  .text-large  .text-small  .text-muted
+// Opt a subtree out with Bootstrap's .not-prose.
+@layer custom {
+  .prose {
+    --bs-content-font-size: 1rem;
+    --bs-content-line-height: 1.75;
+    --bs-content-gap: 1.5rem; // shadcn's mt-6 between blocks
+    --bs-heading-color: var(--foreground);
+
+    color: var(--foreground);
+
+    :where(h1, h2, h3, h4):not([class], :where(.not-prose, .not-prose *)) {
+      margin-block: 0;
+      font-weight: 600;
+      color: var(--bs-heading-color);
+      letter-spacing: -0.025em;
+      scroll-margin-block-start: 5rem;
+    }
+
+    :where(h1):not([class], :where(.not-prose, .not-prose *)) {
+      font-size: 2.25rem;
+      font-weight: 800;
+      line-height: 2.5rem;
+      text-wrap: balance;
+    }
+
+    :where(h2):not([class], :where(.not-prose, .not-prose *)) {
+      padding-block-end: 0.5rem;
+      font-size: 1.875rem;
+      line-height: 2.25rem;
+      border-block-end: 1px solid var(--border);
+    }
+
+    :where(h3):not([class], :where(.not-prose, .not-prose *)) {
+      font-size: 1.5rem;
+      line-height: 2rem;
+    }
+
+    :where(h4):not([class], :where(.not-prose, .not-prose *)) {
+      font-size: 1.25rem;
+      line-height: 1.75rem;
+    }
+
+    // The gap gives 1.5rem between blocks; headings after a block get shadcn's extra space.
+    :where(h2):not([class], :first-child, :where(.not-prose, .not-prose *)) {
+      margin-block-start: 1rem;
+    }
+
+    :where(h3, h4):not([class], :first-child, :where(.not-prose, .not-prose *)) {
+      margin-block-start: 0.5rem;
+    }
+
+    :where(a:not([class])):not(:where(.not-prose, .not-prose *)) {
+      font-weight: 500;
+      color: var(--primary);
+      text-decoration: underline;
+      text-decoration-color: currentcolor;
+      text-underline-offset: 4px;
+
+      &:hover {
+        color: var(--primary);
+        text-decoration-color: currentcolor;
+      }
+    }
+
+    :where(blockquote):not(:where(.not-prose, .not-prose *)) {
+      padding-inline-start: 1.5rem;
+      font-style: italic;
+      border-inline-start: 2px solid var(--border);
+    }
+
+    :where(ul, ol):not([class], :where(.not-prose, .not-prose *)) {
+      padding-inline-start: 1.5rem;
+    }
+
+    :where(ul):not([class], :where(.not-prose, .not-prose *)) {
+      list-style-type: disc;
+    }
+
+    :where(ul, ol):not([class], :where(.not-prose, .not-prose *)) > li {
+      margin-block: 0.5rem 0;
+    }
+
+    // Inline code (not code inside a <pre>).
+    :where(:not(pre) > code):not([class], :where(.not-prose, .not-prose *)) {
+      position: relative;
+      padding: 0.2rem 0.3rem;
+      font-family: var(--bs-font-mono);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--foreground);
+      background-color: var(--muted);
+      border-radius: 0.25rem;
+    }
+
+    :where(table:not([class])):not(:where(.not-prose, .not-prose *)) {
+      width: 100%;
+
+      tr {
+        margin: 0;
+        padding: 0;
+        border-block-start: 1px solid var(--border);
+
+        &:nth-child(even) {
+          background-color: var(--muted);
+        }
+      }
+
+      th,
+      td {
+        padding: 0.5rem 1rem;
+        text-align: start;
+        border: 1px solid var(--border);
+
+        &[align="center"] {
+          text-align: center;
+        }
+
+        &[align="right"] {
+          text-align: right;
+        }
+      }
+
+      th {
+        font-weight: 700;
+      }
+    }
+  }
+
+  .lead {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    color: var(--muted-foreground);
+  }
+
+  .text-large {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.75rem;
+  }
+
+  .text-small {
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .text-muted {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+  }
+}

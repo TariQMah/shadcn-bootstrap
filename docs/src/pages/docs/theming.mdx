@@ -43,11 +43,11 @@ shadcn-bootstrap uses shadcn's token names. Components read them directly, and t
 
 ## Tokens
 
-Defaults below are the **zinc** base color. "Now" shows the value in the mode you're viewing.
+Defaults below are the **zinc** base color. "Now" shows a swatch of the value in the mode you're viewing.
 
 <TokenTable />
 
-Each pair of `background`-style tokens has a matching `-foreground` for text on top of it: `--primary` with `--primary-foreground`, `--card` with `--card-foreground`, and so on.
+Each surface token has a matching foreground token for text on top of it: `--background` with `--foreground`, `--primary` with `--primary-foreground`, `--card` with `--card-foreground`, and so on.
 
 ## Change a token
 
@@ -83,7 +83,7 @@ Five base colors ship as theme files: **zinc** (default), **slate**, **stone**, 
   code={`<link rel="stylesheet" href="${shadcnBootstrapCdn("dist/css/themes/slate.css")}">\n\n${demo}`}
   preview={demo}
   css={renderTheme({ base: "slate" }, { header: false })}
-  caption="The CSS block is the full contents of themes/slate.css."
+  caption="The CSS block is the contents of dist/css/themes/slate.css, without the two comments at its top and the source map comment at its end."
   minHeight="14rem"
 />
 

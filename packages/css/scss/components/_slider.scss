@@ -1,0 +1,73 @@
+// Slider: shadcn's slider on Bootstrap 6's .form-range.
+//
+//   <div class="form-range">
+//     <input type="range" class="form-range-input" min="0" max="100" value="50">
+//   </div>
+//
+// The filled part of the track comes from --bs-range-fill (0–1) on .form-range:
+// Bootstrap's Range plugin keeps it in sync in plain HTML, the components set it.
+$fill-rtl: linear-gradient(
+  to left,
+  var(--bs-range-track-fill-bg) calc(var(--bs-range-fill, 0) * 100%),
+  transparent calc(var(--bs-range-fill, 0) * 100%)
+);
+
+@layer custom {
+  .form-range {
+    --bs-range-track-height: 0.375rem;
+    --bs-range-track-bg: var(--muted);
+    --bs-range-track-border-radius: 9999px;
+    --bs-range-track-fill-bg: var(--primary);
+    --bs-range-track-disabled-bg: var(--primary);
+    --bs-range-thumb-width: 1rem;
+    --bs-range-thumb-bg: var(--background);
+    --bs-range-thumb-border: 1px solid var(--primary);
+    --bs-range-thumb-border-radius: 9999px;
+    --bs-range-thumb-box-shadow: 0 1px 3px 0 rgb(0 0 0 / 10%), 0 1px 2px -1px rgb(0 0 0 / 10%);
+    --bs-range-thumb-active-bg: var(--background);
+    --bs-range-thumb-disabled-bg: var(--background);
+    --bs-range-thumb-transition-property: outline-color, box-shadow;
+
+    &:has(.form-range-input:disabled) {
+      opacity: 0.5;
+    }
+
+    &:has(.form-range-input[aria-invalid="true"]) {
+      --bs-range-thumb-border: 1px solid var(--destructive);
+    }
+  }
+
+  // shadcn shows a 4px ring on hover and focus, in --ring at 50%.
+  .form-range-input {
+    &:hover::-webkit-slider-thumb,
+    &:focus-visible::-webkit-slider-thumb {
+      outline: 4px solid color-mix(in oklch, var(--ring) 50%, transparent);
+      outline-offset: 0;
+    }
+
+    &:hover::-moz-range-thumb,
+    &:focus-visible::-moz-range-thumb {
+      outline: 4px solid color-mix(in oklch, var(--ring) 50%, transparent);
+      outline-offset: 0;
+    }
+
+    &[aria-invalid="true"]:hover::-webkit-slider-thumb,
+    &[aria-invalid="true"]:focus-visible::-webkit-slider-thumb {
+      outline-color: color-mix(in oklch, var(--destructive) 20%, transparent);
+    }
+
+    &[aria-invalid="true"]:hover::-moz-range-thumb,
+    &[aria-invalid="true"]:focus-visible::-moz-range-thumb {
+      outline-color: color-mix(in oklch, var(--destructive) 20%, transparent);
+    }
+
+    // RTL: the thumb starts on the right, so the fill does too.
+    &:dir(rtl)::-webkit-slider-runnable-track {
+      background-image: $fill-rtl;
+    }
+
+    &:dir(rtl)::-moz-range-track {
+      background-image: $fill-rtl;
+    }
+  }
+}

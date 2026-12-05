@@ -1,0 +1,44 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "aspect-ratio",
+  "title": "Aspect Ratio",
+  "description": "Displays content within a desired ratio.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      ".aspect-ratio",
+      ".ratio-1x1",
+      ".ratio-4x3",
+      ".ratio-16x9",
+      ".ratio-21x9"
+    ]
+  },
+  "files": [
+    {
+      "path": "aspect-ratio.css",
+      "type": "css"
+    },
+    {
+      "path": "aspect-ratio.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/aspect-ratio.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/AspectRatio.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/aspect-ratio.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": []
+}

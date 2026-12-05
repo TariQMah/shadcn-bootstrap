@@ -1,0 +1,78 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "data-table",
+  "title": "Data Table",
+  "description": "A powerful table for displaying and managing large sets of data, with sorting, filtering, and more.",
+  "tier": 3,
+  "bootstrap": {
+    "classes": [
+      ".data-table",
+      ".data-table-toolbar",
+      ".data-table-content",
+      ".data-table-column-header",
+      ".data-table-empty",
+      ".data-table-pagination"
+    ],
+    "js": false
+  },
+  "files": [
+    {
+      "path": "data-table.css",
+      "type": "css"
+    },
+    {
+      "path": "data-table.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/data-table.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/DataTable.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/DataTableToolbar.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/DataTableContent.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/DataTableColumnHeader.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/DataTableEmpty.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/DataTablePagination.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/data-table.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [
+    "table",
+    "button",
+    "checkbox",
+    "input",
+    "pagination"
+  ],
+  "cssVars": [
+    "--foreground",
+    "--muted-foreground",
+    "--border",
+    "--radius",
+    "--ring"
+  ]
+}

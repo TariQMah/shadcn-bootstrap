@@ -1,0 +1,74 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "avatar",
+  "title": "Avatar",
+  "description": "An image element with a fallback for representing the user.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      ".avatar",
+      ".avatar-sm",
+      ".avatar-lg",
+      ".avatar-img",
+      ".avatar-fallback",
+      ".avatar-status",
+      ".status-*",
+      ".avatar-stack",
+      ".avatar-group-count"
+    ]
+  },
+  "files": [
+    {
+      "path": "avatar.css",
+      "type": "css"
+    },
+    {
+      "path": "avatar.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/avatar.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Avatar.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/AvatarImage.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/AvatarFallback.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/AvatarBadge.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/AvatarGroup.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/AvatarGroupCount.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/avatar.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": [
+    "--muted",
+    "--muted-foreground",
+    "--primary",
+    "--primary-foreground",
+    "--background"
+  ]
+}

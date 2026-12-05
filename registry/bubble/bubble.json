@@ -1,0 +1,106 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "bubble",
+  "title": "Bubble",
+  "description": "Displays conversational content in a message bubble.",
+  "tier": 4,
+  "bootstrap": {
+    "classes": [
+      ".bubble",
+      ".bubble-secondary",
+      ".bubble-muted",
+      ".bubble-tinted",
+      ".bubble-outline",
+      ".bubble-ghost",
+      ".bubble-destructive",
+      ".bubble-end",
+      ".bubble-group",
+      ".bubble-content",
+      ".bubble-reactions"
+    ]
+  },
+  "files": [
+    {
+      "path": "bubble.css",
+      "type": "css"
+    },
+    {
+      "path": "bubble.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/bubble.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Bubble.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/BubbleContent.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/BubbleGroup.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/BubbleReactions.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/bubble.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": [
+    "--primary",
+    "--primary-foreground",
+    "--secondary",
+    "--secondary-foreground",
+    "--muted",
+    "--muted-foreground",
+    "--foreground",
+    "--background",
+    "--destructive",
+    "--destructive-foreground",
+    "--border",
+    "--radius",
+    "--ring"
+  ],
+  "variants": [
+    {
+      "name": "default",
+      "classes": "bubble"
+    },
+    {
+      "name": "secondary",
+      "classes": "bubble bubble-secondary"
+    },
+    {
+      "name": "muted",
+      "classes": "bubble bubble-muted"
+    },
+    {
+      "name": "tinted",
+      "classes": "bubble bubble-tinted"
+    },
+    {
+      "name": "outline",
+      "classes": "bubble bubble-outline"
+    },
+    {
+      "name": "ghost",
+      "classes": "bubble bubble-ghost"
+    },
+    {
+      "name": "destructive",
+      "classes": "bubble bubble-destructive"
+    }
+  ]
+}

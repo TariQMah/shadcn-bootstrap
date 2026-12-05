@@ -1,0 +1,43 @@
+{
+  "$schema": "../schema.json#/$defs/manifest",
+  "name": "skeleton",
+  "title": "Skeleton",
+  "description": "Use to show a placeholder while content is loading.",
+  "tier": 1,
+  "bootstrap": {
+    "classes": [
+      ".skeleton"
+    ]
+  },
+  "files": [
+    {
+      "path": "skeleton.css",
+      "type": "css"
+    },
+    {
+      "path": "skeleton.example.html",
+      "type": "example"
+    },
+    {
+      "path": "react/skeleton.tsx",
+      "type": "react"
+    },
+    {
+      "path": "vue/Skeleton.vue",
+      "type": "vue"
+    },
+    {
+      "path": "vue/index.ts",
+      "type": "vue"
+    },
+    {
+      "path": "angular/skeleton.ts",
+      "type": "angular"
+    }
+  ],
+  "registryDependencies": [],
+  "cssVars": [
+    "--accent",
+    "--radius"
+  ]
+}

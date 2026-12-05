@@ -1,10 +1,8 @@
 ---
 import Base from "../layouts/Base.astro";
 import Example from "../components/Example.astro";
-import { catalog } from "../lib/catalog";
 import { bootstrap, shadcnBootstrapCdn, VERSION } from "../lib/build-info";
 
-const built = catalog.components.filter((c) => c.status === "built").length;
 const quickstart = `<!doctype html>
 <html lang="en">
 <head>
@@ -35,20 +33,21 @@ const quickstart = `<!doctype html>
 <Base title="shadcn-bootstrap">
   <main id="main" class="docs-container landing">
     <section class="landing-hero">
-      <span class="badge badge-outline">Bootstrap {bootstrap.version} · {built} of {catalog.components.length} components built</span>
+      <span class="badge badge-outline">v{VERSION}</span>
       <h1>The shadcn/ui look for Bootstrap 6.</h1>
       <p class="docs-lead">
-        shadcn-style components for React, Next.js, Angular and Vue, built on Bootstrap 6.
+        shadcn-style components for React, Next.js, Vue and Angular, built on Bootstrap 6.
         <code>&lt;Button variant="outline"&gt;</code>, <code>&lt;Card&gt;</code>, <code>&lt;CardHeader&gt;</code>: copied into your project, yours to edit.
         Plain HTML projects use the same CSS with Bootstrap markup.
       </p>
       <div class="d-flex flex-wrap gap-2 justify-content-center">
         <a class="btn btn-solid theme-primary" href="/docs/">Get started</a>
         <a class="btn btn-outline" href="/docs/components/">Browse components</a>
+        <a class="btn btn-text" href="/docs/changelog/">Changelog · v{VERSION}</a>
       </div>
       <nav class="landing-frameworks" aria-label="Framework guides">
-        <a href="/docs/frameworks/next/">Next.js</a>
         <a href="/docs/frameworks/react/">React</a>
+        <a href="/docs/frameworks/next/">Next.js</a>
         <a href="/docs/frameworks/vue/">Vue</a>
         <a href="/docs/frameworks/angular/">Angular</a>
         <a href="/docs/installation/">Plain HTML</a>
