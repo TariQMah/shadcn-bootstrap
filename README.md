@@ -109,6 +109,7 @@ npm run docs:dev
 | --- | --- |
 | `npm run build` | Builds `dist/css` and validates and builds `dist/registry` |
 | `npm run lint` | Stylelint over the Sass sources |
+| `npm run typecheck` | Type-checks the React, Vue and Angular component sources |
 | `npm run docs:dev` | Docs site at http://localhost:4321 |
 | `npm run docs:build` | Static docs build in `docs/dist` |
 

@@ -26,10 +26,11 @@ npm install
 | --- | --- |
 | `npm run build` | Builds `dist/css`, validates and builds `dist/registry`, regenerates `agents/IMPLEMENTATION_PLAN.md` |
 | `npm run lint` | Stylelint over `packages/css/**/*.scss` |
+| `npm run typecheck` | Type-checks every registry component: React 19 (`tsc`), Vue 3 (`vue-tsc`), Angular 20 (`ngc`, `strictTemplates`). Pass `react`, `vue` or `angular` to check only those |
 | `npm run docs:dev` | Docs site at http://localhost:4321 (also `.claude/launch.json` → `docs`) |
 | `npm run docs:build` | `npm run build`, then the static docs build into `docs/dist` |
 
-CI (`.github/workflows/ci.yml`) runs `npm ci`, `npm run lint` and `npm run docs:build` on Node 24.
+CI (`.github/workflows/ci.yml`) runs `npm ci`, `npm run lint`, `npm run typecheck` and `npm run docs:build` on Node 24.
 
 The docs site deploys on Vercel from `main` (previews for other branches). The Vercel project's Root Directory is `docs`, so its config is `docs/vercel.json`: install with `cd .. && npm ci` (run from `docs/`, `npm ci` would install only the docs workspace and skip the root devDependencies), build with `cd .. && npm run docs:build`, output `dist`. Commands there run inside `docs/`, where the root `docs:*` scripts don't exist.
 
@@ -47,7 +48,8 @@ registry/<name>/<name>.json        Manifest (built components only)
 registry/<name>/<name>.example.html  Reference markup, sections split by <!-- example: Title -->
 registry/<name>/{react,vue,angular}/ Component source per framework
 registry/_lib/utils.ts             cn() helper used by React and Vue components
-scripts/                           build-css, build-registry, build-plan (+ lib.mjs)
+scripts/                           build-css, build-registry, build-plan, typecheck-registry (+ lib.mjs)
+typecheck/                         Compilers and tsconfig for `npm run typecheck` (npm workspace, never published)
 docs/                              Astro docs site (npm workspace)
 agents/                            Internal plan for maintainers and agents
 dist/                              Build output (gitignored, published to npm)
@@ -105,12 +107,12 @@ Say "unofficial community port" wherever the project describes itself. Don't use
 3. Write `registry/<name>/react/<name>.tsx`, `vue/*.vue` + `vue/index.ts`, and `angular/<name>.ts`.
 4. Add `registry/<name>/<name>.json` listing every file, and `<name>.example.html`. Set `status: "built"` in `registry/catalog.json`.
 5. Extend `map()` in `docs/src/lib/frameworks.ts` for the new markup.
-6. Run `npm run build`, `npm run lint` and `npm run docs:build`, then check the page in `npm run docs:dev`: light, dark, `dir="rtl"`, keyboard focus, disabled and invalid states.
+6. Run `npm run build`, `npm run lint`, `npm run typecheck` and `npm run docs:build`, then check the page in `npm run docs:dev`: light, dark, `dir="rtl"`, keyboard focus, disabled and invalid states.
 
 ## Verifying changes
 
-- There's no test suite yet. Verification is: `npm run build` (the registry build fails on invalid manifests), `npm run lint`, `npm run docs:build`, and a look at affected pages in the browser.
-- Component sources aren't type-checked in CI yet. Before changing them, type-check in a scratch folder against React 19 (`tsc`), Vue 3 (`vue-tsc`) and Angular 20, with `@/lib/*` mapped to `registry/_lib/*`.
+- There's no test suite yet. Verification is: `npm run build` (the registry build fails on invalid manifests), `npm run lint`, `npm run typecheck`, `npm run docs:build`, and a look at affected pages in the browser.
+- `npm run typecheck` (`scripts/typecheck-registry.mjs`) copies the component sources into the layout the CLI installs them in (`components/ui/`, `components/ui/<name>/` for Vue, one flat folder for Angular, `registry/_lib/utils.ts` as `@/lib/utils`) under `typecheck/.stage/`, then runs `tsc`, `vue-tsc` and `ngc` with `strict` and Angular's `strictTemplates`. Errors point at the `registry/` files. The compiler versions live in `typecheck/package.json`; bump them there when the supported framework versions change.
 - In docs previews, colors animate over 150ms; wait before judging a screenshot after toggling light/dark.
 
 ## Git and releases

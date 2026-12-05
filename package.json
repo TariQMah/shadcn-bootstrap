@@ -52,7 +52,8 @@
     }
   },
   "workspaces": [
-    "docs"
+    "docs",
+    "typecheck"
   ],
   "browserslist": [
     "chrome >= 130",
@@ -65,6 +66,7 @@
     "build:registry": "node scripts/build-registry.mjs",
     "build": "npm run build:css && npm run build:registry && npm run build:plan",
     "lint": "stylelint \"packages/css/**/*.scss\"",
+    "typecheck": "node scripts/typecheck-registry.mjs",
     "docs:dev": "npm run dev -w docs",
     "docs:build": "npm run build && npm run build -w docs",
     "build:plan": "node scripts/build-plan.mjs"
