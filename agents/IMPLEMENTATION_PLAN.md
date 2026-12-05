@@ -145,79 +145,79 @@ Status: ✅ built · ⬜ planned. Batch 0 is the starter set; batches 1 to 6 com
 | ✅ | 0 | Label | `.form-label` | weight/size, disabled peer state | 0.0.1 |
 | ✅ | 0 | Checkbox | `.check` | `--bs-check-*` overrides, indeterminate | 0.0.1 |
 | ✅ | 0 | Switch | `.switch` | track/thumb sizes, sm/lg | 0.0.1 |
-| ✅ | 1 | Textarea | `.form-control` | `field-sizing: content` auto-grow | 0.1.0 |
-| ✅ | 1 | Native Select | `select.form-control` | caret, height parity with Input | 0.1.0 |
-| ✅ | 1 | Radio Group | `.radio` | stacked group layout | 0.1.0 |
-| ✅ | 1 | Slider | `.form-range` | track/thumb on shadcn tokens | 0.1.0 |
-| ✅ | 1 | Field | `.form-field`, `.form-label`, validation | field/label/description/error layout, horizontal variant | 0.1.0 |
-| ✅ | 1 | Input Group | `.input-group` | addons, buttons, icons inside | 0.1.0 |
-| ✅ | 1 | Toggle | `.btn` + `aria-pressed` (`data-bs-toggle="button"`) | pressed state, outline variant | 0.1.0 |
-| ✅ | 1 | Toggle Group | `.btn-group` + `.btn-check` | single/multiple, joined borders | 0.1.0 |
-| ✅ | 1 | Button Group | `.btn-group` | joined radii, separator, vertical | 0.1.0 |
-| ✅ | 2 | Avatar | `.avatar`, `.avatar-stack` | round, fallback initials, group | 0.1.0 |
-| ✅ | 2 | Aspect Ratio | `.ratio-*` | docs + `aspect-ratio` helper | 0.1.0 |
-| ✅ | 2 | Breadcrumb | `.breadcrumb` | separators, ellipsis, muted links | 0.1.0 |
-| ✅ | 2 | Pagination | `.pagination` | ghost/outline buttons, active state | 0.1.0 |
-| ✅ | 2 | Progress | `.progress` | thin track, primary bar | 0.1.0 |
-| ✅ | 2 | Skeleton | custom `.skeleton` (Bootstrap's `placeholder-pulse` keyframes) | muted pulse | 0.1.0 |
-| ✅ | 2 | Spinner | `.spinner-rotate` on a lucide loader icon | sizes, inherits color, `role="status"` | 0.1.0 |
-| ✅ | 2 | Separator | `hr`, `.vr` | horizontal/vertical, border token | 0.1.0 |
-| ✅ | 2 | Kbd | `kbd` element (custom) | key cap style, group | 0.1.0 |
-| ✅ | 2 | Table | `.table` | header/row/hover/caption/footer | 0.1.0 |
-| ✅ | 2 | Item | custom `.item` | media/content/actions layout, variants | 0.1.0 |
-| ✅ | 2 | Empty | custom `.empty` | icon/title/description/actions | 0.1.0 |
-| ✅ | 2 | Scroll Area | custom `.scroll-area` | `scrollbar-width` / `scrollbar-color` | 0.1.0 |
-| ✅ | 2 | Code Block | `pre` / `code` (custom `.code-block`) | header, line numbers, highlighted/diff lines, wrap toggle, copy-button slot | 0.1.0 |
-| ✅ | 2 | Typography | `.prose` + type utilities | h1 to h4, lead, muted, blockquote, lists, inline code | 0.1.0 |
-| ✅ | 2 | Direction | `dir` on a `display: contents` wrapper | DirectionProvider; logical properties everywhere | 0.1.0 |
+| ✅ | 1 | Textarea | `.form-control` | `field-sizing: content` auto-grow | 0.0.4 |
+| ✅ | 1 | Native Select | `select.form-control` | caret, height parity with Input | 0.0.4 |
+| ✅ | 1 | Radio Group | `.radio` | stacked group layout | 0.0.4 |
+| ✅ | 1 | Slider | `.form-range` | track/thumb on shadcn tokens | 0.0.4 |
+| ✅ | 1 | Field | `.form-field`, `.form-label`, validation | field/label/description/error layout, horizontal variant | 0.0.4 |
+| ✅ | 1 | Input Group | `.input-group` | addons, buttons, icons inside | 0.0.4 |
+| ✅ | 1 | Toggle | `.btn` + `aria-pressed` (`data-bs-toggle="button"`) | pressed state, outline variant | 0.0.4 |
+| ✅ | 1 | Toggle Group | `.btn-group` + `.btn-check` | single/multiple, joined borders | 0.0.4 |
+| ✅ | 1 | Button Group | `.btn-group` | joined radii, separator, vertical | 0.0.4 |
+| ✅ | 2 | Avatar | `.avatar`, `.avatar-stack` | round, fallback initials, group | 0.0.4 |
+| ✅ | 2 | Aspect Ratio | `.ratio-*` | docs + `aspect-ratio` helper | 0.0.4 |
+| ✅ | 2 | Breadcrumb | `.breadcrumb` | separators, ellipsis, muted links | 0.0.4 |
+| ✅ | 2 | Pagination | `.pagination` | ghost/outline buttons, active state | 0.0.4 |
+| ✅ | 2 | Progress | `.progress` | thin track, primary bar | 0.0.4 |
+| ✅ | 2 | Skeleton | custom `.skeleton` (Bootstrap's `placeholder-pulse` keyframes) | muted pulse | 0.0.4 |
+| ✅ | 2 | Spinner | `.spinner-rotate` on a lucide loader icon | sizes, inherits color, `role="status"` | 0.0.4 |
+| ✅ | 2 | Separator | `hr`, `.vr` | horizontal/vertical, border token | 0.0.4 |
+| ✅ | 2 | Kbd | `kbd` element (custom) | key cap style, group | 0.0.4 |
+| ✅ | 2 | Table | `.table` | header/row/hover/caption/footer | 0.0.4 |
+| ✅ | 2 | Item | custom `.item` | media/content/actions layout, variants | 0.0.4 |
+| ✅ | 2 | Empty | custom `.empty` | icon/title/description/actions | 0.0.4 |
+| ✅ | 2 | Scroll Area | custom `.scroll-area` | `scrollbar-width` / `scrollbar-color` | 0.0.4 |
+| ✅ | 2 | Code Block | `pre` / `code` (custom `.code-block`) | header, line numbers, highlighted/diff lines, wrap toggle, copy-button slot | 0.0.4 |
+| ✅ | 2 | Typography | `.prose` + type utilities | h1 to h4, lead, muted, blockquote, lists, inline code | 0.0.4 |
+| ✅ | 2 | Direction | `dir` on a `display: contents` wrapper | DirectionProvider; logical properties everywhere | 0.0.4 |
 
 ### Tier 2: Restyle Bootstrap 6 JS components (22, 22 built)
 
 | | Batch | Component | Bootstrap 6 base | Approach | Release |
 | --- | --- | --- | --- | --- | --- |
-| ✅ | 3 | Dialog | `.dialog` | overlay, centered content, header/footer, close | 0.1.0 |
-| ✅ | 3 | Alert Dialog | `.dialog` (static) | no dismiss on backdrop, action/cancel footer | 0.1.0 |
-| ✅ | 3 | Drawer | `.drawer-bottom` | handle bar, rounded top | 0.1.0 |
-| ✅ | 3 | Sheet | `.drawer-start/end/top/bottom` | side sheets, widths | 0.1.0 |
-| ✅ | 3 | Popover | native `popover` + CSS anchor positioning, `.popover` look | rich content from markup, popover tokens, no arrow | 0.1.0 |
-| ✅ | 3 | Hover Card | `.popover` look, CSS `:hover`/`:focus-within` | open/close delays as transition delays | 0.1.0 |
-| ✅ | 3 | Tooltip | `.tooltip` (Bootstrap Tooltip) | foreground bg, small text, arrow | 0.1.0 |
-| ✅ | 3 | Toast | `.toast`, `.toast-container` | Sonner-like stack and rich colors (JS queue is an open decision) | 0.1.0 |
-| ✅ | 4 | Dropdown Menu | `.menu` | items, shortcuts, checks, sub-menus, separators | 0.1.0 |
-| ✅ | 4 | Context Menu | `.menu` on `contextmenu` | trigger docs + tiny helper snippet | 0.1.0 |
-| ✅ | 4 | Menubar | `.menu` (Bootstrap Menu) | bar with triggers | 0.1.0 |
-| ✅ | 4 | Navigation Menu | `.nav` + `.menu` | mega-menu panels | 0.1.0 |
-| ✅ | 4 | Select | `.combobox` (Bootstrap Combobox, no search) | trigger styled like Input, check marks, form value | 0.1.0 |
-| ✅ | 4 | Combobox | `.combobox` / `.combobox-control` (Bootstrap Combobox; Alpha 2 replaces Chip input) | button trigger + search, or `.combobox-control` for multiple/custom; empty state | 0.1.0 |
-| ✅ | 4 | Tabs | `.nav` + `.tab-pane` (Bootstrap Tab) | muted pill list (shadcn style), line variant, vertical | 0.1.0 |
-| ✅ | 4 | Sidebar | `.md:drawer` + Toggler | collapsible (offcanvas/icon), mobile drawer, sidebar tokens | 0.1.0 |
-| ✅ | 5 | Accordion | `.accordion`, `details`/`summary` | borderless items, chevron | 0.1.0 |
-| ✅ | 5 | Collapsible | `.collapse` | trigger + content | 0.1.0 |
-| ✅ | 5 | Carousel | `.carousel` | outline prev/next buttons | 0.1.0 |
-| ✅ | 5 | Input OTP | `.otp`, `.otp-input` (Bootstrap OtpInput) | joined slots, separator | 0.1.0 |
-| ✅ | 6 | Calendar | `[data-vc="calendar"]` / Datepicker (`data-bs-toggle="datepicker"` + `data-bs-inline="true"`) | restyle Bootstrap Datepicker inline calendar via `--bs-datepicker-*` to shadcn tokens; outline nav; `.calendar` restores bordered panel | 0.1.0 |
-| ✅ | 6 | Date Picker | Datepicker popup (`data-bs-toggle="datepicker"`) on `.form-control.date-picker` / `.date-picker-trigger` | Input- or outline-button trigger; popup uses calendar CSS; single and `multiple-ranged` | 0.1.0 |
+| ✅ | 3 | Dialog | `.dialog` | overlay, centered content, header/footer, close | 0.0.4 |
+| ✅ | 3 | Alert Dialog | `.dialog` (static) | no dismiss on backdrop, action/cancel footer | 0.0.4 |
+| ✅ | 3 | Drawer | `.drawer-bottom` | handle bar, rounded top | 0.0.4 |
+| ✅ | 3 | Sheet | `.drawer-start/end/top/bottom` | side sheets, widths | 0.0.4 |
+| ✅ | 3 | Popover | native `popover` + CSS anchor positioning, `.popover` look | rich content from markup, popover tokens, no arrow | 0.0.4 |
+| ✅ | 3 | Hover Card | `.popover` look, CSS `:hover`/`:focus-within` | open/close delays as transition delays | 0.0.4 |
+| ✅ | 3 | Tooltip | `.tooltip` (Bootstrap Tooltip) | foreground bg, small text, arrow | 0.0.4 |
+| ✅ | 3 | Toast | `.toast`, `.toast-container` | Sonner-like stack and rich colors (JS queue is an open decision) | 0.0.4 |
+| ✅ | 4 | Dropdown Menu | `.menu` | items, shortcuts, checks, sub-menus, separators | 0.0.4 |
+| ✅ | 4 | Context Menu | `.menu` on `contextmenu` | trigger docs + tiny helper snippet | 0.0.4 |
+| ✅ | 4 | Menubar | `.menu` (Bootstrap Menu) | bar with triggers | 0.0.4 |
+| ✅ | 4 | Navigation Menu | `.nav` + `.menu` | mega-menu panels | 0.0.4 |
+| ✅ | 4 | Select | `.combobox` (Bootstrap Combobox, no search) | trigger styled like Input, check marks, form value | 0.0.4 |
+| ✅ | 4 | Combobox | `.combobox` / `.combobox-control` (Bootstrap Combobox; Alpha 2 replaces Chip input) | button trigger + search, or `.combobox-control` for multiple/custom; empty state | 0.0.4 |
+| ✅ | 4 | Tabs | `.nav` + `.tab-pane` (Bootstrap Tab) | muted pill list (shadcn style), line variant, vertical | 0.0.4 |
+| ✅ | 4 | Sidebar | `.md:drawer` + Toggler | collapsible (offcanvas/icon), mobile drawer, sidebar tokens | 0.0.4 |
+| ✅ | 5 | Accordion | `.accordion`, `details`/`summary` | borderless items, chevron | 0.0.4 |
+| ✅ | 5 | Collapsible | `.collapse` | trigger + content | 0.0.4 |
+| ✅ | 5 | Carousel | `.carousel` | outline prev/next buttons | 0.0.4 |
+| ✅ | 5 | Input OTP | `.otp`, `.otp-input` (Bootstrap OtpInput) | joined slots, separator | 0.0.4 |
+| ✅ | 6 | Calendar | `[data-vc="calendar"]` / Datepicker (`data-bs-toggle="datepicker"` + `data-bs-inline="true"`) | restyle Bootstrap Datepicker inline calendar via `--bs-datepicker-*` to shadcn tokens; outline nav; `.calendar` restores bordered panel | 0.0.4 |
+| ✅ | 6 | Date Picker | Datepicker popup (`data-bs-toggle="datepicker"`) on `.form-control.date-picker` / `.date-picker-trigger` | Input- or outline-button trigger; popup uses calendar CSS; single and `multiple-ranged` | 0.0.4 |
 
 ### Tier 3: Needs JS that Bootstrap doesn't ship (4, 4 built)
 
 | | Batch | Component | Bootstrap 6 base | Approach | Release |
 | --- | --- | --- | --- | --- | --- |
-| ✅ | – | Chart | custom `.chart` (no Bootstrap chart base; `--chart-1…5` from themes) | `.chart` aliases series tokens; presentational tooltip/legend chrome; app wires the chart library | 0.1.0 |
-| ✅ | – | Command | custom `.command` (Combobox is a form select, not a palette) | custom `.command` + Dialog for CommandDialog; no cmdk; app filters | 0.1.0 |
-| ✅ | – | Data Table | custom `.data-table` on `.table` | CSS chrome on Table; sorting/filtering stays with the app or a table library | 0.1.0 |
-| ✅ | – | Resizable | custom | CSS + markup first; small ESM helper later | 0.1.0 |
+| ✅ | – | Chart | custom `.chart` (no Bootstrap chart base; `--chart-1…5` from themes) | `.chart` aliases series tokens; presentational tooltip/legend chrome; app wires the chart library | 0.0.4 |
+| ✅ | – | Command | custom `.command` (Combobox is a form select, not a palette) | custom `.command` + Dialog for CommandDialog; no cmdk; app filters | 0.0.4 |
+| ✅ | – | Data Table | custom `.data-table` on `.table` | CSS chrome on Table; sorting/filtering stays with the app or a table library | 0.0.4 |
+| ✅ | – | Resizable | custom | CSS + markup first; small ESM helper later | 0.0.4 |
 
 ### Tier 4: Newest shadcn additions (7, 7 built)
 
 | | Batch | Component | Bootstrap 6 base | Approach | Release |
 | --- | --- | --- | --- | --- | --- |
-| ✅ | – | Attachment | custom | Custom `.attachment` media/meta/actions with upload states, sizes, orientation, group, trigger | 0.1.0 |
-| ✅ | – | Bubble | custom | Custom `.bubble` surface with variants, align, content, optional reactions, group | 0.1.0 |
-| ✅ | – | Marker | custom | Custom `.marker` status/separator/border with icon + content | 0.1.0 |
-| ✅ | – | Message | custom | Custom `.message` row layout (avatar, align, header/content/footer, group); compose Avatar + Bubble | 0.1.0 |
-| ✅ | – | Message Scroller | custom | Custom `.message-scroller` scroll frame composing `.scroll-area`; presentational only | 0.1.0 |
-| ✅ | – | Questionnaire | custom `.questionnaire` (compose `.radio` / `.check` / `.form-control` / `.progress` / `.btn` / `.card`; Bootstrap `.stepper` is unrelated) | Custom layout mirroring shadcn Questionnaire parts; no step state; host owns previous/next/skip | 0.1.0 |
-| ✅ | – | Trace | custom `.trace` (Collapsible / `details`) | icon/title/description/status; shimmer via skeleton pulse; expand via Collapsible | 0.1.0 |
+| ✅ | – | Attachment | custom | Custom `.attachment` media/meta/actions with upload states, sizes, orientation, group, trigger | 0.0.4 |
+| ✅ | – | Bubble | custom | Custom `.bubble` surface with variants, align, content, optional reactions, group | 0.0.4 |
+| ✅ | – | Marker | custom | Custom `.marker` status/separator/border with icon + content | 0.0.4 |
+| ✅ | – | Message | custom | Custom `.message` row layout (avatar, align, header/content/footer, group); compose Avatar + Bubble | 0.0.4 |
+| ✅ | – | Message Scroller | custom | Custom `.message-scroller` scroll frame composing `.scroll-area`; presentational only | 0.0.4 |
+| ✅ | – | Questionnaire | custom `.questionnaire` (compose `.radio` / `.check` / `.form-control` / `.progress` / `.btn` / `.card`; Bootstrap `.stepper` is unrelated) | Custom layout mirroring shadcn Questionnaire parts; no step state; host owns previous/next/skip | 0.0.4 |
+| ✅ | – | Trace | custom `.trace` (Collapsible / `details`) | icon/title/description/status; shimmer via skeleton pulse; expand via Collapsible | 0.0.4 |
 
 ## Open decisions
 - [ ] Package name: keep `shadcn-bootstrap` or rebrand
