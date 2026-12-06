@@ -60,7 +60,13 @@
 
     box-shadow: $shadow-xs;
 
-    &.btn-check:has(input:checked) {
+    // A pressed outline button keeps its shadow, like a checked outline
+    // item in a toggle group does: the .toggle pressed rule above sets
+    // box-shadow: none, and this rule (higher specificity, later in the
+    // file) restores $shadow-xs for every pressed form.
+    &.btn-check:has(input:checked),
+    &[aria-pressed="true"],
+    &.active {
       box-shadow: $shadow-xs;
     }
   }
