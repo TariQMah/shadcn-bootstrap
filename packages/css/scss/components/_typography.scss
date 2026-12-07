@@ -4,6 +4,8 @@
 // framework; nothing inside needs a class. Like Bootstrap's own .prose, elements that have a
 // class (components, utilities) are left alone:
 //   h1 h2 h3 h4, p, a, blockquote, ul / ol, table, inline code
+// "Left alone" means these rules skip it. Bootstrap's own .prose rules that have no [class]
+// filter still apply, so a classed blockquote keeps Bootstrap's bar and padding.
 // Four text styles work inside or outside .prose:
 //   .lead  .text-large  .text-small  .text-muted
 // Opt a subtree out with Bootstrap's .not-prose.
